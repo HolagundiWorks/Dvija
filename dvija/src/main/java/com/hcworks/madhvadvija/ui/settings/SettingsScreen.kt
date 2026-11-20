@@ -1,0 +1,195 @@
+package com.hcworks.madhvadvija.ui.settings
+
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import com.hcworks.madhvadvija.BuildConfig
+import com.hcworks.madhvadvija.R
+import com.hcworks.madhvadvija.domain.ActivityCategory
+import com.hcworks.madhvadvija.domain.Ashrama
+import com.hcworks.madhvadvija.domain.HouseholdObservance
+import com.hcworks.madhvadvija.ui.theme.DvijaText
+
+/** Settings (spec section 4), in one scrolling column. Each change is saved as it is made. */
+@Composable
+fun SettingsScreen(viewModel: SettingsViewModel) {
+    val state by viewModel.state.collectAsState()
+    var pendingAshrama by remember { mutableStateOf<Ashrama?>(null) }
+    val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    // Until the profile is read, the state is the default (no ashrama, switches off). Showing that could save a wrong value on tap.
+    if (!state.loaded) return
+
+    Column(
+        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("settings"),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Section(R.string.settings_section_ashrama) {
+            DvijaText(stringResource(R.string.settings_ashrama_current, stringResource(ashramaRes(state.ashrama))), style = MaterialTheme.typography.bodyLarge)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(Ashrama.BRAHMACHARI, Ashrama.GRIHASTHA).forEach { option ->
+                    OutlinedButton(
+                        onClick = { if (option != state.ashrama) pendingAshrama = option },
+                        modifier = Modifier.weight(1f).height(48.dp),
+                    ) { DvijaText(stringResource(ashramaRes(option))) }
+                }
+            }
+        }
+
+        Section(R.string.settings_section_activities) {
+            Toggle(R.string.activity_sandhya, state.categories[ActivityCategory.SANDHYA] == true, "toggle_sandhya") {
+                viewModel.setCategory(ActivityCategory.SANDHYA, it)
+            }
+            Toggle(R.string.activity_puja, state.categories[ActivityCategory.PUJA] == true, "toggle_puja") {
+                viewModel.setCategory(ActivityCategory.PUJA, it)
+            }
+            Toggle(R.string.activity_japa, state.categories[ActivityCategory.JAPA] == true, "toggle_japa") {
+                viewModel.setCategory(ActivityCategory.JAPA, it)
+            }
+            Toggle(R.string.activity_svadhyaya, state.categories[ActivityCategory.SVADHYAYA] == true, "toggle_svadhyaya") {
+                viewModel.setCategory(ActivityCategory.SVADHYAYA, it)
+            }
+            Toggle(R.string.activity_stotra, state.categories[ActivityCategory.STOTRA] == true, "toggle_stotra") {
+                viewModel.setCategory(ActivityCategory.STOTRA, it)
+            }
+        }
+
+        if (state.ashrama == Ashrama.GRIHASTHA) {
+            Section(R.string.household_title) {
+                DvijaText(stringResource(R.string.household_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                viewModel.householdOrder.forEach { obs ->
+                    Toggle(householdRes(obs), obs in state.household, "household_${obs.name.lowercase()}") { viewModel.setHousehold(obs, it) }
+                }
+            }
+        }
+
+        Section(R.string.settings_section_goals) {
+            DvijaText(stringResource(R.string.settings_goal_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            GoalField(R.string.settings_gayatri_goal, state.gayatriGoal, "japa_gayatri", viewModel)
+            GoalField(R.string.settings_nama_goal, state.namaGoal, "japa_nama", viewModel)
+        }
+
+        Section(R.string.settings_section_reminders) {
+            Toggle(R.string.reminders_label, state.reminders, "toggle_reminders") { on ->
+                if (on && Build.VERSION.SDK_INT >= 33) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+                viewModel.setReminders(on)
+            }
+            DvijaText(stringResource(R.string.settings_reminders_notice), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+
+        Section(R.string.settings_section_theme) {
+            listOf("system" to R.string.theme_system, "light" to R.string.theme_light, "dark" to R.string.theme_dark).forEach { (value, label) ->
+                Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(selected = state.theme == value, onClick = { viewModel.setTheme(value) })
+                    DvijaText(stringResource(label))
+                }
+            }
+        }
+
+        Section(R.string.settings_section_about) {
+            DvijaText(stringResource(R.string.settings_about_body, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium)
+            DvijaText(stringResource(R.string.settings_privacy_body), style = MaterialTheme.typography.bodyMedium)
+            DvijaText(stringResource(R.string.settings_privacy_paddhati), style = MaterialTheme.typography.bodyMedium)
+        }
+        Spacer(Modifier.height(8.dp))
+    }
+
+    pendingAshrama?.let { target ->
+        AlertDialog(
+            onDismissRequest = { pendingAshrama = null },
+            title = { DvijaText(stringResource(R.string.settings_ashrama_change_title)) },
+            text = { DvijaText(stringResource(R.string.settings_ashrama_change_body)) },
+            confirmButton = {
+                Button(onClick = {
+                    viewModel.changeAshrama(target)
+                    pendingAshrama = null
+                }, modifier = Modifier.testTag("confirm_ashrama")) { DvijaText(stringResource(R.string.action_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingAshrama = null }) { DvijaText(stringResource(R.string.action_cancel)) }
+            },
+        )
+    }
+}
+
+@Composable
+private fun Section(title: Int, content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        DvijaText(stringResource(title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        content()
+    }
+}
+
+@Composable
+private fun Toggle(label: Int, checked: Boolean, testTag: String, onChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().height(48.dp).testTag(testTag),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        DvijaText(stringResource(label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+
+@Composable
+private fun GoalField(label: Int, goal: Long?, activityId: String, viewModel: SettingsViewModel) {
+    OutlinedTextField(
+        value = goal?.toString().orEmpty(),
+        onValueChange = { text -> viewModel.setGoal(activityId, text.filter(Char::isDigit).toLongOrNull()) },
+        label = { DvijaText(stringResource(label)) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("goal_$activityId"),
+    )
+}
+
+private fun ashramaRes(a: Ashrama?): Int = when (a) {
+    Ashrama.BRAHMACHARI -> R.string.ashrama_brahmachari
+    Ashrama.GRIHASTHA -> R.string.ashrama_grihastha
+    null -> R.string.review_not_set
+}
+
+private fun householdRes(obs: HouseholdObservance): Int = when (obs) {
+    HouseholdObservance.NAIVEDYA -> R.string.household_naivedya
+    HouseholdObservance.VAISHVADEVA -> R.string.household_vaishvadeva
+    HouseholdObservance.PANCHA_MAHAYAJNA_BRAHMA -> R.string.household_pancha_mahayajna_brahma
+    HouseholdObservance.PANCHA_MAHAYAJNA_DEVA -> R.string.household_pancha_mahayajna_deva
+    HouseholdObservance.PANCHA_MAHAYAJNA_PITRU -> R.string.household_pancha_mahayajna_pitru
+    HouseholdObservance.PANCHA_MAHAYAJNA_BHUTA -> R.string.household_pancha_mahayajna_bhuta
+    HouseholdObservance.PANCHA_MAHAYAJNA_MANUSHYA -> R.string.household_pancha_mahayajna_manushya
+    HouseholdObservance.EKADASHI -> R.string.household_ekadashi
+    HouseholdObservance.DVADASHI -> R.string.household_dvadashi
+    HouseholdObservance.NAIMITTIKA_KARMA -> R.string.household_naimittika_karma
+}

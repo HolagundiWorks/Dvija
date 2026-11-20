@@ -42,20 +42,30 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Checked:** unit tests (30 pass, including 3 practice rules). Device: Pratah marked done (persisted, dashboard updated, next item moved); Gayatri +108 shows 108; database holds the sessions.
 - **Not yet:** ritual detail with guides and verified references (M6); past-day corrections (only today is editable); Gayatri target and progress display; Svadhyaya and Stotra text or duration logs.
 
+## Settings, reminders and fixes batch (built; partly checked on device)
+
+- **Settings screen:** ashrama (with a confirmation dialog), the five activity switches, household switches (Grihastha only), Gayatri and Nama Japa goal fields, a reminders switch (asks for notification permission on Android 13+ only when turned on), theme (System, Light, Dark), and about and privacy text. Content is shown only after the profile is loaded, so a default state cannot be saved by mistake.
+- **Theme:** `MainActivity` reads the stored theme, so Light, Dark and System take effect.
+- **Reminders:** `ReminderScheduler` (6-hour `PeriodicWorkRequest`) and `ReminderWorker` (notifies when Sandhya sessions are still open today). Not yet checked on the device.
+- **EXCUSED:** `PracticeRepository.setExcused` writes a session; the streak treats it as neutral. The EXCUSED state label is shown. There is no screen to set it yet.
+- **Fixes:** the Grihastha profile's Settings showed "Not selected" for a moment at cold start (fixed by holding the content until loaded). The `EXCUSED` state is handled in both `when` expressions.
+- **Removed:** the stale `designsystem/` module (Views-era styles, unused by the app).
+- **Checked:** `:dvija:assembleDebug` passes; `:dvija:testDebugUnitTest` passes (32 tests: onboarding rules 9, activity catalogue 6, colour contrast 2, dashboard logic 12, practice rules 3). Device (landscape, Samsung, serial R9ZN608PGKD): dashboard and Settings load with the saved Grihastha profile and its switches.
+- **Not checked on the device:** the ashrama change dialog and its effect on today's rows; toggle writes; reminders; theme switching; the goal fields.
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text or duration logs remain.
+- **Progress screen** (30-day history, past-day corrections, EXCUSED action) and **Resources screen** (verified references only) are still placeholders.
 - **M5 Grihastha extras:** profile switching with revisions, history preserved.
 - **M6 Content:** reviewed references only (`ContentReference`). No procedure is shown anywhere yet. The Views-era bundled texts were removed on purpose.
-- **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`), migrations tests, notifications with WorkManager, timezone handling.
-- **Grihastha path** not yet walked on the device (the Brahmachari path is verified).
-- **Dashboard within a Grihastha profile** not yet checked on the device.
-- **Settings screen** is a placeholder.
+- **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`, awaiting native review), migration tests, timezone handling, midnight refresh (the dashboard refreshes only when opened), JSON backup export and import.
+- **Cold start** shows a blank ivory frame for a few seconds on the test phone before the dashboard appears. Not yet investigated.
 - **Repository idempotency** is covered by design, not by an instrumented test yet.
 
 ## Open decisions and notes
 
-- `designsystem/` (shared module) still contains Views-era styles. The spec says to share a design-system module. It is included in the build but unused by the app. Decide whether to update it to Compose or remove it.
+- `designsystem/` was removed (owner decision: stale Views-era module). Compose tokens live in `dvija/`.
 - `shared/core` (codec and catalogue models) is kept for the encrypted export in M7. Its Views-era classes need review.
 - AGENTS.md (MadhvaNidhi) still sets the old accent and portrait rule. This branch follows the spec and the owner's decisions above; AGENTS.md needs updating when the owner confirms.
 - Household observance classes in `HouseholdObservance` are placeholders until a reviewer confirms them.

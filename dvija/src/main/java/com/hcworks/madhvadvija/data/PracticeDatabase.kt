@@ -41,8 +41,29 @@ interface ProfileDao {
     @Query("SELECT * FROM profile_activity WHERE profileId = :profileId")
     suspend fun profileActivities(profileId: Long): List<ProfileActivityEntity>
 
+    @Query("SELECT * FROM profile_activity WHERE profileId = :profileId")
+    fun observeProfileActivities(profileId: Long): Flow<List<ProfileActivityEntity>>
+
     @Query("SELECT * FROM profile_activity WHERE profileId = :profileId AND activityDefinitionId = :activityId LIMIT 1")
     suspend fun profileActivity(profileId: Long, activityId: String): ProfileActivityEntity?
+
+    @Query("UPDATE user_profile SET currentAshrama = :ashrama WHERE id = :id")
+    suspend fun setAshrama(id: Long, ashrama: String)
+
+    @Query("UPDATE user_profile SET theme = :theme WHERE id = :id")
+    suspend fun setTheme(id: Long, theme: String)
+
+    @Query("UPDATE profile_activity SET enabled = :enabled WHERE profileId = :profileId AND activityDefinitionId = :activityId")
+    suspend fun setActivityEnabled(profileId: Long, activityId: String, enabled: Boolean)
+
+    @Query("UPDATE profile_activity SET goal = :goal WHERE profileId = :profileId AND activityDefinitionId = :activityId")
+    suspend fun setGoal(profileId: Long, activityId: String, goal: Long?)
+
+    @Query("UPDATE profile_activity SET reminderConfig = :config WHERE profileId = :profileId AND activityDefinitionId = :activityId")
+    suspend fun setReminderConfig(profileId: Long, activityId: String, config: String?)
+
+    @Query("SELECT theme FROM user_profile WHERE id = :id")
+    fun observeTheme(id: Long): Flow<String?>
 
     @Query("SELECT * FROM profile_revision WHERE profileId = :profileId ORDER BY effectiveFrom ASC LIMIT 1")
     suspend fun firstRevision(profileId: Long): ProfileRevisionEntity?
@@ -60,10 +81,17 @@ interface DailyActivityDao {
     @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND localDate = :date ORDER BY activityDefinitionId, period")
     fun observeDay(profileId: Long, date: String): Flow<List<DailyActivityEntity>>
 
+    @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND localDate = :date")
+    suspend fun rowsForDay(profileId: Long, date: String): List<DailyActivityEntity>
+
     @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND localDate BETWEEN :from AND :to ORDER BY localDate")
     fun observeRange(profileId: Long, from: String, to: String): Flow<List<DailyActivityEntity>>
 
     /** Past days end at local midnight: any day before [today] that is still PENDING is now MISSED. */
+    /** Removes today's pending rows for activities that were switched off or hidden. Completed rows are kept. */
+    @Query("DELETE FROM daily_activity WHERE profileId = :profileId AND localDate = :date AND state = 'PENDING' AND activityDefinitionId IN (:activityIds)")
+    suspend fun deletePendingFor(profileId: Long, date: String, activityIds: List<String>): Int
+
     @Query("UPDATE daily_activity SET state = 'MISSED' WHERE profileId = :profileId AND localDate < :today AND state = 'PENDING'")
     suspend fun markPastPendingMissed(profileId: Long, today: String): Int
 

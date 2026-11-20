@@ -10,7 +10,8 @@ enum class ActivityCategory { SANDHYA, PUJA, JAPA, SVADHYAYA, STOTRA, HOUSEHOLD 
 
 enum class RitualPeriod { PRATAH, MADHYAHNA, SAYAM, RATRI, ANYTIME }
 
-enum class ActivityState { NOT_DUE, PENDING, COMPLETED, MISSED, SKIPPED, NOT_APPLICABLE }
+/** EXCUSED is set only by the user (spec section 5). It keeps a streak alive but does not add to it. */
+enum class ActivityState { NOT_DUE, PENDING, COMPLETED, MISSED, SKIPPED, NOT_APPLICABLE, EXCUSED }
 
 enum class ObligationClass { NITYA_KARMA, NITYA_ACHARA, OPTIONAL_SADHANA, NAIMITTIKA }
 

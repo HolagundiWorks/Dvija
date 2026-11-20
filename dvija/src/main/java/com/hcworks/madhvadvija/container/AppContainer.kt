@@ -5,6 +5,8 @@ import com.hcworks.madhvadvija.data.OnboardingDraftStore
 import com.hcworks.madhvadvija.data.PracticeRepository
 import com.hcworks.madhvadvija.data.PracticeDatabase
 import com.hcworks.madhvadvija.data.ProfileRepository
+import com.hcworks.madhvadvija.data.SettingsRepository
+import com.hcworks.madhvadvija.reminders.ReminderScheduler
 
 /** Manual dependency container (spec section 13 allows the project convention; there is no Hilt yet). */
 class AppContainer(context: Context) {
@@ -12,4 +14,6 @@ class AppContainer(context: Context) {
     val draftStore: OnboardingDraftStore = OnboardingDraftStore(context)
     val profiles: ProfileRepository = ProfileRepository(database)
     val practice: PracticeRepository = PracticeRepository(database)
+    val settings: SettingsRepository = SettingsRepository(database, profiles)
+    val reminders: ReminderScheduler = ReminderScheduler(context.applicationContext)
 }

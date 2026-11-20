@@ -36,6 +36,23 @@ class PracticeRepository(private val db: PracticeDatabase) {
         )
     }
 
+    /** The user excuses one period (spec section 5). EXCUSED is never set automatically. Reverting it clears the excuse. */
+    suspend fun setExcused(date: String, activityId: String, period: RitualPeriod, excused: Boolean, now: Long) = db.withTransaction {
+        val row = db.dailyActivities().find(profileId, date, activityId, period.name) ?: return@withTransaction
+        val next = if (excused) ActivityState.EXCUSED else ActivityState.PENDING
+        db.dailyActivities().setState(row.id, next.name)
+        db.sessions().insert(
+            PracticeSessionEntity(
+                dailyActivityId = row.id,
+                practiceType = activityId,
+                count = null,
+                durationSeconds = null,
+                completedAt = now,
+                notes = if (excused) "excused by user" else "excuse removed",
+            ),
+        )
+    }
+
     /**
      * Logs a count for a Japa row (or corrects it with a negative amount). A personal goal completes the row when
      * the total reaches it. Without a goal, the row stays as the user set it.

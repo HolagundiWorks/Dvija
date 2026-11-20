@@ -82,4 +82,23 @@ class DashboardLogicTest {
         assertEquals("2026-12-01", DashboardLogic.shiftDate("2026-11-30", 1))
         assertEquals("2026-11-14", DashboardLogic.shiftDate(today, -6))
     }
+
+    @Test
+    fun excusedDay_keepsStreakButAddsNothing() {
+        val days = listOf(
+            "2026-11-19" to ActivityState.EXCUSED,
+            "2026-11-18" to ActivityState.COMPLETED,
+        )
+        assertEquals(1, DashboardLogic.streak(days, today))
+    }
+
+    @Test
+    fun allPeriodsExcused_isExcusedDay() {
+        val excused = mapOf(
+            RitualPeriod.PRATAH to ActivityState.EXCUSED,
+            RitualPeriod.MADHYAHNA to ActivityState.COMPLETED,
+            RitualPeriod.SAYAM to ActivityState.EXCUSED,
+        )
+        assertEquals(ActivityState.EXCUSED, DashboardLogic.sandhyaDayState("2026-11-19", today, null, excused))
+    }
 }

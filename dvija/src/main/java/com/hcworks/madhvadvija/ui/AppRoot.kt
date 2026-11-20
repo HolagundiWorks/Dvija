@@ -34,6 +34,8 @@ import com.hcworks.madhvadvija.ui.practice.NityanushthanaScreen
 import com.hcworks.madhvadvija.ui.practice.PathanaScreen
 import com.hcworks.madhvadvija.ui.practice.PracticeViewModel
 import com.hcworks.madhvadvija.ui.screens.PlaceholderScreen
+import com.hcworks.madhvadvija.ui.settings.SettingsScreen
+import com.hcworks.madhvadvija.ui.settings.SettingsViewModel
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
 /** Typed destinations (spec section 4). Settings sits in the top app bar, not in the rail. */
@@ -120,7 +122,11 @@ private fun MainShell(container: AppContainer) {
                     val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
                     PathanaScreen(practice)
                 }
-                Destination.entries.filter { it !in setOf(Destination.DASHBOARD, Destination.NITYANUSHTHANA, Destination.PATHANA) }.forEach { destination ->
+                composable(Destination.SETTINGS.route) {
+                    val settings: SettingsViewModel = viewModel { SettingsViewModel(container) }
+                    SettingsScreen(settings)
+                }
+                Destination.entries.filter { it !in setOf(Destination.DASHBOARD, Destination.NITYANUSHTHANA, Destination.PATHANA, Destination.SETTINGS) }.forEach { destination ->
                     composable(destination.route) {
                         PlaceholderScreen(titleRes = destination.label)
                     }

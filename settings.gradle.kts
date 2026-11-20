@@ -15,5 +15,3 @@ dependencyResolutionManagement {
 rootProject.name = "MadhvaDvija"
 include(":dvija")
 include(":shared:core")
-include(":designsystem")
-project(":designsystem").projectDir = file("designsystem")

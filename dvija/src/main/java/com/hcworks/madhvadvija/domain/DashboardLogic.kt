@@ -34,8 +34,10 @@ object DashboardLogic {
         if (startDate != null && date < startDate) return ActivityState.NOT_APPLICABLE
         if (date > today) return ActivityState.NOT_DUE
         val completed = SANDHYA_PERIODS.count { periodStates[it] == ActivityState.COMPLETED }
+        val excused = SANDHYA_PERIODS.count { periodStates[it] == ActivityState.EXCUSED }
         return when {
             completed == SANDHYA_PERIODS.size -> ActivityState.COMPLETED
+            completed + excused == SANDHYA_PERIODS.size -> ActivityState.EXCUSED
             date == today -> ActivityState.PENDING
             else -> ActivityState.MISSED
         }
@@ -51,6 +53,7 @@ object DashboardLogic {
         for ((date, state) in newestFirst) {
             when {
                 state == ActivityState.COMPLETED -> count++
+                state == ActivityState.EXCUSED -> continue // keeps the streak alive, adds nothing
                 date == today && state == ActivityState.PENDING -> continue
                 state == ActivityState.NOT_DUE -> continue
                 else -> break

@@ -177,6 +177,7 @@ private fun stateRes(s: ActivityState): Int = when (s) {
     ActivityState.PENDING -> R.string.state_pending
     ActivityState.NOT_DUE -> R.string.state_not_due
     ActivityState.NOT_APPLICABLE -> R.string.state_not_applicable
+    ActivityState.EXCUSED -> R.string.state_excused
 }
 
 private fun householdRes(id: String): Int = when (id) {
