@@ -28,6 +28,8 @@ import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.container.AppContainer
 import com.hcworks.madhvadvija.onboarding.OnboardingViewModel
 import com.hcworks.madhvadvija.ui.onboarding.OnboardingScreen
+import com.hcworks.madhvadvija.ui.dashboard.DashboardScreen
+import com.hcworks.madhvadvija.ui.dashboard.DashboardViewModel
 import com.hcworks.madhvadvija.ui.screens.PlaceholderScreen
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
@@ -62,13 +64,13 @@ fun AppRoot(container: AppContainer) {
             val viewModel: OnboardingViewModel = viewModel { OnboardingViewModel(container) }
             OnboardingScreen(viewModel = viewModel, onFinished = {})
         }
-        true -> MainShell()
+        true -> MainShell(container)
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MainShell() {
+private fun MainShell(container: AppContainer) {
     val navController = rememberNavController()
     val entry by navController.currentBackStackEntryAsState()
     val current = Destination.entries.firstOrNull { it.route == entry?.destination?.route } ?: Destination.DASHBOARD
@@ -103,7 +105,11 @@ private fun MainShell() {
                 startDestination = Destination.DASHBOARD.route,
                 modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
             ) {
-                Destination.entries.forEach { destination ->
+                composable(Destination.DASHBOARD.route) {
+                    val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }
+                    DashboardScreen(viewModel = dashboard, onNavigate = { navController.navigate(it.route) })
+                }
+                Destination.entries.filter { it != Destination.DASHBOARD }.forEach { destination ->
                     composable(destination.route) {
                         PlaceholderScreen(titleRes = destination.label)
                     }

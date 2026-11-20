@@ -1,0 +1,127 @@
+package com.hcworks.madhvadvija.ui.dashboard
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.hcworks.madhvadvija.container.AppContainer
+import com.hcworks.madhvadvija.data.DailyActivityEntity
+import com.hcworks.madhvadvija.data.PracticeDatabase
+import com.hcworks.madhvadvija.domain.ActivityCatalogue
+import com.hcworks.madhvadvija.domain.ActivityState
+import com.hcworks.madhvadvija.domain.Ashrama
+import com.hcworks.madhvadvija.domain.DashboardLogic
+import com.hcworks.madhvadvija.domain.RitualPeriod
+import java.util.Calendar
+import java.util.Locale
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+/** One day in the weekly Sandhya overview. */
+data class WeekDay(val date: String, val state: ActivityState)
+
+/** One of today's activity rows, for the "remaining today" list. */
+data class TodayItem(val activityId: String, val period: RitualPeriod, val state: ActivityState)
+
+data class DashboardState(
+    val loaded: Boolean = false,
+    val today: String = "",
+    val ashrama: Ashrama? = null,
+    val currentPeriod: RitualPeriod = RitualPeriod.PRATAH,
+    val sandhyaEnabled: Boolean = true,
+    val sandhyaPeriods: Map<RitualPeriod, ActivityState> = emptyMap(),
+    val week: List<WeekDay> = emptyList(),
+    val streak: Int = 0,
+    val todayItems: List<TodayItem> = emptyList(),
+    val nextItem: TodayItem? = null,
+    val trackedIds: Set<String> = emptySet(),
+)
+
+/**
+ * Dashboard state from Room (spec section 9). Opening the dashboard first refreshes today's rows, which also closes
+ * past days. Nothing here is a religious judgement: states are only completion records.
+ */
+class DashboardViewModel(
+    private val container: AppContainer,
+    private val now: () -> Calendar = { Calendar.getInstance() },
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(DashboardState())
+    val state: StateFlow<DashboardState> = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val calendar = now()
+            val today = dateKey(calendar)
+            container.profiles.refreshDay(today)
+            val profile = container.database.profiles().profile(PracticeDatabase.PROFILE_ID)
+            val ashrama = profile?.currentAshrama?.let { runCatching { Ashrama.valueOf(it) }.getOrNull() }
+            val tracked = container.profiles.enabledActivityIds()
+            val start = container.profiles.routineStartDate(::dateKey)
+            val period = DashboardLogic.periodFor(calendar.get(Calendar.HOUR_OF_DAY))
+            val from = DashboardLogic.shiftDate(today, -6)
+            container.database.dailyActivities()
+                .observeRange(PracticeDatabase.PROFILE_ID, from, today)
+                .collect { rows ->
+                    _state.value = build(rows, today, from, ashrama, period, tracked, start)
+                }
+        }
+    }
+
+    private fun build(
+        rows: List<DailyActivityEntity>,
+        today: String,
+        from: String,
+        ashrama: Ashrama?,
+        period: RitualPeriod,
+        tracked: Set<String>,
+        start: String?,
+    ): DashboardState {
+        val sandhyaOn = "sandhya" in tracked
+        val byDate = rows.groupBy { it.localDate }
+        fun periodStates(date: String): Map<RitualPeriod, ActivityState> =
+            byDate[date].orEmpty()
+                .filter { it.activityDefinitionId == "sandhya" }
+                .associate { RitualPeriod.valueOf(it.period) to ActivityState.valueOf(it.state) }
+
+        val days = (0..6).map { DashboardLogic.shiftDate(from, it) }
+        val week = days.map { date ->
+            val state = if (sandhyaOn) {
+                DashboardLogic.sandhyaDayState(date, today, start, periodStates(date))
+            } else {
+                ActivityState.NOT_APPLICABLE
+            }
+            WeekDay(date, state)
+        }
+        val newestFirst = week.reversed().map { it.date to it.state }
+        val todayRows = byDate[today].orEmpty()
+        val items = todayRows
+            .map { TodayItem(it.activityDefinitionId, RitualPeriod.valueOf(it.period), ActivityState.valueOf(it.state)) }
+            .sortedWith(compareBy({ it.period.ordinal }, { ActivityCatalogue.all.indexOfFirst { spec -> spec.id == it.activityId } }))
+        val remaining = items.filter { it.state != ActivityState.COMPLETED }
+
+        return DashboardState(
+            loaded = true,
+            today = today,
+            ashrama = ashrama,
+            currentPeriod = period,
+            sandhyaEnabled = sandhyaOn,
+            sandhyaPeriods = periodStates(today),
+            week = week,
+            streak = if (sandhyaOn) DashboardLogic.streak(newestFirst, today) else 0,
+            todayItems = items,
+            nextItem = remaining.firstOrNull(),
+            trackedIds = tracked,
+        )
+    }
+
+    private fun dateKey(calendar: Calendar): String = String.format(
+        Locale.US,
+        "%04d-%02d-%02d",
+        calendar.get(Calendar.YEAR),
+        calendar.get(Calendar.MONTH) + 1,
+        calendar.get(Calendar.DAY_OF_MONTH),
+    )
+
+    private fun dateKey(epochMillis: Long): String = dateKey(Calendar.getInstance().apply { timeInMillis = epochMillis })
+}

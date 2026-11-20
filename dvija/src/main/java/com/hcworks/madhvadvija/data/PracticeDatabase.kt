@@ -40,6 +40,12 @@ interface ProfileDao {
 
     @Query("SELECT * FROM profile_activity WHERE profileId = :profileId")
     suspend fun profileActivities(profileId: Long): List<ProfileActivityEntity>
+
+    @Query("SELECT * FROM profile_revision WHERE profileId = :profileId ORDER BY effectiveFrom ASC LIMIT 1")
+    suspend fun firstRevision(profileId: Long): ProfileRevisionEntity?
+
+    @Query("SELECT * FROM profile_revision WHERE profileId = :profileId ORDER BY effectiveFrom DESC LIMIT 1")
+    suspend fun latestRevision(profileId: Long): ProfileRevisionEntity?
 }
 
 @Dao
@@ -52,7 +58,11 @@ interface DailyActivityDao {
     fun observeDay(profileId: Long, date: String): Flow<List<DailyActivityEntity>>
 
     @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND localDate BETWEEN :from AND :to ORDER BY localDate")
-    suspend fun range(profileId: Long, from: String, to: String): List<DailyActivityEntity>
+    fun observeRange(profileId: Long, from: String, to: String): Flow<List<DailyActivityEntity>>
+
+    /** Past days end at local midnight: any day before [today] that is still PENDING is now MISSED. */
+    @Query("UPDATE daily_activity SET state = 'MISSED' WHERE profileId = :profileId AND localDate < :today AND state = 'PENDING'")
+    suspend fun markPastPendingMissed(profileId: Long, today: String): Int
 
     @Query("UPDATE daily_activity SET state = :state WHERE id = :id")
     suspend fun setState(id: Long, state: String)

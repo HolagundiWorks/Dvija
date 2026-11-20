@@ -4,6 +4,7 @@ import androidx.room.withTransaction
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
 import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.ActivityState
+import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.OnboardingRules
 import com.hcworks.madhvadvija.domain.OnboardingState
 import com.hcworks.madhvadvija.domain.PaddhatiStatus
@@ -127,6 +128,45 @@ class ProfileRepository(private val db: PracticeDatabase) {
             true
         }
     }
+
+    /**
+     * Keeps today's rows in step with the enabled activities (idempotent: unique keys), and closes past days
+     * (PENDING becomes MISSED at the day boundary). Safe to call every time the dashboard opens.
+     */
+    suspend fun refreshDay(today: String): Unit = db.withTransaction {
+        val profileId = PracticeDatabase.PROFILE_ID
+        val profile = db.profiles().profile(profileId) ?: return@withTransaction
+        if (profile.onboardingCompletedAt == null) return@withTransaction
+        val revisionId = db.profiles().latestRevision(profileId)?.id ?: return@withTransaction
+        val ashrama = Ashrama.valueOf(profile.currentAshrama)
+        val enabledIds = db.profiles().profileActivities(profileId).filter { it.enabled }.map { it.activityDefinitionId }.toSet()
+        val rows = ActivityCatalogue.applicableTo(ashrama)
+            .filter { it.id in enabledIds }
+            .flatMap { spec ->
+                ActivityCatalogue.periodsFor(spec).map { period ->
+                    DailyActivityEntity(
+                        profileId = profileId,
+                        activityDefinitionId = spec.id,
+                        localDate = today,
+                        period = period.name,
+                        state = ActivityState.PENDING.name,
+                        dueWindowStart = null,
+                        dueWindowEnd = null,
+                        profileRevisionId = revisionId,
+                    )
+                }
+            }
+        db.dailyActivities().insertIfAbsent(rows)
+        db.dailyActivities().markPastPendingMissed(profileId, today)
+    }
+
+    /** Activity ids switched on for the profile (for the dashboard's tracked list). */
+    suspend fun enabledActivityIds(): Set<String> =
+        db.profiles().profileActivities(PracticeDatabase.PROFILE_ID).filter { it.enabled }.map { it.activityDefinitionId }.toSet()
+
+    /** The local date of the routine's first revision ("yyyy-MM-dd"), or null before onboarding. */
+    suspend fun routineStartDate(zoneDateOf: (Long) -> String): String? =
+        db.profiles().firstRevision(PracticeDatabase.PROFILE_ID)?.let { zoneDateOf(it.effectiveFrom) }
 
     /** Tracked categories for the stored profile, for the Settings and dashboard summaries. */
     suspend fun trackedCategories(): Set<ActivityCategory> {

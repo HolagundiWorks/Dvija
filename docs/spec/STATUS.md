@@ -22,14 +22,24 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Device check:** Brahmachari path finished in landscape; dashboard shell shown; relaunch opens the dashboard; database holds 1 profile, 1 revision, 6 activity settings, and 8 daily rows (Sandhya 3 periods + 5 activities).
 - **Unit tests:** 17 pass (onboarding rules, activity catalogue, WCAG AA contrast in both themes).
 
+## Dashboard (M3, built and checked on device)
+
+- Five-column landscape grid per spec section 9: header (date, ashrama, current period), Sandhya week across four columns with a streak column, Gayatri and Nama Japa cards plus today's list across three, and five shortcuts.
+- Data: `DashboardViewModel` on Room. Opening the dashboard refreshes today's rows (idempotent) and closes past days.
+- Day boundary: a PENDING row whose local day has ended becomes MISSED. Today is never missed while open. Future days are NOT_DUE. Days before the routine start are NOT_APPLICABLE.
+- Streak: consecutive days with all three Sandhya periods completed. Today does not break it while open. Not a ranking.
+- Current period: by the device clock (Pratah 04-11, Madhyahna 12-15, Sayam 16-20, Ratri otherwise). Labelled as approximate; no ritual times are claimed.
+- Checked: unit tests (27 pass, including 10 dashboard rules); device: week, periods, today list and shortcuts render; lower rows scroll.
+- Not yet: Gayatri and Nama progress (no session logging until M4; cards show "No target set yet"); EXCUSED state; the streak's exception policy; a live refresh at midnight (refresh runs when the dashboard opens).
+
 ## Not done
 
-- **M3 Dashboard:** five-column landscape layout, weekly Sandhya status, streak, Gayatri and Nama Japa progress, shortcuts. The dashboard is a placeholder.
 - **M4 Practice:** ritual detail, manual tracking, Japa, Svadhyaya and Stotra logs, Mark Complete with audit.
 - **M5 Grihastha extras:** profile switching with revisions, history preserved.
 - **M6 Content:** reviewed references only (`ContentReference`). No procedure is shown anywhere yet. The Views-era bundled texts were removed on purpose.
 - **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`), migrations tests, notifications with WorkManager, timezone handling.
 - **Grihastha path** not yet walked on the device (the Brahmachari path is verified).
+- **Dashboard within a Grihastha profile** not yet checked on the device.
 - **Settings screen** is a placeholder.
 - **Repository idempotency** is covered by design, not by an instrumented test yet.
 
