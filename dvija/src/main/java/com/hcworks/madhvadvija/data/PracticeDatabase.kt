@@ -41,6 +41,9 @@ interface ProfileDao {
     @Query("SELECT * FROM profile_activity WHERE profileId = :profileId")
     suspend fun profileActivities(profileId: Long): List<ProfileActivityEntity>
 
+    @Query("SELECT * FROM profile_activity WHERE profileId = :profileId AND activityDefinitionId = :activityId LIMIT 1")
+    suspend fun profileActivity(profileId: Long, activityId: String): ProfileActivityEntity?
+
     @Query("SELECT * FROM profile_revision WHERE profileId = :profileId ORDER BY effectiveFrom ASC LIMIT 1")
     suspend fun firstRevision(profileId: Long): ProfileRevisionEntity?
 
@@ -66,6 +69,9 @@ interface DailyActivityDao {
 
     @Query("UPDATE daily_activity SET state = :state WHERE id = :id")
     suspend fun setState(id: Long, state: String)
+
+    @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND localDate = :date AND activityDefinitionId = :activityId AND period = :period LIMIT 1")
+    suspend fun find(profileId: Long, date: String, activityId: String, period: String): DailyActivityEntity?
 }
 
 @Dao
@@ -75,7 +81,13 @@ interface PracticeSessionDao {
 
     @Query("SELECT * FROM practice_session WHERE dailyActivityId = :dailyActivityId ORDER BY completedAt")
     suspend fun forDailyActivity(dailyActivityId: Long): List<PracticeSessionEntity>
+
+    /** Sum of counts per daily row. Corrections are negative entries, so history is never rewritten. */
+    @Query("SELECT dailyActivityId AS dailyActivityId, SUM(count) AS total FROM practice_session WHERE dailyActivityId IS NOT NULL GROUP BY dailyActivityId")
+    fun observeTotals(): Flow<List<SessionTotal>>
 }
+
+data class SessionTotal(val dailyActivityId: Long, val total: Long?)
 
 @Database(
     entities = [

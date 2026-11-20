@@ -30,6 +30,9 @@ import com.hcworks.madhvadvija.onboarding.OnboardingViewModel
 import com.hcworks.madhvadvija.ui.onboarding.OnboardingScreen
 import com.hcworks.madhvadvija.ui.dashboard.DashboardScreen
 import com.hcworks.madhvadvija.ui.dashboard.DashboardViewModel
+import com.hcworks.madhvadvija.ui.practice.NityanushthanaScreen
+import com.hcworks.madhvadvija.ui.practice.PathanaScreen
+import com.hcworks.madhvadvija.ui.practice.PracticeViewModel
 import com.hcworks.madhvadvija.ui.screens.PlaceholderScreen
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
@@ -109,7 +112,15 @@ private fun MainShell(container: AppContainer) {
                     val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }
                     DashboardScreen(viewModel = dashboard, onNavigate = { navController.navigate(it.route) })
                 }
-                Destination.entries.filter { it != Destination.DASHBOARD }.forEach { destination ->
+                composable(Destination.NITYANUSHTHANA.route) {
+                    val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
+                    NityanushthanaScreen(practice)
+                }
+                composable(Destination.PATHANA.route) {
+                    val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
+                    PathanaScreen(practice)
+                }
+                Destination.entries.filter { it !in setOf(Destination.DASHBOARD, Destination.NITYANUSHTHANA, Destination.PATHANA) }.forEach { destination ->
                     composable(destination.route) {
                         PlaceholderScreen(titleRes = destination.label)
                     }

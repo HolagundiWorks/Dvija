@@ -102,4 +102,13 @@
     <string name="state_pending">Pending</string>
     <string name="state_not_due">Upcoming</string>
     <string name="state_not_applicable">N/A</string>
+    <string name="practice_notice_nityanushthana">Record what you have done today. Ritual steps are not shown here: they appear only from verified references.</string>
+    <string name="practice_notice_pathana">Counts are your own records. Gayatri and Nama Japa are counted separately and never added together.</string>
+    <string name="practice_count_today">Count today: %1$d</string>
+    <string name="practice_goal">Your goal: %1$d</string>
+    <string name="practice_no_goal">No personal goal set.</string>
+    <string name="practice_add_count">+%1$d</string>
+    <string name="practice_mark_complete">Mark complete</string>
+    <string name="practice_mark_done">Mark done</string>
+    <string name="action_undo">Undo</string>
 </resources>

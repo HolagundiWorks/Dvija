@@ -1,0 +1,194 @@
+package com.hcworks.madhvadvija.ui.practice
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.hcworks.madhvadvija.R
+import com.hcworks.madhvadvija.domain.ActivityState
+import com.hcworks.madhvadvija.domain.RitualPeriod
+import com.hcworks.madhvadvija.ui.theme.DvijaText
+
+/**
+ * Nityanushthana (spec section 4): the daily Sandhya periods, Deva Puja and any household observances the user
+ * turned on. Shows completion records only. No ritual steps appear here; they need verified references (M6).
+ */
+@Composable
+fun NityanushthanaScreen(viewModel: PracticeViewModel) {
+    val state by viewModel.state.collectAsState()
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("nityanushthana"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Notice(R.string.practice_notice_nityanushthana)
+        val sandhya = state.rows.filter { it.activityId == "sandhya" }
+        DashCard(R.string.activity_sandhya) {
+            if ("sandhya" !in state.tracked) {
+                DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
+            }
+            listOf(RitualPeriod.PRATAH, RitualPeriod.MADHYAHNA, RitualPeriod.SAYAM).forEach { period ->
+                val row = sandhya.firstOrNull { it.period == period }
+                if (row != null) {
+                    ToggleRow(
+                        label = stringResource(periodRes(period)),
+                        state = row.state,
+                        onToggle = { viewModel.toggle("sandhya", period) },
+                        testTag = "sandhya_${period.name.lowercase()}",
+                    )
+                }
+            }
+        }
+        val puja = state.rows.filter { it.activityId == "puja" }
+        DashCard(R.string.activity_puja) {
+            if (puja.isEmpty()) {
+                DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
+            }
+            puja.forEach { row ->
+                ToggleRow(stringResource(R.string.activity_puja), row.state, { viewModel.toggle("puja", row.period) }, "puja")
+            }
+        }
+        val household = state.rows.filter { it.activityId.startsWith("household_") }
+        if (household.isNotEmpty()) {
+            DashCard(R.string.household_title) {
+                DvijaText(stringResource(R.string.household_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                household.forEach { row ->
+                    ToggleRow(stringResource(householdRes(row.activityId)), row.state, { viewModel.toggle(row.activityId, row.period) }, row.activityId)
+                }
+            }
+        }
+    }
+}
+
+/** Pathana and Japa (spec section 4): Gayatri and Nama Japa are separate counters, with no double counting. */
+@Composable
+fun PathanaScreen(viewModel: PracticeViewModel) {
+    val state by viewModel.state.collectAsState()
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("pathana"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Notice(R.string.practice_notice_pathana)
+        listOf("japa_gayatri" to R.string.activity_japa_gayatri, "japa_nama" to R.string.activity_japa_nama).forEach { (id, title) ->
+            val row = state.rows.firstOrNull { it.activityId == id }
+            DashCard(title) {
+                if (row == null) {
+                    DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
+                    return@DashCard
+                }
+                DvijaText(stringResource(R.string.practice_count_today, row.total), style = MaterialTheme.typography.titleMedium)
+                DvijaText(
+                    row.goal?.let { stringResource(R.string.practice_goal, it) } ?: stringResource(R.string.practice_no_goal),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(1L, 10L, 108L).forEach { amount ->
+                        OutlinedButton(onClick = { viewModel.logCount(id, amount) }, modifier = Modifier.weight(1f).height(48.dp)) {
+                            DvijaText(stringResource(R.string.practice_add_count, amount))
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                ToggleRow(stringResource(R.string.practice_mark_complete), row.state, { viewModel.toggle(id, RitualPeriod.ANYTIME) }, id)
+            }
+        }
+        listOf("svadhyaya" to R.string.activity_svadhyaya, "stotra" to R.string.activity_stotra).forEach { (id, title) ->
+            val rows = state.rows.filter { it.activityId == id }
+            DashCard(title) {
+                if (rows.isEmpty()) {
+                    DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
+                }
+                rows.forEach { row -> ToggleRow(stringResource(title), row.state, { viewModel.toggle(id, row.period) }, id) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Notice(text: Int) {
+    DvijaText(stringResource(text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun DashCard(title: Int, content: @Composable () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(12.dp)) {
+            DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(8.dp))
+            content()
+        }
+    }
+}
+
+/** A row that shows the state as text, with a single toggle button. Completion is never shown by colour alone. */
+@Composable
+private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit, testTag: String) {
+    val done = state == ActivityState.COMPLETED
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag(testTag),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Column(Modifier.weight(1f).padding(end = 8.dp)) {
+            DvijaText(label, style = MaterialTheme.typography.titleSmall)
+            DvijaText(stringResource(stateRes(state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (done) {
+            OutlinedButton(onClick = onToggle, modifier = Modifier.height(48.dp)) {
+                DvijaText(stringResource(R.string.action_undo))
+            }
+        } else {
+            Button(onClick = onToggle, modifier = Modifier.height(48.dp)) {
+                DvijaText(stringResource(R.string.practice_mark_done))
+            }
+        }
+    }
+}
+
+private fun periodRes(p: RitualPeriod): Int = when (p) {
+    RitualPeriod.PRATAH -> R.string.period_pratah
+    RitualPeriod.MADHYAHNA -> R.string.period_madhyahna
+    RitualPeriod.SAYAM -> R.string.period_sayam
+    RitualPeriod.RATRI -> R.string.period_ratri
+    RitualPeriod.ANYTIME -> R.string.period_anytime
+}
+
+private fun stateRes(s: ActivityState): Int = when (s) {
+    ActivityState.COMPLETED -> R.string.state_completed
+    ActivityState.MISSED, ActivityState.SKIPPED -> R.string.state_missed
+    ActivityState.PENDING -> R.string.state_pending
+    ActivityState.NOT_DUE -> R.string.state_not_due
+    ActivityState.NOT_APPLICABLE -> R.string.state_not_applicable
+}
+
+private fun householdRes(id: String): Int = when (id) {
+    "household_naivedya" -> R.string.household_naivedya
+    "household_vaishvadeva" -> R.string.household_vaishvadeva
+    "household_pancha_mahayajna_brahma" -> R.string.household_pancha_mahayajna_brahma
+    "household_pancha_mahayajna_deva" -> R.string.household_pancha_mahayajna_deva
+    "household_pancha_mahayajna_pitru" -> R.string.household_pancha_mahayajna_pitru
+    "household_pancha_mahayajna_bhuta" -> R.string.household_pancha_mahayajna_bhuta
+    "household_pancha_mahayajna_manushya" -> R.string.household_pancha_mahayajna_manushya
+    "household_ekadashi" -> R.string.household_ekadashi
+    "household_dvadashi" -> R.string.household_dvadashi
+    "household_naimittika_karma" -> R.string.household_naimittika_karma
+    else -> R.string.household_title
+}

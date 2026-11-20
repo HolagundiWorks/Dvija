@@ -32,9 +32,19 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - Checked: unit tests (27 pass, including 10 dashboard rules); device: week, periods, today list and shortcuts render; lower rows scroll.
 - Not yet: Gayatri and Nama progress (no session logging until M4; cards show "No target set yet"); EXCUSED state; the streak's exception policy; a live refresh at midnight (refresh runs when the dashboard opens).
 
+## Milestone M4 practice (built and checked on device)
+
+- **Grihastha path (checked):** finished with Ekadashi on. The profile is GRIHASTHA, one household observance is enabled, and there are 9 daily rows. The household observances start off.
+- **Nityanushthana:** Sandhya Pratah, Madhyahna and Sayam, each with Mark done and Undo; Deva Puja; enabled household observances. No ritual steps are shown.
+- **Pathana & Japa:** Gayatri and Nama Japa as separate counters, with +1, +10 and +108 and Mark complete; Svadhyaya and Stotra as completion toggles.
+- **Audit:** every toggle and count is a PracticeSession row (a correction is a negative count). The day's state changes in the same transaction.
+- **Goal:** a personal Nama Japa goal completes the row when reached. Gayatri has no goal until its target is confirmed (spec: configure).
+- **Checked:** unit tests (30 pass, including 3 practice rules). Device: Pratah marked done (persisted, dashboard updated, next item moved); Gayatri +108 shows 108; database holds the sessions.
+- **Not yet:** ritual detail with guides and verified references (M6); past-day corrections (only today is editable); Gayatri target and progress display; Svadhyaya and Stotra text or duration logs.
+
 ## Not done
 
-- **M4 Practice:** ritual detail, manual tracking, Japa, Svadhyaya and Stotra logs, Mark Complete with audit.
+- **M4 Practice:** the core is built (see above). Ritual detail and text or duration logs remain.
 - **M5 Grihastha extras:** profile switching with revisions, history preserved.
 - **M6 Content:** reviewed references only (`ContentReference`). No procedure is shown anywhere yet. The Views-era bundled texts were removed on purpose.
 - **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`), migrations tests, notifications with WorkManager, timezone handling.
