@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Design tokens. Names are grouped by role: brand (overridable per app), status, neutral, space,
+        radius, size. Apps read these tokens; they never hard-code a colour, a spacing or a radius.
+    -->
+
+    <!-- Brand: the default is the Madhva accent. An app overrides ds_brand_primary (and the on-colours) in its own res. -->
+    <color name="ds_brand_primary">#FF4F18</color>
+    <color name="ds_brand_on_primary">#FFFFFF</color>
+    <color name="ds_brand_container">#FFE4DC</color>
+    <color name="ds_brand_on_container">#351000</color>
+
+    <!-- Status: pass, fail and pending (undetermined). Each status has a text colour and a light container. -->
+    <color name="ds_status_pass">#2E7D32</color>
+    <color name="ds_status_pass_container">#E8F5E9</color>
+    <color name="ds_status_fail">#BA1A1A</color>
+    <color name="ds_status_fail_container">#FDECEA</color>
+    <color name="ds_status_pending">#757575</color>
+    <color name="ds_status_pending_container">#F0F0F0</color>
+
+    <!-- Neutral: text, surfaces, outlines. -->
+    <color name="ds_neutral_surface">#FFFFFF</color>
+    <color name="ds_neutral_container">#F4F4F4</color>
+    <color name="ds_neutral_container_high">#EDEDED</color>
+    <color name="ds_neutral_text">#1F1F1F</color>
+    <color name="ds_neutral_text_variant">#5F5F5F</color>
+    <color name="ds_neutral_outline">#CCCCCC</color>
+
+    <!-- Space (4 dp grid). -->
+    <dimen name="ds_space_1">4dp</dimen>
+    <dimen name="ds_space_2">8dp</dimen>
+    <dimen name="ds_space_3">12dp</dimen>
+    <dimen name="ds_space_4">16dp</dimen>
+    <dimen name="ds_space_6">24dp</dimen>
+
+    <!-- Radius and size. -->
+    <dimen name="ds_radius">16dp</dimen>
+    <dimen name="ds_radius_small">12dp</dimen>
+    <dimen name="ds_touch_min">48dp</dimen>
+    <dimen name="ds_icon_size">24dp</dimen>
+    <dimen name="ds_icon_size_small">20dp</dimen>
+</resources>

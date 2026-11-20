@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pure dark theme: black / grey surfaces · brand accent only (light: Burnt #8C2F06, dark: Amber #F59E0B; see palette_tokens.xml). -->
+<resources>
+    <color name="md_theme_primary">#F59E0B</color>
+    <color name="md_theme_onPrimary">#211713</color>
+    <color name="md_theme_primaryContainer">#4A2A08</color>
+    <color name="md_theme_onPrimaryContainer">#FFE3B0</color>
+
+    <color name="md_theme_secondary">#BDBDBD</color>
+    <color name="md_theme_onSecondary">#000000</color>
+    <color name="md_theme_secondaryContainer">#2C2C2C</color>
+    <color name="md_theme_onSecondaryContainer">#EEEEEE</color>
+
+    <color name="md_theme_tertiary">#9E9E9E</color>
+    <color name="md_theme_onTertiary">#000000</color>
+    <color name="md_theme_tertiaryContainer">#3A3A3A</color>
+    <color name="md_theme_onTertiaryContainer">#EEEEEE</color>
+
+    <color name="md_theme_error">#F2B8B5</color>
+    <color name="md_theme_onError">#601410</color>
+    <color name="md_theme_errorContainer">#8C1D18</color>
+    <color name="md_theme_onErrorContainer">#F9DEDC</color>
+
+    <color name="md_theme_background">#000000</color>
+    <color name="md_theme_onBackground">#FFFFFF</color>
+    <color name="md_theme_surface">#000000</color>
+    <color name="md_theme_onSurface">#FFFFFF</color>
+    <color name="md_theme_surfaceVariant">#2C2C2C</color>
+    <color name="md_theme_onSurfaceVariant">#BDBDBD</color>
+
+    <color name="md_theme_outline">#757575</color>
+    <color name="md_theme_outlineVariant">#3A3A3A</color>
+    <color name="md_theme_inverseSurface">#FFFFFF</color>
+    <color name="md_theme_inverseOnSurface">#000000</color>
+    <color name="md_theme_inversePrimary">#8C2F06</color>
+
+    <color name="md_theme_surfaceDim">#000000</color>
+    <color name="md_theme_surfaceBright">#3A3A3A</color>
+    <color name="md_theme_surfaceContainerLowest">#000000</color>
+    <color name="md_theme_surfaceContainerLow">#121212</color>
+    <color name="md_theme_surfaceContainer">#1E1E1E</color>
+    <color name="md_theme_surfaceContainerHigh">#2C2C2C</color>
+    <color name="md_theme_surfaceContainerHighest">#3A3A3A</color>
+
+
+    <color name="md_theme_hover">#29F59E0B</color>
+</resources>

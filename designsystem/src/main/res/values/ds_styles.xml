@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Type scale. Every text in an app uses one of these, so sizes and weights stay consistent. -->
+    <style name="TextAppearance.DS.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+    <style name="TextAppearance.DS.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+    <style name="TextAppearance.DS.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+    <style name="TextAppearance.DS.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+    <style name="TextAppearance.DS.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+    <style name="TextAppearance.DS.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/ds_neutral_text_variant</item>
+    </style>
+    <style name="TextAppearance.DS.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+
+    <!-- Components. -->
+
+    <!-- A card: rounded, filled with the container colour, no outline. -->
+    <style name="Widget.DS.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">@dimen/ds_radius</item>
+        <item name="cardBackgroundColor">@color/ds_neutral_container</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- A round icon button that meets the 48 dp touch target. -->
+    <style name="Widget.DS.Button.Icon" parent="Widget.Material3.Button.IconButton">
+        <item name="android:minWidth">@dimen/ds_touch_min</item>
+        <item name="android:minHeight">@dimen/ds_touch_min</item>
+    </style>
+
+    <!-- A text button in the brand colour, for secondary actions such as "show working". -->
+    <style name="Widget.DS.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/ds_touch_min</item>
+    </style>
+    <style name="TextAppearance.DS.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+    <style name="TextAppearance.DS.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+    <style name="TextAppearance.DS.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/ds_neutral_text</item>
+    </style>
+    <style name="TextAppearance.DS.ButtonText" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/ds_brand_primary</item>
+    </style>
+
+    <!-- Text input: an outlined box with the design radius. -->
+    <style name="Widget.DS.TextInput.Outlined" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/ds_radius_small</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/ds_radius_small</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/ds_radius_small</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/ds_radius_small</item>
+    </style>
+</resources>

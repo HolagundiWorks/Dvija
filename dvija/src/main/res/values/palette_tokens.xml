@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Fixed-palette tokens: artwork that stays the same whatever the app theme (the shareable progress card is
+        always dark; the badge ink sits on gold and silver medals). App UI colours come from md_theme_* instead.
+        Named by role, so code never carries a hex value.
+    -->
+    <color name="share_card_accent">@color/md_theme_primary</color>
+    <color name="share_card_bg_top">#101010</color>
+    <color name="share_card_bg_bottom">#262626</color>
+    <color name="share_card_text">#FFFFFF</color>
+    <color name="share_card_muted">#B0B0B0</color>
+    <color name="badge_picto_ink">#2B2B2B</color>
+
+    <!--
+        Madhva Dvija brand bundle (colors.json). Launcher and brand artwork only: the app UI keeps its
+        md_theme_* tokens until the brand palette is approved for the interface (see docs/split/AUDIT.md, section 21).
+    -->
+    <color name="brand_burnt_orange">#8C2F06</color>
+    <color name="brand_amber_orange">#F59E0B</color>
+    <color name="brand_ivory">#FFF8E8</color>
+    <color name="brand_ink">#211713</color>
+    <color name="brand_launcher_background">@color/brand_burnt_orange</color>
+</resources>

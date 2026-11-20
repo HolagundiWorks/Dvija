@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">@color/md_theme_background</color>
+    <color name="white">@color/md_theme_onSurface</color>
+    <color name="accent">@color/md_theme_primary</color>
+    <color name="white_90">#E6FFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+    <color name="white_55">#8CFFFFFF</color>
+</resources>

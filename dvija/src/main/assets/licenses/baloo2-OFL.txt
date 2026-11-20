@@ -1,0 +1,9 @@
+﻿Baloo 2
+Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Version 1.700 (variable font, weight 400-800)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+Licence FAQ and text: http://scripts.sil.org/OFL  (https://openfontlicense.org/)
+
+The font file is used unmodified (baloo2_variable.ttf, copied from the owner's Sarala-Kannada project).
+The full OFL 1.1 text must accompany any redistribution of the font.

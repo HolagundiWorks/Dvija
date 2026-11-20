@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the Madhva Dvija brand bundle (icons/adaptive_foreground.svg). Do not hand-edit. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+    <path android:fillColor="#F59E0B" android:pathData="M202,512 a310,310 0 1,0 620,0 a310,310 0 1,0 -620,0 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M216.40,599.72 Q237.86,616.00 216.40,625.62 Q194.94,616.00 216.40,599.72 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M269.68,653.00 Q253.40,674.46 243.78,653.00 Q253.40,631.54 269.68,653.00 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M216.40,706.28 Q194.94,690.00 216.40,680.38 Q237.86,690.00 216.40,706.28 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M163.12,653.00 Q179.40,631.54 189.02,653.00 Q179.40,674.46 163.12,653.00 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M275.60,658.92 Q297.06,675.20 275.60,684.82 Q254.14,675.20 275.60,658.92 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M328.88,712.20 Q312.60,733.66 302.98,712.20 Q312.60,690.74 328.88,712.20 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M275.60,765.48 Q254.14,749.20 275.60,739.58 Q297.06,749.20 275.60,765.48 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M222.32,712.20 Q238.60,690.74 248.22,712.20 Q238.60,733.66 222.32,712.20 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M334.80,718.12 Q356.26,734.40 334.80,744.02 Q313.34,734.40 334.80,718.12 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M388.08,771.40 Q371.80,792.86 362.18,771.40 Q371.80,749.94 388.08,771.40 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M334.80,824.68 Q313.34,808.40 334.80,798.78 Q356.26,808.40 334.80,824.68 Z" />
+    <path android:fillColor="#FFF8E8" android:pathData="M281.52,771.40 Q297.80,749.94 307.42,771.40 Q297.80,792.86 281.52,771.40 Z" />
+</vector>
