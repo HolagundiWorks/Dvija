@@ -1,0 +1,13 @@
+package com.hcworks.madhvadvija.container
+
+import android.content.Context
+import com.hcworks.madhvadvija.data.OnboardingDraftStore
+import com.hcworks.madhvadvija.data.PracticeDatabase
+import com.hcworks.madhvadvija.data.ProfileRepository
+
+/** Manual dependency container (spec section 13 allows the project convention; there is no Hilt yet). */
+class AppContainer(context: Context) {
+    val database: PracticeDatabase = PracticeDatabase.open(context)
+    val draftStore: OnboardingDraftStore = OnboardingDraftStore(context)
+    val profiles: ProfileRepository = ProfileRepository(database)
+}

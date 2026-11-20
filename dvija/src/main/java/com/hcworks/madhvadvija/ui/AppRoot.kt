@@ -1,0 +1,114 @@
+package com.hcworks.madhvadvija.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.hcworks.madhvadvija.R
+import com.hcworks.madhvadvija.container.AppContainer
+import com.hcworks.madhvadvija.onboarding.OnboardingViewModel
+import com.hcworks.madhvadvija.ui.onboarding.OnboardingScreen
+import com.hcworks.madhvadvija.ui.screens.PlaceholderScreen
+import com.hcworks.madhvadvija.ui.theme.DvijaText
+
+/** Typed destinations (spec section 4). Settings sits in the top app bar, not in the rail. */
+enum class Destination(val route: String, val label: Int, val icon: Int) {
+    DASHBOARD("dashboard", R.string.nav_dashboard, R.drawable.ic_dashboard),
+    NITYANUSHTHANA("nityanushthana", R.string.nav_nityanushthana, R.drawable.ic_sun),
+    PATHANA("pathana", R.string.nav_pathana, R.drawable.ic_japa_eda),
+    PROGRESS("progress", R.string.nav_progress, R.drawable.ic_nav_calendar),
+    RESOURCES("resources", R.string.nav_resources, R.drawable.ic_nav_library),
+    SETTINGS("settings", R.string.nav_settings, R.drawable.ic_nav_settings),
+}
+
+private val RailDestinations = listOf(
+    Destination.DASHBOARD,
+    Destination.NITYANUSHTHANA,
+    Destination.PATHANA,
+    Destination.PROGRESS,
+    Destination.RESOURCES,
+)
+
+/**
+ * Root: onboarding until the profile is complete, then the landscape shell with a navigation rail.
+ * Room decides which one shows, so a relaunch after Finish goes straight to the dashboard.
+ */
+@Composable
+fun AppRoot(container: AppContainer) {
+    val complete by container.profiles.observeOnboardingComplete().collectAsStateWithLifecycle(initialValue = null)
+    when (complete) {
+        null -> Box(Modifier.fillMaxSize())
+        false -> {
+            val viewModel: OnboardingViewModel = viewModel { OnboardingViewModel(container) }
+            OnboardingScreen(viewModel = viewModel, onFinished = {})
+        }
+        true -> MainShell()
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun MainShell() {
+    val navController = rememberNavController()
+    val entry by navController.currentBackStackEntryAsState()
+    val current = Destination.entries.firstOrNull { it.route == entry?.destination?.route } ?: Destination.DASHBOARD
+
+    Row(Modifier.fillMaxSize()) {
+        NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+            RailDestinations.forEach { destination ->
+                NavigationRailItem(
+                    selected = current == destination,
+                    onClick = {
+                        navController.navigate(destination.route) {
+                            popUpTo(navController.graph.startDestinationId)
+                            launchSingleTop = true
+                        }
+                    },
+                    icon = { Icon(painterResource(destination.icon), contentDescription = null) },
+                    label = { DvijaText(stringResource(destination.label), style = MaterialTheme.typography.labelMedium) },
+                )
+            }
+        }
+        Column(Modifier.fillMaxSize()) {
+            TopAppBar(
+                title = { DvijaText(stringResource(current.label), style = MaterialTheme.typography.titleLarge) },
+                actions = {
+                    IconButton(onClick = { navController.navigate(Destination.SETTINGS.route) }) {
+                        Icon(painterResource(Destination.SETTINGS.icon), contentDescription = stringResource(R.string.nav_settings))
+                    }
+                },
+            )
+            NavHost(
+                navController = navController,
+                startDestination = Destination.DASHBOARD.route,
+                modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+            ) {
+                Destination.entries.forEach { destination ->
+                    composable(destination.route) {
+                        PlaceholderScreen(titleRes = destination.label)
+                    }
+                }
+            }
+        }
+    }
+}
