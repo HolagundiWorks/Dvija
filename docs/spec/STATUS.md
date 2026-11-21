@@ -75,9 +75,9 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Theme:** Dark applies (amber accent, dark surfaces) and "Follow device" restores the light theme. Checked.
 - **Activity switch:** Naivedya (household) turned on; it appeared in today's Nityanushthana list. Turned off again. Checked.
 - **Reminders:** the switch turns the periodic work on and shows the notification channel `sandhya_reminders`. A reminder was posted at 08:26 with the earlier wording ("3 Sandhya session(s) are still open today.").
-- **Reminder timing (changed):** the worker now posts only while a Sandhya period is current by the device clock and still pending, and it names that period (`ReminderRules`, 3 unit tests). The earlier version posted at any hour, including night. The new wording was not seen on the device: the scroll could not be driven to the switch reliably, so the test left reminders on.
+- **Reminder timing (changed):** the worker now posts only while a Sandhya period is current by the device clock and still pending, and it names that period (`ReminderRules`, 3 unit tests). The earlier version posted at any hour, including night. On the device (08:36, Pratah pending), turning the switch off and on posted "Pratah Sandhyavandana is still open today. Record it when you can." The switch was left on, as it is now. The night case (no reminder) is covered by the unit tests only: the device clock was not moved.
 - **Android 12 (API 31) on the test phone:** the app asks for notification permission only on Android 13 and later, so no prompt is expected here. Not checked on Android 13+.
-- **Test-phone state left as-is:** reminders are on (they were off before this run). Turn them off in Settings to match the earlier state.
+- **Test-phone state:** reminders are on, as the test left them. They were off before the run.
 - **Ashrama dialog:** not yet checked on the device.
 
 ## Not done
