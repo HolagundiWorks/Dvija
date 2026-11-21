@@ -274,11 +274,17 @@ labels. The bottom bar and top bar use Material defaults for their shapes (secti
   - Pass 3: full rerun. Scanner reports 0; build and 48 unit tests pass; a planted violation is caught; device dashboard and Progress render correctly.
 - Not rerun: instrumented tests (no data code changed in this pass; they were 7 passing on 21 Nov).
 
-## 9. Open items
+## 9. Completed and open items
 
-1. Merge the duplicate `DashCard` (Dashboard and Nityanushthana or Pathana) and move it, with `ToggleRow` and
-   `StateChip`, into the design system.
-2. Recolour the launcher and notification artwork to the earth palette, or keep the board colours as a separate brand mark.
-3. Add the OFL licence text for Noto Sans Kannada and Devanagari to the licences folder.
-4. Kannada strings and a native review (not started).
-5. Decide whether the navigation indicator and top bar button should be pills or 8 dp rounded rectangles.
+Completed (21 Nov 2026):
+- `SectionCard` (design system) replaces the two duplicate card components of the dashboard and the practice screens.
+- Unused strings (nine) and icons (three) removed; the build confirms nothing referenced them.
+- OFL licence texts for Noto Sans Kannada and Devanagari added to the licences folder, with their copyright lines.
+- Device checks: the ashrama change dialog (cancel leaves the setting unchanged), and the Gayatri +1 count (count goes to 1).
+
+Open (needs a decision or a source from the owner):
+1. Recolour the launcher and notification artwork to the earth palette, or keep the board colours as a separate brand mark.
+2. Kannada strings and a native review. Not started, because the wording needs a reviewer.
+3. Decide whether the navigation indicator and top bar button should be pills or 8 dp rounded rectangles.
+4. Ritual guides and Resources content, which need verified references.
+5. Spec section 2 still says landscape-first; update it and `AGENTS.md` when confirmed.
