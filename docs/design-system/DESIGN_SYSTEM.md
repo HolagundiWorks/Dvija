@@ -311,6 +311,7 @@ Carbon redesign (latest):
 ## 8. Checks
 
 - `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- Panchanga card (22 Nov 2026 session, owner decision): a Panchanga card at the end of the dashboard shows today's Tithi (with paksha), Nakshatra, Vara and Masa from the Sri Raghavendra Swami Matha (Mantralaya) daily page. It is the only network use: the app now has the INTERNET permission, the fetch sends only the date, and it runs once per local day on a background thread, separately from the practice data. No retry until the next day. The other nine mutts are not shown. `PanchangaParserTest` (4 tests) covers the parser; `:dvija:testDebugUnitTest`: 61 pass, 0 failures; token scan 0 violations. Device: the live page answered and the card showed today's values, no fatal exceptions.
 - Bar removed (22 Nov 2026 session): the coloured bar under each period on the dashboard's today card is gone (`StateChip` deleted). `:dvija:testDebugUnitTest`: 57 pass; token scan 0 violations. Device: bars gone, icons and rings keep their colours.
 - Ring finish (22 Nov 2026 session): gaps between bands are 2 dp in the card colour instead of grey hairlines; empty bands are lighter; the edge is a lighter outline. `:dvija:testDebugUnitTest`: 57 pass; token scan 0 violations. Device: checked on the dashboard.
 - Weekly rings and icons (22 Nov 2026 session): the ring is split into three horizontal bands (Pratah top, Madhyahna middle, Sayam bottom) instead of wedges. Completed, Pending and Skipped have no state icon. `:dvija:testDebugUnitTest`: 57 pass, 0 failures; token scan 0 violations. Device: bands and colours seen on the dashboard; the Today chips show colour only for Completed and Pending.
@@ -340,3 +341,5 @@ Open (needs a decision or a source from the owner):
 3. Decide whether the navigation indicator and top bar button should be pills or 8 dp rounded rectangles.
 4. Ritual guides and Resources content, which need verified references.
 5. Spec section 2 still says landscape-first; update it and `AGENTS.md` when confirmed.
+6. Spec section 2 and `NOTICE.txt` / About text now differ: the app is no longer offline-only, because of the Panchanga card (INTERNET permission). The spec needs the same change before release.
+7. Other mutts' Panchanga: Udupi and other mutt sources have no verified live feed. Shown only when a source is verified.

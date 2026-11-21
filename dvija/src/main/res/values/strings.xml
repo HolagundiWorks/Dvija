@@ -15,7 +15,7 @@
     <string name="action_finish">Finish</string>
     <string name="action_edit">Edit</string>
     <string name="welcome_title">Welcome</string>
-    <string name="welcome_body">Madhva Dvija helps you keep a daily practice routine. It works offline on this device, with no login and no account. It tracks what you do. It does not decide your ritual procedure or your eligibility. Your Guru and your family tradition decide those.</string>
+    <string name="welcome_body">Madhva Dvija helps you keep a daily practice routine. It works offline on this device, with no login and no account. The one exception is the Panchanga card, which reads the daily page of Sri Raghavendra Swami Matha, Mantralaya. It tracks what you do. It does not decide your ritual procedure or your eligibility. Your Guru and your family tradition decide those.</string>
     <string name="ashrama_title">Choose your ashrama</string>
     <string name="ashrama_help">Choose the ashrama that applies to you. It changes suggested activities, not your spiritual eligibility. You can change it later in Settings.</string>
     <string name="ashrama_brahmachari">Brahmachari</string>
@@ -133,7 +133,14 @@
     <string name="settings_section_reminders">Reminders</string>
     <string name="settings_reminders_notice">Local to this device. Notification permission is requested only when you turn reminders on.</string>
     <string name="settings_section_about">About and privacy</string>
-    <string name="settings_about_body">Madhva Dvija %1$s. Offline. No account, no analytics, no network use.</string>
+    <string name="settings_about_body">Madhva Dvija %1$s. Offline. No account, no analytics. The only network use is the Panchanga card, which reads the Mantralaya daily page once a day. Only the date is sent.</string>
+    <string name="dashboard_panchanga">Panchanga</string>
+    <string name="panchanga_tithi">Tithi</string>
+    <string name="panchanga_nakshatra">Nakshatra</string>
+    <string name="panchanga_vara">Vara</string>
+    <string name="panchanga_masa">Masa</string>
+    <string name="panchanga_source">Source: Sri Raghavendra Swami Matha, Mantralaya (daily page). Today only.</string>
+    <string name="panchanga_unavailable">Not available. This card needs an internet connection, and the source must answer.</string>
     <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded.</string>
     <string name="settings_privacy_paddhati">The app tracks what you do. It does not prescribe procedure. Your Guru and tradition decide that.</string>
     <string name="resources_empty_title">No verified references yet</string>

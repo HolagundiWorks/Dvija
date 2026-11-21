@@ -4,15 +4,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hcworks.madhvadvija.container.AppContainer
 import com.hcworks.madhvadvija.data.DailyActivityEntity
+import com.hcworks.madhvadvija.data.PanchangaSource
 import com.hcworks.madhvadvija.data.PracticeDatabase
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.DashboardLogic
 import com.hcworks.madhvadvija.domain.DateKeys
+import com.hcworks.madhvadvija.domain.PanchangaDay
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import java.util.Calendar
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -44,6 +48,10 @@ data class DashboardState(
     val todayItems: List<TodayItem> = emptyList(),
     val nextItem: TodayItem? = null,
     val trackedIds: Set<String> = emptySet(),
+    /** Today's Panchanga, or null when the source has not answered for the day (see [panchangaChecked]). */
+    val panchanga: PanchangaDay? = null,
+    /** True once the Panchanga fetch for the current day has finished, whether or not it found anything. */
+    val panchangaChecked: Boolean = false,
 )
 
 /**
@@ -86,7 +94,18 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
                         )
                     }
                 }
-                .collect { _state.value = it }
+                .collect { _state.value = it.copy(panchanga = _state.value.panchanga, panchangaChecked = _state.value.panchangaChecked) }
+        }
+        // The Panchanga is fetched once per local day, apart from the practice data, so a slow or missing connection
+        // never holds the dashboard back. If it fails, the card says so; there is no retry until the next day.
+        viewModelScope.launch {
+            DateKeys.minuteTicks()
+                .map { DateKeys.of(it) }
+                .distinctUntilChanged()
+                .collect { today ->
+                    val day = withContext(Dispatchers.IO) { PanchangaSource.fetch(today) }
+                    _state.value = _state.value.copy(panchanga = day, panchangaChecked = true)
+                }
         }
     }
 

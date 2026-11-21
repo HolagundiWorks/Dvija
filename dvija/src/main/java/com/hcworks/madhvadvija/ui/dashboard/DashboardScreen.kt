@@ -76,6 +76,7 @@ fun DashboardScreen(viewModel: DashboardViewModel) {
         Week(state)
         JapaGoalCard(state)
         TodayCard(state)
+        PanchangaCard(state)
         Spacer(Modifier.height(Space.S8))
     }
 }
@@ -206,6 +207,43 @@ private fun JapaGoalLine(name: Int, tracked: Boolean, goal: Long?, modifier: Mod
             else -> stringResource(R.string.dashboard_not_tracked)
         }
         DvijaText(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/**
+ * Today's Panchanga from the Mantralaya daily page. Shown only for the current day. While the fetch is pending nothing
+ * is shown; if it found nothing, a plain note says so. Values are the source's names.
+ */
+@Composable
+private fun PanchangaCard(state: DashboardState) {
+    SectionCard(modifier = Modifier.fillMaxWidth(), title = R.string.dashboard_panchanga, icon = R.drawable.ic_menu_book) {
+        val day = state.panchanga?.takeIf { it.date == state.today }
+        when {
+            day != null -> {
+                PanchangaLine(R.string.panchanga_tithi, "${day.tithi} · ${day.paksha}")
+                PanchangaLine(R.string.panchanga_nakshatra, day.nakshatra)
+                PanchangaLine(R.string.panchanga_vara, day.vara)
+                PanchangaLine(R.string.panchanga_masa, day.masa)
+                DvijaText(
+                    stringResource(R.string.panchanga_source),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            state.panchangaChecked && state.panchanga == null -> DvijaText(
+                stringResource(R.string.panchanga_unavailable),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PanchangaLine(label: Int, value: String) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        DvijaText(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        DvijaText(value, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.End, modifier = Modifier.weight(Grid.Equal))
     }
 }
 
