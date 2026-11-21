@@ -14,6 +14,13 @@ object PracticeRules {
         else -> ActivityState.COMPLETED
     }
 
+    /**
+     * The state a period returns to when its record is reopened (undo, or a removed excuse). A past day cannot still
+     * be pending, so an open period on a past [date] is MISSED. Dates are local "yyyy-MM-dd".
+     */
+    fun reopened(date: String, today: String): ActivityState =
+        if (date < today) ActivityState.MISSED else ActivityState.PENDING
+
     /** A personal goal is reached when the total meets it. With no goal, nothing is reached automatically. */
     fun goalReached(total: Long, goal: Long?): Boolean = goal != null && goal > 0 && total >= goal
 

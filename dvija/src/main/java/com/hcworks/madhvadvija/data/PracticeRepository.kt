@@ -20,9 +20,10 @@ class PracticeRepository(private val db: PracticeDatabase) {
     fun observeTotals(): Flow<List<SessionTotal>> = db.sessions().observeTotals()
 
     /** Marks one period done, or undoes it. Only the day that is open can change; past days are read-only for now. */
-    suspend fun toggle(date: String, activityId: String, period: RitualPeriod, now: Long) = db.withTransaction {
+    suspend fun toggle(date: String, activityId: String, period: RitualPeriod, now: Long, today: String) = db.withTransaction {
         val row = db.dailyActivities().find(profileId, date, activityId, period.name) ?: return@withTransaction
-        val next = PracticeRules.toggled(ActivityState.valueOf(row.state))
+        val current = ActivityState.valueOf(row.state)
+        val next = if (current == ActivityState.COMPLETED) PracticeRules.reopened(date, today) else PracticeRules.toggled(current)
         db.dailyActivities().setState(row.id, next.name)
         db.sessions().insert(
             PracticeSessionEntity(
@@ -37,9 +38,9 @@ class PracticeRepository(private val db: PracticeDatabase) {
     }
 
     /** The user excuses one period (spec section 5). EXCUSED is never set automatically. Reverting it clears the excuse. */
-    suspend fun setExcused(date: String, activityId: String, period: RitualPeriod, excused: Boolean, now: Long) = db.withTransaction {
+    suspend fun setExcused(date: String, activityId: String, period: RitualPeriod, excused: Boolean, now: Long, today: String) = db.withTransaction {
         val row = db.dailyActivities().find(profileId, date, activityId, period.name) ?: return@withTransaction
-        val next = if (excused) ActivityState.EXCUSED else ActivityState.PENDING
+        val next = if (excused) ActivityState.EXCUSED else PracticeRules.reopened(date, today)
         db.dailyActivities().setState(row.id, next.name)
         db.sessions().insert(
             PracticeSessionEntity(

@@ -73,7 +73,6 @@
     <string name="finish_title">Ready to start</string>
     <string name="finish_body">Finishing saves your routine on this device and creates today\'s activities. You can change any choice later in Settings.</string>
     <string name="dashboard_title">Dashboard</string>
-    <string name="placeholder_body">This section is part of a later milestone and is not built yet.</string>
     <string name="settings_title">Settings</string>
     <string name="paddhati_guru_family">Guru or family-prescribed (label only)</string>
     <string name="paddhati_guru_family_desc">Records your tradition as a label. No procedure is shown from this choice.</string>
@@ -138,4 +137,11 @@
     <string name="settings_privacy_paddhati">The app tracks what you do. It does not prescribe procedure. Your Guru and tradition decide that.</string>
     <string name="progress_title">Progress</string>
     <string name="resources_title">Resources</string>
+    <string name="resources_empty_title">No verified references yet</string>
+    <string name="resources_empty_body">Resources appear here only once their source is verified. Until then nothing is shown, so no procedure is guessed.</string>
+    <string name="progress_help">The last 30 days of Sandhyavandana. Mark a past period done or excused if you missed recording it. Each change is kept in the record.</string>
+    <string name="progress_completed_days">Days complete: %1$d of %2$d</string>
+    <string name="progress_not_tracked">Sandhyavandana is not tracked. Turn it on in Settings to see your history here.</string>
+    <string name="progress_excuse">Excuse</string>
+    <string name="progress_remove_excuse">Remove excuse</string>
 </resources>

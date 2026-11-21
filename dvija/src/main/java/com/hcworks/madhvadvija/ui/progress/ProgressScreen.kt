@@ -1,0 +1,165 @@
+package com.hcworks.madhvadvija.ui.progress
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.hcworks.madhvadvija.R
+import com.hcworks.madhvadvija.domain.ActivityState
+import com.hcworks.madhvadvija.domain.DashboardLogic
+import com.hcworks.madhvadvija.domain.ProgressRules
+import com.hcworks.madhvadvija.domain.RitualPeriod
+import com.hcworks.madhvadvija.ui.theme.DvijaText
+import java.text.SimpleDateFormat
+import java.util.Locale
+
+/** Progress (spec section 4): the last 30 days of Sandhyavandana, with corrections for past periods. */
+@Composable
+fun ProgressScreen(viewModel: ProgressViewModel) {
+    val state by viewModel.state.collectAsState()
+    if (!state.loaded) return
+
+    Column(Modifier.fillMaxWidth().testTag("progress"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        DvijaText(
+            stringResource(R.string.progress_help),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (!state.sandhyaEnabled) {
+            DvijaText(stringResource(R.string.progress_not_tracked), style = MaterialTheme.typography.bodyLarge)
+        } else {
+            DvijaText(
+                stringResource(R.string.progress_completed_days, state.completedDays, ProgressRules.WINDOW_DAYS),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.testTag("progress_summary"),
+            )
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(state.days, key = { it.date }) { day ->
+                    DayRow(
+                        day = day,
+                        today = state.today,
+                        onToggle = { period -> viewModel.togglePeriod(day.date, period) },
+                        onExcuse = { period, excused -> viewModel.setExcused(day.date, period, excused) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DayRow(
+    day: ProgressDay,
+    today: String,
+    onToggle: (RitualPeriod) -> Unit,
+    onExcuse: (RitualPeriod, Boolean) -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.small)
+            .padding(12.dp)
+            .testTag("day_${day.date}"),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.width(150.dp)) {
+            DvijaText(formatDate(day.date), style = MaterialTheme.typography.titleSmall)
+            DvijaText(
+                stringResource(stateRes(day.dayState)),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        DashboardLogic.SANDHYA_PERIODS.forEach { period ->
+            val periodState = day.periods[period]
+            val editable = ProgressRules.isEditable(day.date, today, periodState)
+            PeriodCell(
+                date = day.date,
+                period = period,
+                state = periodState,
+                editable = editable,
+                onToggle = { onToggle(period) },
+                onExcuse = { excused -> onExcuse(period, excused) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PeriodCell(
+    date: String,
+    period: RitualPeriod,
+    state: ActivityState?,
+    editable: Boolean,
+    onToggle: () -> Unit,
+    onExcuse: (Boolean) -> Unit,
+    modifier: Modifier,
+) {
+    Column(modifier.padding(horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        DvijaText(stringResource(periodRes(period)), style = MaterialTheme.typography.labelLarge)
+        DvijaText(stringResource(stateLabelRes(state)), style = MaterialTheme.typography.bodySmall)
+        if (editable) {
+            Row(horizontalArrangement = Arrangement.Center) {
+                TextButton(
+                    onClick = onToggle,
+                    modifier = Modifier.testTag("toggle_${date}_${period.name}"),
+                ) {
+                    DvijaText(
+                        stringResource(if (state == ActivityState.COMPLETED) R.string.action_undo else R.string.practice_mark_done),
+                    )
+                }
+                if (ProgressRules.canExcuse(state) || state == ActivityState.EXCUSED) {
+                    val excused = state == ActivityState.EXCUSED
+                    TextButton(
+                        onClick = { onExcuse(!excused) },
+                        modifier = Modifier.testTag("excuse_${date}_${period.name}"),
+                    ) {
+                        DvijaText(
+                            stringResource(if (excused) R.string.progress_remove_excuse else R.string.progress_excuse),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun formatDate(date: String): String {
+    val parsed = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(date) ?: return date
+    return SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(parsed)
+}
+
+private fun periodRes(p: RitualPeriod): Int = when (p) {
+    RitualPeriod.PRATAH -> R.string.period_pratah
+    RitualPeriod.MADHYAHNA -> R.string.period_madhyahna
+    RitualPeriod.SAYAM -> R.string.period_sayam
+    RitualPeriod.RATRI -> R.string.period_ratri
+    RitualPeriod.ANYTIME -> R.string.period_anytime
+}
+
+private fun stateRes(s: ActivityState): Int = when (s) {
+    ActivityState.COMPLETED -> R.string.state_completed
+    ActivityState.MISSED, ActivityState.SKIPPED -> R.string.state_missed
+    ActivityState.PENDING -> R.string.state_pending
+    ActivityState.NOT_DUE -> R.string.state_not_due
+    ActivityState.NOT_APPLICABLE -> R.string.state_not_applicable
+    ActivityState.EXCUSED -> R.string.state_excused
+}
+
+private fun stateLabelRes(s: ActivityState?): Int = if (s == null) R.string.dashboard_not_tracked else stateRes(s)

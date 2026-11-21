@@ -15,6 +15,12 @@ class PracticeRulesTest {
     }
 
     @Test
+    fun reopened_onToday_isPending_onPastDay_isMissed() {
+        assertEquals(ActivityState.PENDING, PracticeRules.reopened("2026-11-21", "2026-11-21"))
+        assertEquals(ActivityState.MISSED, PracticeRules.reopened("2026-11-20", "2026-11-21"))
+    }
+
+    @Test
     fun goal_isReachedOnlyWhenSet() {
         assertFalse(PracticeRules.goalReached(500, null))
         assertFalse(PracticeRules.goalReached(107, 108))

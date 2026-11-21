@@ -53,10 +53,17 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Checked:** `:dvija:assembleDebug` passes; `:dvija:testDebugUnitTest` passes (32 tests: onboarding rules 9, activity catalogue 6, colour contrast 2, dashboard logic 12, practice rules 3). Device (landscape, Samsung, serial R9ZN608PGKD): dashboard and Settings load with the saved Grihastha profile and its switches.
 - **Not checked on the device:** the ashrama change dialog and its effect on today's rows; toggle writes; reminders; theme switching; the goal fields.
 
+## Progress and Resources (built; checked on device)
+
+- **Progress:** the last 30 days of Sandhyavandana, newest first, with the day's state and each period's state. Each past period can be marked done or undone, or excused. Excusing a completed period is refused, so an excuse never overwrites a record. Future days and days before the routine cannot be changed (`ProgressRules`).
+- **Corrections keep the record:** every change is an audited session row (`PracticeRepository`). Undoing a past completed period or removing an excuse returns it to MISSED, not PENDING, because a past day cannot still be pending (`PracticeRules.reopened`). This was a bug found on the device and fixed in this batch.
+- **Resources:** the empty state only. No reference is listed until its source is verified (spec section 6). The placeholder screen and its string were removed.
+- **Checked:** unit tests (39 pass: progress rules 7, practice rules 4, plus the earlier 28). Device: Progress lists 30 days; Excuse then Remove excuse on a past period writes and reverts; a past pending period shows MISSED after reopening Progress; Resources shows the empty state.
+- **Not checked:** the 30-day list on a longer history (only a few days have rows); Progress with Sandhya switched off (message shown, not tapped); the layout at phone-portrait width (the app is landscape-first).
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text or duration logs remain.
-- **Progress screen** (30-day history, past-day corrections, EXCUSED action) and **Resources screen** (verified references only) are still placeholders.
 - **M5 Grihastha extras:** profile switching with revisions, history preserved.
 - **M6 Content:** reviewed references only (`ContentReference`). No procedure is shown anywhere yet. The Views-era bundled texts were removed on purpose.
 - **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`, awaiting native review), migration tests, timezone handling, midnight refresh (the dashboard refreshes only when opened), JSON backup export and import.

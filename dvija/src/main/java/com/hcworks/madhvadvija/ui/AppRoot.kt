@@ -33,7 +33,9 @@ import com.hcworks.madhvadvija.ui.dashboard.DashboardViewModel
 import com.hcworks.madhvadvija.ui.practice.NityanushthanaScreen
 import com.hcworks.madhvadvija.ui.practice.PathanaScreen
 import com.hcworks.madhvadvija.ui.practice.PracticeViewModel
-import com.hcworks.madhvadvija.ui.screens.PlaceholderScreen
+import com.hcworks.madhvadvija.ui.progress.ProgressScreen
+import com.hcworks.madhvadvija.ui.progress.ProgressViewModel
+import com.hcworks.madhvadvija.ui.resources.ResourcesScreen
 import com.hcworks.madhvadvija.ui.settings.SettingsScreen
 import com.hcworks.madhvadvija.ui.settings.SettingsViewModel
 import com.hcworks.madhvadvija.ui.theme.DvijaText
@@ -126,10 +128,12 @@ private fun MainShell(container: AppContainer) {
                     val settings: SettingsViewModel = viewModel { SettingsViewModel(container) }
                     SettingsScreen(settings)
                 }
-                Destination.entries.filter { it !in setOf(Destination.DASHBOARD, Destination.NITYANUSHTHANA, Destination.PATHANA, Destination.SETTINGS) }.forEach { destination ->
-                    composable(destination.route) {
-                        PlaceholderScreen(titleRes = destination.label)
-                    }
+                composable(Destination.PROGRESS.route) {
+                    val progress: ProgressViewModel = viewModel { ProgressViewModel(container) }
+                    ProgressScreen(progress)
+                }
+                composable(Destination.RESOURCES.route) {
+                    ResourcesScreen()
                 }
             }
         }

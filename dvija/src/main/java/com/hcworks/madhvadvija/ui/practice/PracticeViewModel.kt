@@ -86,7 +86,7 @@ class PracticeViewModel(
 
     /** Toggling is allowed for today only. */
     fun toggle(activityId: String, period: RitualPeriod) {
-        viewModelScope.launch { container.practice.toggle(today, activityId, period, nowMillis()) }
+        viewModelScope.launch { container.practice.toggle(today, activityId, period, nowMillis(), today) }
     }
 
     fun logCount(activityId: String, amount: Long) {
