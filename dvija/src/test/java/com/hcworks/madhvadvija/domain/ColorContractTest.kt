@@ -1,8 +1,8 @@
-package com.hcworks.madhvadvija.domain
+﻿package com.hcworks.madhvadvija.domain
 
 import androidx.compose.ui.graphics.Color
-import com.hcworks.madhvadvija.ui.theme.DarkColors
-import com.hcworks.madhvadvija.ui.theme.LightColors
+import com.hcworks.madhvadvija.designsystem.DarkColors
+import com.hcworks.madhvadvija.designsystem.LightColors
 import kotlin.math.pow
 import org.junit.Assert.assertTrue
 import org.junit.Test

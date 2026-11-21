@@ -1,4 +1,6 @@
-package com.hcworks.madhvadvija.ui
+﻿package com.hcworks.madhvadvija.ui
+
+import com.hcworks.madhvadvija.designsystem.Space
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,7 +39,7 @@ import com.hcworks.madhvadvija.ui.progress.ProgressViewModel
 import com.hcworks.madhvadvija.ui.resources.ResourcesScreen
 import com.hcworks.madhvadvija.ui.settings.SettingsScreen
 import com.hcworks.madhvadvija.ui.settings.SettingsViewModel
-import com.hcworks.madhvadvija.ui.theme.DvijaText
+import com.hcworks.madhvadvija.designsystem.DvijaText
 
 /** Typed destinations (spec section 4). Settings sits in the top app bar, not in the bottom bar. */
 enum class Destination(val route: String, val label: Int, val icon: Int) {
@@ -101,7 +103,7 @@ private fun MainShell(container: AppContainer) {
         NavHost(
             navController = navController,
             startDestination = Destination.DASHBOARD.route,
-            modifier = Modifier.weight(1f).padding(horizontal = 16.dp),
+            modifier = Modifier.weight(1f).padding(horizontal = Space.S16),
         ) {
             composable(Destination.DASHBOARD.route) {
                 val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }

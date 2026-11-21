@@ -1,4 +1,4 @@
-import java.util.Properties
+﻿import java.util.Properties
 
 // Madhva Dvija: daily Nityanushthana companion (Final Developer Specification v1.0).
 // Jetpack Compose, Material 3, Room and DataStore. Offline only: no internet permission.
@@ -82,6 +82,7 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation(project(":shared:core"))
+    implementation(project(":designsystem"))
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")

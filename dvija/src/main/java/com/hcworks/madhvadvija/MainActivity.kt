@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija
+﻿package com.hcworks.madhvadvija
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -8,8 +8,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import com.hcworks.madhvadvija.container.AppContainer
 import com.hcworks.madhvadvija.ui.AppRoot
-import com.hcworks.madhvadvija.ui.theme.MadhvaDvijaTheme
-import com.hcworks.madhvadvija.ui.theme.ThemeMode
+import com.hcworks.madhvadvija.designsystem.MadhvaDvijaTheme
+import com.hcworks.madhvadvija.designsystem.ThemeMode
 
 class MainActivity : ComponentActivity() {
     private val container: AppContainer get() = (application as DvijaApp).container

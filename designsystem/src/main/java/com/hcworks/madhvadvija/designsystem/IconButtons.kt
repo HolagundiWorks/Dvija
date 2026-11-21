@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija.ui.components
+﻿package com.hcworks.madhvadvija.designsystem
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.FilledIconButton
@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.hcworks.madhvadvija.ui.theme.Dimens
 
 /** Primary item action (for example Mark done). 48 dp touch target. The description is read by screen readers. */
 @Composable
@@ -22,10 +21,10 @@ fun FilledItemIcon(
 ) {
     FilledIconButton(
         onClick = onClick,
-        shape = Dimens.CornerShape,
-        modifier = modifier.size(48.dp).let { if (testTag != null) it.testTag(testTag) else it },
+        shape = Radius.Shape,
+        modifier = modifier.size(Size.TouchTarget).let { if (testTag != null) it.testTag(testTag) else it },
     ) {
-        Icon(painterResource(icon), contentDescription = description, modifier = Modifier.size(Dimens.IconAction))
+        Icon(painterResource(icon), contentDescription = description, modifier = Modifier.size(Size.IconAction))
     }
 }
 
@@ -40,9 +39,9 @@ fun OutlinedItemIcon(
 ) {
     OutlinedIconButton(
         onClick = onClick,
-        shape = Dimens.CornerShape,
-        modifier = modifier.size(48.dp).let { if (testTag != null) it.testTag(testTag) else it },
+        shape = Radius.Shape,
+        modifier = modifier.size(Size.TouchTarget).let { if (testTag != null) it.testTag(testTag) else it },
     ) {
-        Icon(painterResource(icon), contentDescription = description, modifier = Modifier.size(Dimens.IconAction))
+        Icon(painterResource(icon), contentDescription = description, modifier = Modifier.size(Size.IconAction))
     }
 }

@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija.ui.theme
+﻿package com.hcworks.madhvadvija.designsystem
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -16,11 +16,11 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 /** Configurable containers use 8 dp corners (spec section 2). Circular primitives keep their own shape. */
 val DvijaShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(8.dp),
-    large = RoundedCornerShape(8.dp),
-    extraLarge = RoundedCornerShape(8.dp),
+    extraSmall = Radius.Shape,
+    small = Radius.Shape,
+    medium = Radius.Shape,
+    large = Radius.Shape,
+    extraLarge = Radius.Shape,
 )
 
 @Composable

@@ -1,4 +1,9 @@
-package com.hcworks.madhvadvija.ui.practice
+﻿package com.hcworks.madhvadvija.ui.practice
+
+import com.hcworks.madhvadvija.designsystem.Space
+import com.hcworks.madhvadvija.designsystem.Size
+import com.hcworks.madhvadvija.designsystem.Radius
+import com.hcworks.madhvadvija.designsystem.Border
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -24,15 +29,14 @@ import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
-import com.hcworks.madhvadvija.ui.components.FilledItemIcon
-import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
-import com.hcworks.madhvadvija.ui.components.Pictogram
-import com.hcworks.madhvadvija.ui.components.SectionTitle
+import com.hcworks.madhvadvija.designsystem.FilledItemIcon
+import com.hcworks.madhvadvija.designsystem.OutlinedItemIcon
+import com.hcworks.madhvadvija.designsystem.Pictogram
+import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.periodPictogram
-import com.hcworks.madhvadvija.ui.theme.Dimens
 import androidx.compose.foundation.layout.width
-import com.hcworks.madhvadvija.ui.theme.DvijaText
+import com.hcworks.madhvadvija.designsystem.DvijaText
 
 /**
  * Nityanushthana (spec section 4): the daily Sandhya periods, Deva Puja and any household observances the user
@@ -41,7 +45,7 @@ import com.hcworks.madhvadvija.ui.theme.DvijaText
 @Composable
 fun NityanushthanaScreen(viewModel: PracticeViewModel) {
     val state by viewModel.state.collectAsState()
-    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("nityanushthana"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("nityanushthana"), verticalArrangement = Arrangement.spacedBy(Space.S12)) {
         Notice(R.string.practice_notice_nityanushthana)
         val sandhya = state.rows.filter { it.activityId == "sandhya" }
         DashCard(R.string.activity_sandhya, R.drawable.ic_wb_twilight) {
@@ -86,7 +90,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
 @Composable
 fun PathanaScreen(viewModel: PracticeViewModel) {
     val state by viewModel.state.collectAsState()
-    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("pathana"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("pathana"), verticalArrangement = Arrangement.spacedBy(Space.S12)) {
         Notice(R.string.practice_notice_pathana)
         listOf("japa_gayatri" to R.string.activity_japa_gayatri, "japa_nama" to R.string.activity_japa_nama).forEach { (id, title) ->
             val row = state.rows.firstOrNull { it.activityId == id }
@@ -101,8 +105,8 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Spacer(Modifier.height(8.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                Spacer(Modifier.height(Space.S8))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S24)) {
                     listOf(1L, 10L, 108L).forEach { amount ->
                         CountIcon(
                             amount = amount,
@@ -111,7 +115,7 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                         )
                     }
                 }
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(Space.S8))
                 ToggleRow(stringResource(R.string.practice_mark_complete), row.state, { viewModel.toggle(id, RitualPeriod.ANYTIME) }, id)
             }
         }
@@ -123,8 +127,8 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                 }
                 rows.forEach { row ->
                     DvijaText(stringResource(R.string.practice_minutes_today, row.minutes), style = MaterialTheme.typography.bodyMedium)
-                    Spacer(Modifier.height(8.dp))
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                    Spacer(Modifier.height(Space.S8))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S24)) {
                         listOf(5L, 10L, 15L).forEach { minutes ->
                             MinuteIcon(
                                 minutes = minutes,
@@ -133,7 +137,7 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                             )
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(Space.S8))
                     ToggleRow(stringResource(title), row.state, { viewModel.toggle(id, row.period) }, id)
                 }
             }
@@ -150,17 +154,17 @@ private fun Notice(text: Int) {
 private fun DashCard(title: Int, icon: Int? = null, content: @Composable () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = Dimens.CornerShape,
+        shape = Radius.Shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = BorderStroke(Border.Hairline, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.padding(16.dp)) {
+        Column(Modifier.padding(Space.S16)) {
             if (icon != null) {
                 SectionTitle(icon, title)
             } else {
                 DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(Space.S8))
             content()
         }
     }
@@ -171,14 +175,14 @@ private fun DashCard(title: Int, icon: Int? = null, content: @Composable () -> U
 private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit, testTag: String, icon: Int? = null) {
     val done = state == ActivityState.COMPLETED
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag(testTag),
+        modifier = Modifier.fillMaxWidth().padding(vertical = Space.S4).testTag(testTag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(Modifier.weight(1f).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(1f).padding(end = Space.S8), verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) {
-                Pictogram(icon, size = 20.dp, tint = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.width(12.dp))
+                Pictogram(icon, size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(Space.S12))
             }
             Column {
                 DvijaText(label, style = MaterialTheme.typography.titleSmall)

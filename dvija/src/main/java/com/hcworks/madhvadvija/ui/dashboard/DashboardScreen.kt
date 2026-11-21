@@ -1,4 +1,9 @@
-package com.hcworks.madhvadvija.ui.dashboard
+﻿package com.hcworks.madhvadvija.ui.dashboard
+
+import com.hcworks.madhvadvija.designsystem.Space
+import com.hcworks.madhvadvija.designsystem.Size
+import com.hcworks.madhvadvija.designsystem.Radius
+import com.hcworks.madhvadvija.designsystem.Border
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -30,13 +35,12 @@ import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.RitualPeriod
-import com.hcworks.madhvadvija.ui.components.Pictogram
-import com.hcworks.madhvadvija.ui.components.SectionTitle
+import com.hcworks.madhvadvija.designsystem.Pictogram
+import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.periodPictogram
-import com.hcworks.madhvadvija.ui.theme.Dimens
 import androidx.compose.foundation.layout.Box
-import com.hcworks.madhvadvija.ui.theme.DvijaText
+import com.hcworks.madhvadvija.designsystem.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -54,18 +58,18 @@ fun DashboardScreen(viewModel: DashboardViewModel) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .testTag("dashboard"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Space.S12),
     ) {
         Header(state)
         TodayPeriods(state)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S12)) {
             Streak(state, Modifier.weight(1f))
             GayatriCard(state, Modifier.weight(1f))
             NamaJapaCard(state, Modifier.weight(1f))
         }
         Week(state)
         TodayCard(state)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Space.S8))
     }
 }
 
@@ -79,7 +83,7 @@ private fun Header(state: DashboardState) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(
-            Modifier.fillMaxWidth().padding(top = 6.dp),
+            Modifier.fillMaxWidth().padding(top = Space.S6),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -96,7 +100,7 @@ private fun TodayPeriods(state: DashboardState) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             return@DashCard
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S8)) {
             PeriodChip(RitualPeriod.PRATAH, state.sandhyaPeriods[RitualPeriod.PRATAH], Modifier.weight(1f))
             PeriodChip(RitualPeriod.MADHYAHNA, state.sandhyaPeriods[RitualPeriod.MADHYAHNA], Modifier.weight(1f))
             PeriodChip(RitualPeriod.SAYAM, state.sandhyaPeriods[RitualPeriod.SAYAM], Modifier.weight(1f))
@@ -116,13 +120,13 @@ private fun Week(state: DashboardState) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 3.dp)
+                    .padding(vertical = Space.S4)
                     .semantics { contentDescription = "${formatDay(day.date)}: $spokenState" },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 DvijaText(formatDay(day.date), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                StateChip(day.state, Modifier.width(128.dp).testTag("week_${day.date}"))
+                StateChip(day.state, Modifier.width(Size.StateChipWidth).testTag("week_${day.date}"))
             }
         }
     }
@@ -131,12 +135,12 @@ private fun Week(state: DashboardState) {
 @Composable
 private fun Streak(state: DashboardState, modifier: Modifier) {
     DashCard(modifier, title = R.string.dashboard_streak) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Pictogram(R.drawable.ic_local_fire_department, size = 20.dp, tint = MaterialTheme.colorScheme.primary)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.S6)) {
+            Pictogram(R.drawable.ic_local_fire_department, size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
             DvijaText(state.streak.toString(), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
         }
         DvijaText(stringResource(R.string.dashboard_days), style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(Space.S6))
         DvijaText(
             stringResource(R.string.dashboard_streak_note),
             style = MaterialTheme.typography.bodySmall,
@@ -182,9 +186,9 @@ private fun TodayCard(state: DashboardState) {
                 style = MaterialTheme.typography.titleSmall,
             )
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Space.S8))
         state.todayItems.forEach { item ->
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(Modifier.fillMaxWidth().padding(vertical = Space.S2), horizontalArrangement = Arrangement.SpaceBetween) {
                 // Sandhya has three rows: each names its period so the rows are told apart.
                 val rowName = if (item.activityId == "sandhya") {
                     "${stringResource(activityRes(item.activityId))} · ${stringResource(periodRes(item.period))}"
@@ -202,17 +206,17 @@ private fun TodayCard(state: DashboardState) {
 private fun DashCard(modifier: Modifier, title: Int, icon: Int? = null, content: @Composable () -> Unit) {
     Card(
         modifier = modifier,
-        shape = Dimens.CornerShape,
+        shape = Radius.Shape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        border = BorderStroke(Border.Hairline, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.padding(16.dp)) {
+        Column(Modifier.padding(Space.S16)) {
             if (icon != null) {
                 SectionTitle(icon, title)
             } else {
                 DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(Space.S10))
             content()
         }
     }
@@ -230,10 +234,10 @@ private fun StateChip(state: ActivityState, modifier: Modifier = Modifier) {
     }
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = Dimens.CornerShape,
+        shape = Radius.Shape,
         colors = CardDefaults.cardColors(containerColor = container),
     ) {
-        Box(Modifier.padding(horizontal = 4.dp, vertical = 6.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(Modifier.padding(horizontal = Space.S4, vertical = Space.S6).fillMaxWidth(), contentAlignment = Alignment.Center) {
             StateGlyph(state, content, textStyle = MaterialTheme.typography.labelSmall)
         }
     }
@@ -243,8 +247,8 @@ private fun StateChip(state: ActivityState, modifier: Modifier = Modifier) {
 private fun PeriodChip(period: RitualPeriod, state: ActivityState?, modifier: Modifier) {
     val label = stringResource(periodRes(period))
     val status = state ?: ActivityState.NOT_DUE
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Pictogram(periodIcon(period), size = 20.dp, tint = MaterialTheme.colorScheme.primary)
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.S6)) {
+        Pictogram(periodIcon(period), size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
         DvijaText(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         StateChip(status, Modifier.testTag("period_${period.name.lowercase()}"))
     }

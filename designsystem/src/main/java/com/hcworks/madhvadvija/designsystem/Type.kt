@@ -1,5 +1,5 @@
-@file:OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
-package com.hcworks.madhvadvija.ui.theme
+﻿@file:OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+package com.hcworks.madhvadvija.designsystem
 
 
 import android.content.Context
@@ -10,7 +10,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.hcworks.madhvadvija.R
 
 /**
  * Typography (spec section 3). Baloo 2 is the UI face for Latin and Devanagari glyphs. Its file has no Kannada glyphs,
@@ -39,8 +38,8 @@ object ScriptFonts {
 
     /** The family for a string, by its script. Mixed text uses the script of its first letters. */
     fun familyFor(text: String): FontFamily = when {
-        text.any { it in 'ಀ'..'೿' } -> kannada ?: latinFamily()
-        text.any { it in 'ऀ'..'ॿ' } -> devanagari ?: latinFamily()
+        text.any { it in '\u0C80'..'\u0CFF' } -> kannada ?: latinFamily()
+        text.any { it in '\u0900'..'\u097F' } -> devanagari ?: latinFamily()
         else -> latinFamily()
     }
 

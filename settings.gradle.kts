@@ -15,3 +15,5 @@ dependencyResolutionManagement {
 rootProject.name = "MadhvaDvija"
 include(":dvija")
 include(":shared:core")
+include(":designsystem")
+

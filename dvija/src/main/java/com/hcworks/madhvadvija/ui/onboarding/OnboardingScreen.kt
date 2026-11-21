@@ -1,4 +1,9 @@
-package com.hcworks.madhvadvija.ui.onboarding
+﻿package com.hcworks.madhvadvija.ui.onboarding
+
+import com.hcworks.madhvadvija.designsystem.Space
+import com.hcworks.madhvadvija.designsystem.Size
+import com.hcworks.madhvadvija.designsystem.Radius
+import com.hcworks.madhvadvija.designsystem.Border
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,9 +53,8 @@ import com.hcworks.madhvadvija.domain.OnboardingState
 import com.hcworks.madhvadvija.domain.OnboardingStep
 import com.hcworks.madhvadvija.domain.PaddhatiStatus
 import com.hcworks.madhvadvija.onboarding.OnboardingViewModel
-import com.hcworks.madhvadvija.ui.components.Pictogram
-import com.hcworks.madhvadvija.ui.theme.Dimens
-import com.hcworks.madhvadvija.ui.theme.DvijaText
+import com.hcworks.madhvadvija.designsystem.Pictogram
+import com.hcworks.madhvadvija.designsystem.DvijaText
 
 /** The seven-step onboarding in landscape (spec sections 3 and 5). Content is capped in width for large screens. */
 @Composable
@@ -61,22 +65,22 @@ fun OnboardingScreen(viewModel: OnboardingViewModel, onFinished: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = Space.S16, vertical = Space.S12),
     ) {
         LinearProgressIndicator(
             progress = { (state.step.ordinal + 1f) / total },
             modifier = Modifier.fillMaxWidth().testTag("onboarding_progress"),
         )
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(Space.S16))
         Column(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .widthIn(max = 720.dp),
+                .widthIn(max = Size.ContentMaxWidth),
         ) {
             StepContent(state, viewModel)
         }
-        HorizontalDivider(Modifier.padding(vertical = 8.dp))
+        HorizontalDivider(Modifier.padding(vertical = Space.S8))
         StepActions(state, viewModel, onFinished)
     }
 }
@@ -98,10 +102,10 @@ private fun StepContent(state: OnboardingState, vm: OnboardingViewModel) {
 private fun Heading(title: Int, help: Int? = null) {
     DvijaText(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface)
     if (help != null) {
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Space.S8))
         DvijaText(stringResource(help), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(Space.S16))
 }
 
 @Composable
@@ -120,7 +124,7 @@ private fun AshramaStep(state: OnboardingState, vm: OnboardingViewModel) {
         isSelected = state.ashrama == Ashrama.BRAHMACHARI,
         onClick = { vm.chooseAshrama(Ashrama.BRAHMACHARI) },
     )
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(Space.S12))
     AshramaCard(
         title = R.string.ashrama_grihastha,
         icon = R.drawable.ic_home,
@@ -129,7 +133,7 @@ private fun AshramaStep(state: OnboardingState, vm: OnboardingViewModel) {
         onClick = { vm.chooseAshrama(Ashrama.GRIHASTHA) },
     )
     if (state.ashrama == null) {
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Space.S12))
         DvijaText(stringResource(R.string.ashrama_required), color = MaterialTheme.colorScheme.error)
     }
 }
@@ -139,7 +143,7 @@ private fun AshramaCard(title: Int, icon: Int, description: Int, isSelected: Boo
     val scheme = MaterialTheme.colorScheme
     Card(
         onClick = onClick,
-        shape = Dimens.CornerShape,
+        shape = Radius.Shape,
         modifier = Modifier
             .fillMaxWidth()
             .semantics { this.selected = isSelected; role = Role.RadioButton }
@@ -147,13 +151,13 @@ private fun AshramaCard(title: Int, icon: Int, description: Int, isSelected: Boo
         colors = CardDefaults.cardColors(
             containerColor = if (isSelected) scheme.primaryContainer else scheme.surfaceContainer,
         ),
-        border = BorderStroke(if (isSelected) 2.dp else 1.dp, if (isSelected) scheme.primary else scheme.outlineVariant),
+        border = BorderStroke(if (isSelected) Border.Emphasis else Border.Hairline, if (isSelected) scheme.primary else scheme.outlineVariant),
     ) {
-        Column(Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(Space.S16)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.S10)) {
                 Pictogram(
                     icon,
-                    size = 20.dp,
+                    size = Size.IconInline,
                     tint = if (isSelected) scheme.onPrimaryContainer else scheme.primary,
                 )
                 DvijaText(
@@ -162,7 +166,7 @@ private fun AshramaCard(title: Int, icon: Int, description: Int, isSelected: Boo
                     color = if (isSelected) scheme.onPrimaryContainer else scheme.onSurface,
                 )
             }
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(Space.S4))
             DvijaText(
                 stringResource(description),
                 style = MaterialTheme.typography.bodyMedium,
@@ -187,7 +191,7 @@ private fun PaddhatiStep(state: OnboardingState, vm: OnboardingViewModel) {
         isSelected = state.paddhatiStatus == PaddhatiStatus.SELECTED,
         onSelect = { vm.choosePaddhati(PaddhatiStatus.SELECTED, GURU_FAMILY_REFERENCE) },
     )
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(Space.S12))
     DvijaText(stringResource(R.string.paddhati_none_available), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
@@ -200,7 +204,7 @@ private fun PreferencesStep(state: OnboardingState, vm: OnboardingViewModel) {
         checked = state.remindersEnabled,
         onChange = vm::setReminders,
     )
-    Spacer(Modifier.height(16.dp))
+    Spacer(Modifier.height(Space.S16))
     OutlinedTextField(
         value = state.japaGoal?.toString().orEmpty(),
         onValueChange = { text -> vm.setJapaGoal(text.filter(Char::isDigit).toLongOrNull()) },
@@ -208,7 +212,7 @@ private fun PreferencesStep(state: OnboardingState, vm: OnboardingViewModel) {
         supportingText = { DvijaText(stringResource(R.string.japa_goal_help)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         singleLine = true,
-        shape = Dimens.CornerShape,
+        shape = Radius.Shape,
         modifier = Modifier.fillMaxWidth(),
     )
 }
@@ -227,7 +231,7 @@ private fun ActivitiesStep(state: OnboardingState, vm: OnboardingViewModel) {
     ActivityRow(R.string.activity_stotra, null, ActivityCategory.STOTRA in state.tracked) { vm.setTracked(ActivityCategory.STOTRA, it) }
 
     if (state.ashrama == Ashrama.GRIHASTHA) {
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(Space.S20))
         Heading(R.string.household_title, R.string.household_help)
         HouseholdObservance.entries.forEach { obs ->
             ActivityRow(householdLabel(obs), null, obs in state.householdObservances) { vm.setHousehold(obs, it) }
@@ -235,7 +239,7 @@ private fun ActivitiesStep(state: OnboardingState, vm: OnboardingViewModel) {
     }
 
     if (state.tracked.isEmpty()) {
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Space.S12))
         DvijaText(stringResource(R.string.activities_empty_routine), color = MaterialTheme.colorScheme.error)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = state.emptyRoutineConfirmed, onCheckedChange = vm::setEmptyRoutineConfirmed)
@@ -275,11 +279,11 @@ private fun StepActions(state: OnboardingState, vm: OnboardingViewModel, onFinis
     val step = state.step
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        horizontalArrangement = Arrangement.spacedBy(Space.S8, Alignment.End),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (step != OnboardingStep.WELCOME) {
-            OutlinedButton(onClick = vm::back, shape = Dimens.CornerShape, modifier = Modifier.heightMin()) {
+            OutlinedButton(onClick = vm::back, shape = Radius.Shape, modifier = Modifier.heightMin()) {
                 DvijaText(stringResource(R.string.action_back))
             }
         }
@@ -294,7 +298,7 @@ private fun StepActions(state: OnboardingState, vm: OnboardingViewModel, onFinis
                     vm.next()
                 },
                 modifier = Modifier.heightMin(),
-                shape = Dimens.CornerShape,
+                shape = Radius.Shape,
             ) {
                 DvijaText(stringResource(R.string.action_skip))
             }
@@ -304,14 +308,14 @@ private fun StepActions(state: OnboardingState, vm: OnboardingViewModel, onFinis
             Button(
                 onClick = { vm.finish(onFinished) },
                 enabled = enabled,
-                shape = Dimens.CornerShape,
+                shape = Radius.Shape,
                 modifier = Modifier.heightMin().testTag("onboarding_finish"),
             ) {
                 DvijaText(stringResource(R.string.action_finish))
             }
         } else {
             val enabled = OnboardingRules.canContinue(step, state)
-            Button(onClick = { vm.next() }, enabled = enabled, shape = Dimens.CornerShape, modifier = Modifier.heightMin().testTag("onboarding_continue")) {
+            Button(onClick = { vm.next() }, enabled = enabled, shape = Radius.Shape, modifier = Modifier.heightMin().testTag("onboarding_continue")) {
                 DvijaText(stringResource(R.string.action_continue))
             }
         }
@@ -322,7 +326,7 @@ private fun StepActions(state: OnboardingState, vm: OnboardingViewModel, onFinis
 
 private const val GURU_FAMILY_REFERENCE = "guru_family"
 
-private fun Modifier.heightMin(): Modifier = this.heightIn(min = 48.dp)
+private fun Modifier.heightMin(): Modifier = this.heightIn(min = Size.TouchTarget)
 
 @Composable
 private fun OptionRow(label: Int, description: Int, isSelected: Boolean, onSelect: () -> Unit) {
@@ -330,11 +334,11 @@ private fun OptionRow(label: Int, description: Int, isSelected: Boolean, onSelec
         modifier = Modifier
             .fillMaxWidth()
             .semantics { this.selected = isSelected }
-            .padding(vertical = 4.dp),
+            .padding(vertical = Space.S4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = isSelected, onClick = onSelect)
-        Column(Modifier.padding(start = 8.dp)) {
+        Column(Modifier.padding(start = Space.S8)) {
             DvijaText(stringResource(label), style = MaterialTheme.typography.titleSmall)
             DvijaText(stringResource(description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -349,11 +353,11 @@ private fun ActivityRow(label: Int, description: Int?, checked: Boolean, onChang
 @Composable
 private fun SwitchRow(label: Int, description: Int?, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = Space.S6),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+        Column(Modifier.weight(1f).padding(end = Space.S12)) {
             DvijaText(stringResource(label), style = MaterialTheme.typography.titleSmall)
             if (description != null) {
                 DvijaText(stringResource(description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -366,7 +370,7 @@ private fun SwitchRow(label: Int, description: Int?, checked: Boolean, onChange:
 @Composable
 private fun ReviewRow(label: Int, valueRes: Int?, step: OnboardingStep, vm: OnboardingViewModel, text: String? = null) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = Space.S6),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -374,7 +378,7 @@ private fun ReviewRow(label: Int, valueRes: Int?, step: OnboardingStep, vm: Onbo
             val value = text ?: valueRes?.let { stringResource(it) } ?: stringResource(R.string.review_none)
             DvijaText(value, style = MaterialTheme.typography.bodyLarge)
         }
-        TextButton(onClick = { vm.goTo(step) }, shape = Dimens.CornerShape, modifier = Modifier.heightMin()) {
+        TextButton(onClick = { vm.goTo(step) }, shape = Radius.Shape, modifier = Modifier.heightMin()) {
             DvijaText(stringResource(R.string.action_edit))
         }
     }

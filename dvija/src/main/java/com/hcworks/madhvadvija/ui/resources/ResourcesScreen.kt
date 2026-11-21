@@ -1,4 +1,6 @@
-package com.hcworks.madhvadvija.ui.resources
+﻿package com.hcworks.madhvadvija.ui.resources
+
+import com.hcworks.madhvadvija.designsystem.Space
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,7 +12,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.R
-import com.hcworks.madhvadvija.ui.theme.DvijaText
+import com.hcworks.madhvadvija.designsystem.DvijaText
 
 /**
  * Resources (spec section 4 and 6). Only references that have a verified source are listed here. None is verified
@@ -20,7 +22,7 @@ import com.hcworks.madhvadvija.ui.theme.DvijaText
 fun ResourcesScreen() {
     Column(
         Modifier.fillMaxWidth().testTag("resources"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(Space.S12),
     ) {
         DvijaText(stringResource(R.string.resources_empty_title), style = MaterialTheme.typography.titleMedium)
         DvijaText(

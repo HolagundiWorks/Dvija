@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija.ui.theme
+﻿package com.hcworks.madhvadvija.designsystem
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text

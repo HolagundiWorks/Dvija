@@ -1,4 +1,8 @@
-package com.hcworks.madhvadvija.ui.settings
+﻿package com.hcworks.madhvadvija.ui.settings
+
+import com.hcworks.madhvadvija.designsystem.Space
+import com.hcworks.madhvadvija.designsystem.Size
+import com.hcworks.madhvadvija.designsystem.Radius
 
 import android.Manifest
 import android.os.Build
@@ -39,9 +43,8 @@ import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.HouseholdObservance
-import com.hcworks.madhvadvija.ui.components.SectionTitle
-import com.hcworks.madhvadvija.ui.theme.Dimens
-import com.hcworks.madhvadvija.ui.theme.DvijaText
+import com.hcworks.madhvadvija.designsystem.SectionTitle
+import com.hcworks.madhvadvija.designsystem.DvijaText
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
@@ -90,16 +93,16 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
 
     Column(
         Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("settings"),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(Space.S16),
     ) {
         Section(R.string.settings_section_ashrama) {
             DvijaText(stringResource(R.string.settings_ashrama_current, stringResource(ashramaRes(state.ashrama))), style = MaterialTheme.typography.bodyLarge)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S8)) {
                 listOf(Ashrama.BRAHMACHARI, Ashrama.GRIHASTHA).forEach { option ->
                     OutlinedButton(
                         onClick = { if (option != state.ashrama) pendingAshrama = option },
-                        shape = Dimens.CornerShape,
-                        modifier = Modifier.weight(1f).height(48.dp),
+                        shape = Radius.Shape,
+                        modifier = Modifier.weight(1f).height(Size.TouchTarget),
                     ) { DvijaText(stringResource(ashramaRes(option))) }
                 }
             }
@@ -148,7 +151,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
 
         Section(R.string.settings_section_theme) {
             listOf("system" to R.string.theme_system, "light" to R.string.theme_light, "dark" to R.string.theme_dark).forEach { (value, label) ->
-                Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().height(Size.TouchTarget), verticalAlignment = Alignment.CenterVertically) {
                     RadioButton(selected = state.theme == value, onClick = { viewModel.setTheme(value) })
                     DvijaText(stringResource(label))
                 }
@@ -161,16 +164,16 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S8)) {
                 OutlinedButton(
                     onClick = { exportLauncher.launch("madhva-dvija-backup.json") },
-                    shape = Dimens.CornerShape,
-                    modifier = Modifier.weight(1f).height(48.dp).testTag("backup_export"),
+                    shape = Radius.Shape,
+                    modifier = Modifier.weight(1f).height(Size.TouchTarget).testTag("backup_export"),
                 ) { DvijaText(stringResource(R.string.backup_export)) }
                 OutlinedButton(
                     onClick = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
-                    shape = Dimens.CornerShape,
-                    modifier = Modifier.weight(1f).height(48.dp).testTag("backup_import"),
+                    shape = Radius.Shape,
+                    modifier = Modifier.weight(1f).height(Size.TouchTarget).testTag("backup_import"),
                 ) { DvijaText(stringResource(R.string.backup_import)) }
             }
             message?.let { DvijaText(stringResource(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("backup_message")) }
@@ -181,13 +184,13 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             DvijaText(stringResource(R.string.settings_privacy_body), style = MaterialTheme.typography.bodyMedium)
             DvijaText(stringResource(R.string.settings_privacy_paddhati), style = MaterialTheme.typography.bodyMedium)
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Space.S8))
     }
 
     pendingImport?.let { text ->
         AlertDialog(
             onDismissRequest = { pendingImport = null },
-            shape = Dimens.CornerShape,
+            shape = Radius.Shape,
             title = { DvijaText(stringResource(R.string.backup_import_confirm_title)) },
             text = { DvijaText(stringResource(R.string.backup_import_confirm_body)) },
             confirmButton = {
@@ -196,10 +199,10 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                     scope.launch {
                         message = if (viewModel.importBackup(text)) R.string.backup_import_done else R.string.backup_import_failed
                     }
-                }, shape = Dimens.CornerShape, modifier = Modifier.testTag("confirm_import")) { DvijaText(stringResource(R.string.backup_import_confirm_action)) }
+                }, shape = Radius.Shape, modifier = Modifier.testTag("confirm_import")) { DvijaText(stringResource(R.string.backup_import_confirm_action)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingImport = null }, shape = Dimens.CornerShape) { DvijaText(stringResource(R.string.action_cancel)) }
+                TextButton(onClick = { pendingImport = null }, shape = Radius.Shape) { DvijaText(stringResource(R.string.action_cancel)) }
             },
         )
     }
@@ -207,17 +210,17 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
     pendingAshrama?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingAshrama = null },
-            shape = Dimens.CornerShape,
+            shape = Radius.Shape,
             title = { DvijaText(stringResource(R.string.settings_ashrama_change_title)) },
             text = { DvijaText(stringResource(R.string.settings_ashrama_change_body)) },
             confirmButton = {
                 Button(onClick = {
                     viewModel.changeAshrama(target)
                     pendingAshrama = null
-                }, shape = Dimens.CornerShape, modifier = Modifier.testTag("confirm_ashrama")) { DvijaText(stringResource(R.string.action_confirm)) }
+                }, shape = Radius.Shape, modifier = Modifier.testTag("confirm_ashrama")) { DvijaText(stringResource(R.string.action_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingAshrama = null }, shape = Dimens.CornerShape) { DvijaText(stringResource(R.string.action_cancel)) }
+                TextButton(onClick = { pendingAshrama = null }, shape = Radius.Shape) { DvijaText(stringResource(R.string.action_cancel)) }
             },
         )
     }
@@ -225,7 +228,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
 
 @Composable
 private fun Section(title: Int, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().padding(vertical = Space.S4), verticalArrangement = Arrangement.spacedBy(Space.S8)) {
         SectionTitle(sectionIcon(title), title)
         content()
     }
@@ -245,7 +248,7 @@ private fun sectionIcon(title: Int): Int = when (title) {
 @Composable
 private fun Toggle(label: Int, checked: Boolean, testTag: String, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(48.dp).testTag(testTag),
+        Modifier.fillMaxWidth().height(Size.TouchTarget).testTag(testTag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -262,7 +265,7 @@ private fun GoalField(label: Int, goal: Long?, activityId: String, viewModel: Se
         label = { DvijaText(stringResource(label)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         singleLine = true,
-        shape = Dimens.CornerShape,
+        shape = Radius.Shape,
         modifier = Modifier.fillMaxWidth().testTag("goal_$activityId"),
     )
 }

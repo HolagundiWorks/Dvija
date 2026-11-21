@@ -10,6 +10,7 @@ Android app for a daily practice routine: Nityanushthana (Sandhyavandana, Deva P
 ## Modules
 
 - `dvija`: the app.
+- `designsystem`: the app's design system (tokens, colours, type, theme, generic components). See `docs/design-system/DESIGN_SYSTEM.md`.
 - `shared/core`: catalogue, codec and text models from the earlier MadhvaNidhi app. Not used by the app yet; kept for the planned encrypted export (see `docs/spec/STATUS.md`).
 
 ## Build and test

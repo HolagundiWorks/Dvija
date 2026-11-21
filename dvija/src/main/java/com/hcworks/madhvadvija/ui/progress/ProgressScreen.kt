@@ -1,4 +1,7 @@
-package com.hcworks.madhvadvija.ui.progress
+﻿package com.hcworks.madhvadvija.ui.progress
+
+import com.hcworks.madhvadvija.designsystem.Space
+import com.hcworks.madhvadvija.designsystem.Size
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,12 +26,12 @@ import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.DashboardLogic
 import com.hcworks.madhvadvija.domain.ProgressRules
 import com.hcworks.madhvadvija.domain.RitualPeriod
-import com.hcworks.madhvadvija.ui.components.FilledItemIcon
-import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
-import com.hcworks.madhvadvija.ui.components.Pictogram
+import com.hcworks.madhvadvija.designsystem.FilledItemIcon
+import com.hcworks.madhvadvija.designsystem.OutlinedItemIcon
+import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.periodPictogram
-import com.hcworks.madhvadvija.ui.theme.DvijaText
+import com.hcworks.madhvadvija.designsystem.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Locale
 
@@ -38,7 +41,7 @@ fun ProgressScreen(viewModel: ProgressViewModel) {
     val state by viewModel.state.collectAsState()
     if (!state.loaded) return
 
-    Column(Modifier.fillMaxWidth().testTag("progress"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().testTag("progress"), verticalArrangement = Arrangement.spacedBy(Space.S12)) {
         DvijaText(
             stringResource(R.string.progress_help),
             style = MaterialTheme.typography.bodyMedium,
@@ -52,7 +55,7 @@ fun ProgressScreen(viewModel: ProgressViewModel) {
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.testTag("progress_summary"),
             )
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(Space.S8)) {
                 items(state.days, key = { it.date }) { day ->
                     DayRow(
                         day = day,
@@ -77,9 +80,9 @@ private fun DayRow(
         Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.small)
-            .padding(12.dp)
+            .padding(Space.S12)
             .testTag("day_${day.date}"),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(Space.S8),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             DvijaText(formatDate(day.date), style = MaterialTheme.typography.titleSmall)
@@ -113,8 +116,8 @@ private fun PeriodCell(
     onExcuse: (Boolean) -> Unit,
     modifier: Modifier,
 ) {
-    Column(modifier.padding(horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Pictogram(periodPictogram(period), size = 20.dp, tint = MaterialTheme.colorScheme.primary)
+    Column(modifier.padding(horizontal = Space.S6), horizontalAlignment = Alignment.CenterHorizontally) {
+        Pictogram(periodPictogram(period), size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
         DvijaText(stringResource(periodRes(period)), style = MaterialTheme.typography.labelLarge)
         if (state == null) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodySmall)
@@ -122,7 +125,7 @@ private fun PeriodCell(
             StateGlyph(state, MaterialTheme.colorScheme.onSurface)
         }
         if (editable) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Space.S8, Alignment.CenterHorizontally)) {
                 if (state == ActivityState.COMPLETED) {
                     OutlinedItemIcon(
                         icon = R.drawable.ic_undo,
