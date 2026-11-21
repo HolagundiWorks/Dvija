@@ -20,6 +20,9 @@ import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.data.PracticeDatabase
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.DateKeys
+import com.hcworks.madhvadvija.domain.ReminderRules
+import com.hcworks.madhvadvija.domain.RitualPeriod
+import java.util.Calendar
 import java.util.concurrent.TimeUnit
 
 object ReminderChannel {
@@ -29,6 +32,7 @@ object ReminderChannel {
 /**
  * Reminders (spec sections 2 and 16): deferrable WorkManager work, checked about every six hours while on.
  * Off by default. Notifications are optional: a denied permission is handled quietly, and no notification is sent.
+ * The check is not tied to exact times; it names a period only while that period is current and still pending.
  */
 class ReminderScheduler(private val context: Context) {
 
@@ -65,16 +69,20 @@ class ReminderWorker(private val appContext: Context, params: WorkerParameters) 
         if (!reminderOn) return androidx.work.ListenableWorker.Result.success()
 
         val today = DateKeys.today()
-        val pending = container.database.dailyActivities()
+        val pendingPeriods = container.database.dailyActivities()
             .rowsForDay(PracticeDatabase.PROFILE_ID, today)
-            .count { it.activityDefinitionId == "sandhya" && it.state == ActivityState.PENDING.name }
-        if (pending > 0 && notificationsAllowed(appContext)) {
-            notify(pending)
+            .filter { it.activityDefinitionId == "sandhya" && it.state == ActivityState.PENDING.name }
+            .map { RitualPeriod.valueOf(it.period) }
+            .toSet()
+        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        val due = ReminderRules.dueFor(hour, pendingPeriods)
+        if (due != null && notificationsAllowed(appContext)) {
+            notify(due)
         }
         return androidx.work.ListenableWorker.Result.success()
     }
 
-    private fun notify(pending: Int) {
+    private fun notify(period: RitualPeriod) {
         val open = PendingIntent.getActivity(
             appContext,
             0,
@@ -84,10 +92,18 @@ class ReminderWorker(private val appContext: Context, params: WorkerParameters) 
         val notification = NotificationCompat.Builder(appContext, ReminderChannel.ID)
             .setSmallIcon(R.drawable.ic_stat_madhva_dvija)
             .setContentTitle(appContext.getString(R.string.reminder_title))
-            .setContentText(appContext.getString(R.string.reminder_body, pending))
+            .setContentText(appContext.getString(R.string.reminder_body, appContext.getString(periodRes(period))))
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
         appContext.getSystemService(NotificationManager::class.java).notify(1001, notification)
+    }
+
+    private fun periodRes(period: RitualPeriod): Int = when (period) {
+        RitualPeriod.PRATAH -> R.string.period_pratah
+        RitualPeriod.MADHYAHNA -> R.string.period_madhyahna
+        RitualPeriod.SAYAM -> R.string.period_sayam
+        RitualPeriod.RATRI -> R.string.period_ratri
+        RitualPeriod.ANYTIME -> R.string.period_anytime
     }
 }

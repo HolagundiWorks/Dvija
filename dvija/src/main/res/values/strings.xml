@@ -115,7 +115,7 @@
     <string name="action_cancel">Cancel</string>
     <string name="reminder_channel_name">Sandhya reminders</string>
     <string name="reminder_title">Sandhya reminder</string>
-    <string name="reminder_body">%1$d Sandhya session(s) are still open today.</string>
+    <string name="reminder_body">%1$s Sandhyavandana is still open today. Record it when you can.</string>
     <string name="settings_section_ashrama">Ashrama</string>
     <string name="settings_ashrama_current">Current: %1$s</string>
     <string name="settings_ashrama_change_title">Change ashrama?</string>

@@ -70,6 +70,16 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Checked:** unit tests (43 pass: the new codec tests cover a full round trip with nulls, a wrong format and a wrong version). Device: export saved `madhva-dvija-backup.json` with 1 revision, 16 profile activities, 18 daily rows and 4 sessions; after marking today's Sandhya Pratah done, import restored the file and today's Pratah returned to Pending.
 - **Not checked:** importing a file for another profile or a damaged file on the device (covered by the code checks, not by a run); the 8-second cold start.
 
+## Device checks of settings, and reminder timing (checked on device, with limits)
+
+- **Theme:** Dark applies (amber accent, dark surfaces) and "Follow device" restores the light theme. Checked.
+- **Activity switch:** Naivedya (household) turned on; it appeared in today's Nityanushthana list. Turned off again. Checked.
+- **Reminders:** the switch turns the periodic work on and shows the notification channel `sandhya_reminders`. A reminder was posted at 08:26 with the earlier wording ("3 Sandhya session(s) are still open today.").
+- **Reminder timing (changed):** the worker now posts only while a Sandhya period is current by the device clock and still pending, and it names that period (`ReminderRules`, 3 unit tests). The earlier version posted at any hour, including night. The new wording was not seen on the device: the scroll could not be driven to the switch reliably, so the test left reminders on.
+- **Android 12 (API 31) on the test phone:** the app asks for notification permission only on Android 13 and later, so no prompt is expected here. Not checked on Android 13+.
+- **Test-phone state left as-is:** reminders are on (they were off before this run). Turn them off in Settings to match the earlier state.
+- **Ashrama dialog:** not yet checked on the device.
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text or duration logs remain.
