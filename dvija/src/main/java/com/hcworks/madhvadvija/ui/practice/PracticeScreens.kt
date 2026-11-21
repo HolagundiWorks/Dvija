@@ -5,6 +5,7 @@ import com.hcworks.madhvadvija.domain.PracticeRules
 import com.hcworks.madhvadvija.designsystem.Grid
 
 import com.hcworks.madhvadvija.designsystem.Space
+import com.hcworks.madhvadvija.designsystem.SectionCard
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.designsystem.Radius
 import com.hcworks.madhvadvija.designsystem.Border
@@ -52,7 +53,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("nityanushthana"), verticalArrangement = Arrangement.spacedBy(Space.S12)) {
         Notice(R.string.practice_notice_nityanushthana)
         val sandhya = state.rows.filter { it.activityId == "sandhya" }
-        DashCard(R.string.activity_sandhya, R.drawable.ic_wb_twilight) {
+        SectionCard(R.string.activity_sandhya, R.drawable.ic_wb_twilight) {
             if ("sandhya" !in state.tracked) {
                 DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             }
@@ -70,7 +71,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
             }
         }
         val puja = state.rows.filter { it.activityId == "puja" }
-        DashCard(R.string.activity_puja, R.drawable.ic_temple_hindu) {
+        SectionCard(R.string.activity_puja, R.drawable.ic_temple_hindu) {
             if (puja.isEmpty()) {
                 DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             }
@@ -80,7 +81,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
         }
         val household = state.rows.filter { it.activityId.startsWith("household_") }
         if (household.isNotEmpty()) {
-            DashCard(R.string.household_title, R.drawable.ic_home) {
+            SectionCard(R.string.household_title, R.drawable.ic_home) {
                 DvijaText(stringResource(R.string.household_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 household.forEach { row ->
                     ToggleRow(stringResource(householdRes(row.activityId)), row.state, { viewModel.toggle(row.activityId, row.period) }, row.activityId)
@@ -98,10 +99,10 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
         Notice(R.string.practice_notice_pathana)
         listOf("japa_gayatri" to R.string.activity_japa_gayatri, "japa_nama" to R.string.activity_japa_nama).forEach { (id, title) ->
             val row = state.rows.firstOrNull { it.activityId == id }
-            DashCard(title, practiceIcon(id)) {
+            SectionCard(title, practiceIcon(id)) {
                 if (row == null) {
                     DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
-                    return@DashCard
+                    return@SectionCard
                 }
                 DvijaText(stringResource(R.string.practice_count_today, row.total), style = MaterialTheme.typography.titleMedium)
                 DvijaText(
@@ -125,7 +126,7 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
         }
         listOf("svadhyaya" to R.string.activity_svadhyaya, "stotra" to R.string.activity_stotra).forEach { (id, title) ->
             val rows = state.rows.filter { it.activityId == id }
-            DashCard(title, practiceIcon(id)) {
+            SectionCard(title, practiceIcon(id)) {
                 if (rows.isEmpty()) {
                     DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
                 }
@@ -154,25 +155,6 @@ private fun Notice(text: Int) {
     DvijaText(stringResource(text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
-@Composable
-private fun DashCard(title: Int, icon: Int? = null, content: @Composable () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = Radius.Shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        border = BorderStroke(Border.Hairline, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(Modifier.padding(Space.S16)) {
-            if (icon != null) {
-                SectionTitle(icon, title)
-            } else {
-                DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Spacer(Modifier.height(Space.S8))
-            content()
-        }
-    }
-}
 
 /** A row that shows the state as text, with a single toggle button. Completion is never shown by colour alone. */
 @Composable

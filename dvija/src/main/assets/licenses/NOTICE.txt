@@ -1,4 +1,4 @@
-Madhva Dvija: third-party notices
+﻿Madhva Dvija: third-party notices
 =================================
 
 Fonts
@@ -8,8 +8,8 @@ Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2).
 Licence: SIL Open Font License 1.1. Full text: baloo2-OFL.txt in this folder.
 
 Noto Sans Kannada and Noto Sans Devanagari (regular and semibold), used for Kannada and Devanagari text.
-Copyright The Noto Project Authors (https://github.com/notofonts).
-Licence: SIL Open Font License 1.1. The OFL text for these two families is not yet bundled in this folder.
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada and https://github.com/notofonts/devanagari).
+Licence: SIL Open Font License 1.1. Full texts: OFL-NotoSansKannada.txt and OFL-NotoSansDevanagari.txt in this folder.
 
 Icons
 -----
