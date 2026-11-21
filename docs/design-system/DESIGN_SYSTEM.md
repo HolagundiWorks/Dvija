@@ -113,10 +113,13 @@ colour (for icons), a container colour and an on-container colour:
 App code maps activity states to alert kinds in `stateAlert(state)` (Completed to Success, Missed and Skipped to Error,
 Pending to Info, Excused to Warning). Missing or not-applicable states use the neutral roles.
 
-Icon colours (`AlertKind.icon()`): Success, Info and Error use their solid tone; Warning uses `CarbonAlert.WarningIcon`
-(`#8E6A00`, about 5:1 on white), because the solid yellow is too light for an icon. Period pictograms, activity icons
-and state icons take the state's icon colour through `stateTint`. Inside an alert chip, the icon uses the on-container
-colour, which keeps the text contrast in the chip.
+State icon colours (`stateTint`, owner decision 22 Nov 2026): Completed green (`SuccessSolid`), Pending yellow
+(`WarningSolid`, `#F1C21B`), Excused amber (`WarningIcon`, `#8E6A00`), and Missed, Skipped, N/A, Upcoming or no record
+neutral grey. Pending yellow is about 1.6:1 on white, below the 3:1 used for icons elsewhere; it is the owner's choice
+and is not a contrast pass. Excused amber and pending yellow are close in hue; this is open (section 9).
+`AlertKind.icon()` (used by the chip and alert helpers) keeps the 3:1 rule: Warning there is `WarningIcon`.
+Inside an alert chip, the icon uses the on-container colour, which keeps the text contrast in the chip.
+The state word is not shown under a state icon; it is the icon's accessible name only.
 
 App code uses the roles only, for example `MaterialTheme.colorScheme.primary`, `surfaceContainer`, `onSurfaceVariant`.
 
@@ -222,8 +225,8 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | --- | --- | --- |
 | `periodPictogram(period)` | Ritual period to icon | Pratah sunrise, Madhyahna sun, Sayam crescent, Ratri night, Anytime clock. |
 | `stateIcon(state)` | Activity state to icon | Every state has an icon: Completed check circle, Pending clock, N/A block, Missed close, Excused event busy, Upcoming calendar day. |
-| `stateAlert(state)` | Activity state to alert kind | Completed success, Missed and Skipped error, Pending info, Excused warning; none for N/A and Upcoming. |
-| `stateTint(state, neutral)` | State to icon colour | The alert's icon colour (`AlertKind.icon()`), or `neutral` when there is no alert. Used by period pictograms, activity icons and state icons. |
+| `stateAlert(state)` | Activity state to alert kind (chip containers) | Completed success, Pending and Excused warning; Missed, Skipped, N/A and Upcoming have no alert (grey). |
+| `stateTint(state, neutral)` | State to icon colour | Completed green, Pending yellow, Excused amber, otherwise `neutral` (grey). Used by period pictograms, activity icons and state icons. |
 | `stateLabelRes(state)` | Activity state to word | The accessible name of the state icon. |
 | `StateGlyph(state, tint, modifier)` | Icon | Icon at `Size.IconInline` in the colour passed in. The word is the description. |
 
@@ -308,6 +311,7 @@ Carbon redesign (latest):
 ## 8. Checks
 
 - `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- State colours (22 Nov 2026 session): Completed green, Pending yellow, Missed and Skipped grey (were red). `StateColourTest` covers the mapping. The visible state word under state icons was removed from the Progress period cells (the "Not tracked" line); the period names stay. `:dvija:testDebugUnitTest`: 57 pass, 0 failures; token scan 0 violations. Device: pending yellow and completed green seen on the dashboard.
 - Dashboard order and cards (22 Nov 2026 session): streak card (current and best), today, weekly rings, Japa goal card, remaining today. Best streak uses the full history. The Japa goal card shows the profile's goal when set. `:dvija:testDebugUnitTest`: 53 pass, 0 failures; token scan 0 violations. Device: layout checked; the streak values are 0 because the routine started today, so a non-zero streak was not seen on the device.
 - Weekly rings (22 Nov 2026 session): each day is a ring of three parts (Pratah, Madhyahna, Sayam), coloured by the period state through `stateTint`. Missing periods are shown by `DashboardLogic.periodDisplayState`: before the routine NOT_APPLICABLE, future NOT_DUE, today PENDING, past MISSED. `DashboardLogicTest` covers the rule. `:dvija:testDebugUnitTest`: 51 pass, 0 failures; token scan 0 violations. Device (test profile): today's Pratah marked done shows green, the other two parts blue; empty days grey. Past red and amber parts were not seen on the device (the routine started today).
 - State icon pass (22 Nov 2026 session): `:dvija:testDebugUnitTest` 49 pass, 0 failures; `ColorContractTest` now checks the icon colour of all four alerts, Warning included, at 3:1 on white. Device: Dashboard, Progress and Nityanushthana show the state colours (Pending blue, N/A neutral); no fatal exceptions. Missed, Excused and Upcoming icons not seen on the device.

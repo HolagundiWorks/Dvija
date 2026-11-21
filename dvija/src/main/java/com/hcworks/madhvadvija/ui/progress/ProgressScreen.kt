@@ -122,9 +122,7 @@ private fun PeriodCell(
     Column(modifier.padding(horizontal = Space.S6), horizontalAlignment = Alignment.CenterHorizontally) {
         Pictogram(periodPictogram(period), size = Size.IconInline, tint = stateTint(state, MaterialTheme.colorScheme.onSurfaceVariant))
         DvijaText(stringResource(periodRes(period)), style = MaterialTheme.typography.labelLarge)
-        if (state == null) {
-            DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodySmall)
-        } else {
+        if (state != null) {
             StateGlyph(state, stateTint(state, MaterialTheme.colorScheme.onSurface))
         }
         if (editable) {

@@ -9,8 +9,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.designsystem.AlertKind
+import com.hcworks.madhvadvija.designsystem.CarbonAlert
 import com.hcworks.madhvadvija.designsystem.Size
-import com.hcworks.madhvadvija.designsystem.icon
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
 
@@ -33,21 +33,27 @@ fun stateIcon(state: ActivityState): Int = when (state) {
     ActivityState.NOT_DUE -> R.drawable.ic_today
 }
 
-/** The alert kind of a state: completed is success, missed is error, pending is info, excused is warning. */
+/**
+ * The alert kind of a state, for the state chips' containers. Completed is success, pending and excused are warning.
+ * Missed, skipped, N/A and upcoming have no alert and stay neutral grey.
+ */
 fun stateAlert(state: ActivityState): AlertKind? = when (state) {
     ActivityState.COMPLETED -> AlertKind.SUCCESS
-    ActivityState.MISSED, ActivityState.SKIPPED -> AlertKind.ERROR
-    ActivityState.PENDING -> AlertKind.INFO
-    ActivityState.EXCUSED -> AlertKind.WARNING
+    ActivityState.PENDING, ActivityState.EXCUSED -> AlertKind.WARNING
     else -> null
 }
 
 /**
- * The icon colour for a state: its alert colour, or [neutral] for a state without one (Upcoming, or no state yet).
- * Pictograms that show a state (period icons, state icons, activity icons) use this, so status reads by colour and shape.
+ * The icon colour for a state (owner decision, 22 Nov 2026): Completed green, Pending yellow, Excused amber,
+ * and Missed, Skipped, N/A, Upcoming or no record in [neutral] grey. Pictograms that show a state use this.
+ * Pending uses the solid yellow, which is about 1.6:1 on white; it is a deliberate choice, not a contrast pass.
  */
-fun stateTint(state: ActivityState?, neutral: Color): Color =
-    state?.let { stateAlert(it)?.icon() } ?: neutral
+fun stateTint(state: ActivityState?, neutral: Color): Color = when (state) {
+    ActivityState.COMPLETED -> CarbonAlert.SuccessSolid
+    ActivityState.PENDING -> CarbonAlert.WarningSolid
+    ActivityState.EXCUSED -> CarbonAlert.WarningIcon
+    else -> neutral
+}
 
 /** The word for a state. It is the accessible name of the state icon. */
 fun stateLabelRes(state: ActivityState): Int = when (state) {
