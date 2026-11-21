@@ -93,6 +93,25 @@ class DashboardLogicTest {
     }
 
     @Test
+    fun periodDisplay_recordedStateWins() {
+        assertEquals(
+            ActivityState.COMPLETED,
+            DashboardLogic.periodDisplayState("2026-11-19", today, null, ActivityState.COMPLETED),
+        )
+    }
+
+    @Test
+    fun periodDisplay_unrecordedPeriods_followTheDay() {
+        assertEquals(ActivityState.PENDING, DashboardLogic.periodDisplayState(today, today, null, null))
+        assertEquals(ActivityState.MISSED, DashboardLogic.periodDisplayState("2026-11-19", today, null, null))
+        assertEquals(ActivityState.NOT_DUE, DashboardLogic.periodDisplayState("2026-11-21", today, null, null))
+        assertEquals(
+            ActivityState.NOT_APPLICABLE,
+            DashboardLogic.periodDisplayState("2026-11-18", today, startDate = "2026-11-19", recorded = null),
+        )
+    }
+
+    @Test
     fun allPeriodsExcused_isExcusedDay() {
         val excused = mapOf(
             RitualPeriod.PRATAH to ActivityState.EXCUSED,

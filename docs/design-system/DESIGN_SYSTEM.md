@@ -47,7 +47,7 @@ with every visual value taken from tokens.
 | `Size.IconInline` | 20 | Pictograms beside text: section titles, period chips, row icons, state icons, streak flame, onboarding ashrama icon |
 | `Size.IconAction` | 24 | Icons inside buttons, bottom bar, top bar, item action icons, default `Pictogram` size |
 | `Size.TouchTarget` | 48 | Smallest tappable area: item icon buttons, Settings buttons and rows, onboarding buttons |
-| `Size.StateChipWidth` | 128 | Width of each day's state chip in the week list |
+| `Size.WeekRing` | 40 | Diameter of one day's ring in the weekly Sandhya overview |
 | `Size.ContentMaxWidth` | 720 | Maximum width of text-heavy content (reserved for large screens) |
 
 ### 3.3 Radius (`Radius`, dp)
@@ -212,6 +212,7 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | `AlertKind`, `solid()`, `container()`, `onContainer()` | `Alert.kt` | Status colours from `CarbonAlert`. |
 | `glassSurface`, `selectedFill` | `Patterns.kt` | The only place clip, shadow and alpha are written. |
 | `Color.kt`, `Theme.kt` | `MadhvaDvijaTheme(content)`, `CarbonLight`, `DvijaShapes` | Single light theme entry point. |
+| `SegmentedRing(segments, track, modifier)` | `Patterns.kt` | A circle in equal parts, one colour per part, clockwise from the top, with hairline dividers. Draws arcs, so it lives in the exempt pattern file. Used by the weekly rings. |
 | `Type.kt` | `ScriptFonts`, `dvijaTypography(family)` | Fonts and type scale. |
 | `Tokens.kt` | `Space`, `Size`, `Radius`, `Border` | See section 3. |
 
@@ -247,7 +248,7 @@ These are implemented in the screens and use tokens. They are candidates to move
 
 ### 5.1 Dashboard (portrait)
 Order: header (date, ashrama, current period); "Sandhyavandana today" with three period chips; a row of streak, Gayatri
-and Nama Japa cards; "Sandhyavandana this week" (seven day rows with state chips); "Today" (next item and the day's rows).
+and Nama Japa cards; "Sandhyavandana this week" (seven day rings, each in three parts: Pratah, Madhyahna, Sayam, clockwise from the top; the legend text says so); "Today" (next item and the day's rows).
 Pictograms: section titles, period chips, streak flame. Shortcut buttons were removed on 21 Nov.
 
 ### 5.2 Nityanushthana
@@ -306,6 +307,7 @@ Carbon redesign (latest):
 ## 8. Checks
 
 - `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- Weekly rings (22 Nov 2026 session): each day is a ring of three parts (Pratah, Madhyahna, Sayam), coloured by the period state through `stateTint`. Missing periods are shown by `DashboardLogic.periodDisplayState`: before the routine NOT_APPLICABLE, future NOT_DUE, today PENDING, past MISSED. `DashboardLogicTest` covers the rule. `:dvija:testDebugUnitTest`: 51 pass, 0 failures; token scan 0 violations. Device (test profile): today's Pratah marked done shows green, the other two parts blue; empty days grey. Past red and amber parts were not seen on the device (the routine started today).
 - State icon pass (22 Nov 2026 session): `:dvija:testDebugUnitTest` 49 pass, 0 failures; `ColorContractTest` now checks the icon colour of all four alerts, Warning included, at 3:1 on white. Device: Dashboard, Progress and Nityanushthana show the state colours (Pending blue, N/A neutral); no fatal exceptions. Missed, Excused and Upcoming icons not seen on the device.
 - Strict scan of the Kotlin UI and design system sources (scratch script `scan.ps1`, same exemptions as `NoRawValuesTest`): 0 violations.
 - Device (portrait, one connected phone): dashboard renders with the Carbon light theme, the IBM Blue accent and the floating dock; no fatal exceptions in logcat. Dark mode and the theme switch no longer exist.

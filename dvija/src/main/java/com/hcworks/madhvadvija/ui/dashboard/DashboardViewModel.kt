@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** One day in the weekly Sandhya overview. */
-data class WeekDay(val date: String, val state: ActivityState)
+data class WeekDay(val date: String, val state: ActivityState, val periods: Map<RitualPeriod, ActivityState>)
 
 /** One of today's activity rows, for the "remaining today" list. */
 data class TodayItem(val activityId: String, val period: RitualPeriod, val state: ActivityState)
@@ -99,12 +99,20 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
 
         val days = (0..6).map { DashboardLogic.shiftDate(from, it) }
         val week = days.map { date ->
+            val recorded = periodStates(date)
             val state = if (sandhyaOn) {
-                DashboardLogic.sandhyaDayState(date, today, start, periodStates(date))
+                DashboardLogic.sandhyaDayState(date, today, start, recorded)
             } else {
                 ActivityState.NOT_APPLICABLE
             }
-            WeekDay(date, state)
+            val periods = DashboardLogic.SANDHYA_PERIODS.associateWith { period ->
+                if (sandhyaOn) {
+                    DashboardLogic.periodDisplayState(date, today, start, recorded[period])
+                } else {
+                    ActivityState.NOT_APPLICABLE
+                }
+            }
+            WeekDay(date, state, periods)
         }
         val newestFirst = week.reversed().map { it.date to it.state }
         val todayRows = byDate[today].orEmpty()

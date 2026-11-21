@@ -5,6 +5,7 @@ import com.hcworks.madhvadvija.designsystem.Grid
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.designsystem.SectionCard
 import com.hcworks.madhvadvija.designsystem.Size
+import com.hcworks.madhvadvija.designsystem.SegmentedRing
 import com.hcworks.madhvadvija.designsystem.Radius
 import com.hcworks.madhvadvija.designsystem.Border
 
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -37,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
+import com.hcworks.madhvadvija.domain.DashboardLogic
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.SectionTitle
@@ -54,7 +57,7 @@ import java.util.Locale
 
 /**
  * Dashboard (spec section 9), portrait. Top to bottom: today's Sandhya periods; streak and the two Japa cards side
- * by side; the week as a list; today's remaining items; shortcuts in pairs, each with its pictogram.
+ * by side; the week as seven day rings (three parts each); today's remaining items.
  * Scrolls vertically; text is never shrunk.
  */
 @Composable
@@ -122,20 +125,38 @@ private fun Week(state: DashboardState) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             return@SectionCard
         }
-        state.week.forEach { day ->
-            val spokenState = stringResource(stateRes(day.state))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = Space.S4)
-                    .semantics { contentDescription = "${formatDay(day.date)}: $spokenState" },
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                DvijaText(formatDay(day.date), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(Grid.Equal))
-                StateChip(day.state, Modifier.width(Size.StateChipWidth).testTag("week_${day.date}"))
-            }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            state.week.forEach { day -> DayRing(day, Modifier.weight(Grid.Equal)) }
         }
+        DvijaText(
+            stringResource(R.string.dashboard_week_legend),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/** One day as a circle in three equal parts (Pratah, Madhyahna, Sayam), coloured by each period's state. */
+@Composable
+private fun DayRing(day: WeekDay, modifier: Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    val periods = DashboardLogic.SANDHYA_PERIODS
+    val spoken = periods.map { period ->
+        "${stringResource(periodRes(period))} ${stringResource(stateRes(day.periods[period] ?: ActivityState.NOT_APPLICABLE))}"
+    }.joinToString(", ")
+    Column(
+        modifier = modifier
+            .semantics { contentDescription = "${formatDay(day.date)}: $spoken" }
+            .testTag("week_${day.date}"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Space.S4),
+    ) {
+        SegmentedRing(
+            segments = periods.map { stateTint(day.periods[it], scheme.outlineVariant) },
+            track = scheme.outline,
+            modifier = Modifier.size(Size.WeekRing),
+        )
+        DvijaText(formatWeekday(day.date), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
     }
 }
 
@@ -245,6 +266,11 @@ private fun formatToday(date: String): String {
     if (date.isBlank()) return ""
     val parsed = runCatching { SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(date) }.getOrNull() ?: return date
     return SimpleDateFormat("EEEE, d MMMM yyyy", Locale.getDefault()).format(parsed ?: Date())
+}
+
+private fun formatWeekday(date: String): String {
+    val parsed = runCatching { SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(date) }.getOrNull() ?: return date
+    return SimpleDateFormat("EEE", Locale.getDefault()).format(parsed)
 }
 
 private fun formatDay(date: String): String {

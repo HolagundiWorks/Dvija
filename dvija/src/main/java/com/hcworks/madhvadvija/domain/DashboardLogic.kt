@@ -44,6 +44,16 @@ object DashboardLogic {
     }
 
     /**
+     * The state one Sandhya period shows on the weekly rings. A recorded state wins. With no record: a day before the
+     * routine is NOT_APPLICABLE, a future day NOT_DUE, today PENDING, and a past day MISSED.
+     */
+    fun periodDisplayState(date: String, today: String, startDate: String?, recorded: ActivityState?): ActivityState {
+        if (startDate != null && date < startDate) return ActivityState.NOT_APPLICABLE
+        if (date > today) return ActivityState.NOT_DUE
+        return recorded ?: if (date == today) ActivityState.PENDING else ActivityState.MISSED
+    }
+
+    /**
      * Private consistency streak: consecutive days, newest first, on which every prescribed Sandhya period was
      * completed. Today does not break the streak while it is open. Anything that is not COMPLETED on a past day
      * ends the count. NOT_APPLICABLE days before the routine also end it.

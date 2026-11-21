@@ -28,8 +28,8 @@ object Size {
     val IconAction = 24.dp
     /** The smallest tappable area. */
     val TouchTarget = 48.dp
-    /** Width of a day's state chip in the week list. */
-    val StateChipWidth = 128.dp
+    /** Diameter of a day's ring in the weekly Sandhya overview (three equal parts). */
+    val WeekRing = 40.dp
     /** Maximum width of text-heavy content on large screens. */
     val ContentMaxWidth = 720.dp
     /** Height of the floating dock. */
