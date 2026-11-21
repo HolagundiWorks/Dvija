@@ -96,9 +96,18 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` pass (46 tests). Device: all three screens show the icon buttons; Progress spacing fixed.
 - **Not checked:** tapping each icon on the device (the click handlers are unchanged); the TalkBack reading of the icons.
 
+## Gap audit, duration logs, instrumented tests
+
+- **Gap audit:** `docs/spec/GAP_AUDIT.md` lists each spec section and acceptance test with its status, and what needs the owner.
+- **Duration logs (spec 10):** Svadhyaya and Stotra have +5, +10 and +15 minute icon buttons and a "Logged today" total. A duration never marks the row done. `PracticeRules.isValidDuration` (1 to 600 minutes) and `PracticeRepository.logDuration`.
+- **Instrumented tests:** `dvija/src/androidTest/.../RecordsIntegrityTest.kt` (in-memory Room): repeated Finish (acceptance 4), ashrama change keeps logs (5), Gayatri and Nama separate (8), duration log. All four pass on the device.
+- **Checked:** `:dvija:assembleDebug`, `:dvija:testDebugUnitTest` (47 pass), `:dvija:connectedDebugAndroidTest` (4 pass). Device: Stotra +5 min updated the total to 5 min; state stayed Pending.
+- **Test-phone data:** the instrumented run uninstalls the app, which cleared the test phone's practice data. The phone was onboarded again (Brahmachari).
+- **Not done:** draft restore test (acceptance 3); migration test; TalkBack and font-scale checks; airplane-mode run; Kannada strings; ritual guides (owner).
+
 ## Not done
 
-- **M4 Practice:** the core is built (see above). Ritual detail and text or duration logs remain.
+- **M4 Practice:** the core is built (see above). Ritual detail and text logs remain.
 - **M5 Grihastha extras:** profile switching with revisions, history preserved.
 - **M6 Content:** reviewed references only (`ContentReference`). No procedure is shown anywhere yet. The Views-era bundled texts were removed on purpose.
 - **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`, awaiting native review), migration tests, timezone handling, a check of the midnight change on the device.

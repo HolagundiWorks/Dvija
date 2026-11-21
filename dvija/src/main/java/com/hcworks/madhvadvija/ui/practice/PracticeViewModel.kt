@@ -29,6 +29,8 @@ data class PracticeRow(
     val state: ActivityState,
     val total: Long,
     val goal: Long?,
+    /** Minutes logged on this row today (Svadhyaya and Stotra). */
+    val minutes: Long = 0L,
 )
 
 data class PracticeState(
@@ -63,8 +65,12 @@ class PracticeViewModel(
                         val tracked = container.profiles.enabledActivityIds()
                         val goals = mapOf("japa_nama" to container.practice.goalFor("japa_nama"))
                         emitAll(
-                            combine(container.practice.observeDay(day), container.practice.observeTotals()) { rows, totals ->
-                                build(rows, totals, tracked, goals)
+                            combine(
+                                container.practice.observeDay(day),
+                                container.practice.observeTotals(),
+                                container.practice.observeDurationTotals(),
+                            ) { rows, totals, minutes ->
+                                build(rows, totals, minutes, tracked, goals)
                             },
                         )
                     }
@@ -76,10 +82,12 @@ class PracticeViewModel(
     private fun build(
         rows: List<DailyActivityEntity>,
         totals: List<SessionTotal>,
+        durations: List<SessionTotal>,
         tracked: Set<String>,
         goals: Map<String, Long?>,
     ): PracticeState {
         val totalByRow = totals.associate { it.dailyActivityId to (it.total ?: 0L) }
+        val minutesByRow = durations.associate { it.dailyActivityId to ((it.total ?: 0L) / 60L) }
         val mapped = rows.map { row ->
             PracticeRow(
                 rowId = row.id,
@@ -88,6 +96,7 @@ class PracticeViewModel(
                 state = ActivityState.valueOf(row.state),
                 total = totalByRow[row.id] ?: 0L,
                 goal = goals[row.activityDefinitionId],
+                minutes = minutesByRow[row.id] ?: 0L,
             )
         }.sortedWith(
             compareBy(
@@ -105,5 +114,9 @@ class PracticeViewModel(
 
     fun logCount(activityId: String, amount: Long) {
         viewModelScope.launch { container.practice.logCount(today, activityId, amount, nowMillis()) }
+    }
+
+    fun logMinutes(activityId: String, minutes: Long) {
+        viewModelScope.launch { container.practice.logDuration(today, activityId, minutes, nowMillis()) }
     }
 }

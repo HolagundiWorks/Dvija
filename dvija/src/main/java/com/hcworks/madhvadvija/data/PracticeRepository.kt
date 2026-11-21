@@ -19,6 +19,8 @@ class PracticeRepository(private val db: PracticeDatabase) {
 
     fun observeTotals(): Flow<List<SessionTotal>> = db.sessions().observeTotals()
 
+    fun observeDurationTotals(): Flow<List<SessionTotal>> = db.sessions().observeDurationTotals()
+
     /** Marks one period done, or undoes it. Only the day that is open can change; past days are read-only for now. */
     suspend fun toggle(date: String, activityId: String, period: RitualPeriod, now: Long, today: String) = db.withTransaction {
         val row = db.dailyActivities().find(profileId, date, activityId, period.name) ?: return@withTransaction
@@ -79,6 +81,27 @@ class PracticeRepository(private val db: PracticeDatabase) {
             } else if (ActivityState.valueOf(row.state) == ActivityState.COMPLETED && goal != null) {
                 db.dailyActivities().setState(row.id, ActivityState.PENDING.name)
             }
+        }
+    }
+
+    /**
+     * Logs minutes of Svadhyaya or Stotra on the day's row. The row's completion is still set by the user, so a logged
+     * duration never marks the practice done on its own.
+     */
+    suspend fun logDuration(date: String, activityId: String, minutes: Long, now: Long) {
+        require(PracticeRules.isValidDuration(minutes)) { "duration out of range" }
+        db.withTransaction {
+            val row = db.dailyActivities().find(profileId, date, activityId, RitualPeriod.ANYTIME.name) ?: return@withTransaction
+            db.sessions().insert(
+                PracticeSessionEntity(
+                    dailyActivityId = row.id,
+                    practiceType = activityId,
+                    count = null,
+                    durationSeconds = minutes * 60,
+                    completedAt = now,
+                    notes = "duration",
+                ),
+            )
         }
     }
 

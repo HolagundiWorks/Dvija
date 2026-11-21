@@ -24,6 +24,9 @@ object PracticeRules {
     /** A personal goal is reached when the total meets it. With no goal, nothing is reached automatically. */
     fun goalReached(total: Long, goal: Long?): Boolean = goal != null && goal > 0 && total >= goal
 
+    /** A logged duration is a positive number of minutes, up to ten hours. Durations are not corrected with negatives. */
+    fun isValidDuration(minutes: Long): Boolean = minutes in 1L..600L
+
     /** Counts can be corrected with a negative entry, so the total never needs an edit to history. */
     fun isValidCount(amount: Long): Boolean = amount != 0L && amount in -100_000L..100_000L
 }

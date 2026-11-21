@@ -114,7 +114,21 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                 if (rows.isEmpty()) {
                     DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
                 }
-                rows.forEach { row -> ToggleRow(stringResource(title), row.state, { viewModel.toggle(id, row.period) }, id) }
+                rows.forEach { row ->
+                    DvijaText(stringResource(R.string.practice_minutes_today, row.minutes), style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(8.dp))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                        listOf(5L, 10L, 15L).forEach { minutes ->
+                            MinuteIcon(
+                                minutes = minutes,
+                                onClick = { viewModel.logMinutes(id, minutes) },
+                                testTag = "minutes_${id}_$minutes",
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    ToggleRow(stringResource(title), row.state, { viewModel.toggle(id, row.period) }, id)
+                }
             }
         }
     }
@@ -166,6 +180,20 @@ private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit,
                 onClick = onToggle,
             )
         }
+    }
+}
+
+/** Logs [minutes] of reading or recitation. The icon is the action; the amount is shown under it. */
+@Composable
+private fun MinuteIcon(minutes: Long, onClick: () -> Unit, testTag: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        OutlinedItemIcon(
+            icon = R.drawable.ic_add,
+            description = stringResource(R.string.action_add_minutes, minutes),
+            onClick = onClick,
+            testTag = testTag,
+        )
+        DvijaText(stringResource(R.string.practice_add_minutes, minutes), style = MaterialTheme.typography.labelMedium)
     }
 }
 

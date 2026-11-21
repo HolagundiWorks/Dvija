@@ -29,6 +29,15 @@ class PracticeRulesTest {
     }
 
     @Test
+    fun duration_isPositiveAndUpToTenHours() {
+        assertFalse(PracticeRules.isValidDuration(0))
+        assertTrue(PracticeRules.isValidDuration(5))
+        assertTrue(PracticeRules.isValidDuration(600))
+        assertFalse(PracticeRules.isValidDuration(601))
+        assertFalse(PracticeRules.isValidDuration(-5))
+    }
+
+    @Test
     fun counts_mustBeNonZeroAndBounded() {
         assertFalse(PracticeRules.isValidCount(0))
         assertTrue(PracticeRules.isValidCount(108))

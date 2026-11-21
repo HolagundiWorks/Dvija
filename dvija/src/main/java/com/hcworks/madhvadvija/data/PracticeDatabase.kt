@@ -134,6 +134,10 @@ interface PracticeSessionDao {
     @Query("SELECT dailyActivityId AS dailyActivityId, SUM(count) AS total FROM practice_session WHERE dailyActivityId IS NOT NULL GROUP BY dailyActivityId")
     fun observeTotals(): Flow<List<SessionTotal>>
 
+    /** Logged minutes per daily row, as seconds in the database (Svadhyaya and Stotra durations). */
+    @Query("SELECT dailyActivityId AS dailyActivityId, SUM(durationSeconds) AS total FROM practice_session WHERE dailyActivityId IS NOT NULL AND durationSeconds IS NOT NULL GROUP BY dailyActivityId")
+    fun observeDurationTotals(): Flow<List<SessionTotal>>
+
     @Query("SELECT s.* FROM practice_session s INNER JOIN daily_activity d ON s.dailyActivityId = d.id WHERE d.profileId = :profileId ORDER BY s.id")
     suspend fun forProfile(profileId: Long): List<PracticeSessionEntity>
 
