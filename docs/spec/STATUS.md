@@ -105,6 +105,16 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Test-phone data:** the instrumented run uninstalls the app, which cleared the test phone's practice data. The phone was onboarded again (Brahmachari).
 - **Not done:** draft restore test (acceptance 3); migration test; TalkBack and font-scale checks; airplane-mode run; Kannada strings; ritual guides (owner).
 
+## Next checks from the gap audit
+
+- **Draft restore (acceptance 3):** `OnboardingDraftRestoreTest` passes on the device (draft survives reopening the store). This is the same process; a real process kill is still untested.
+- **Airplane mode (acceptance 10):** dashboard and Progress load with data while airplane mode is on. Airplane mode is turned off again.
+- **Font scale 1.3 (acceptance 9):** onboarding ashrama step reads without clipping; the paddhati step scrolls. The dashboard at 1.3 is not checked.
+- **Accessibility labels:** icon buttons have content descriptions (Mark done, Undo, Add 1, Add 10, Add 108, Add minutes). Spoken TalkBack is not tested.
+- **Single module:** kept until M7 (decision recorded; the owner should confirm).
+- **Checks:** `connectedDebugAndroidTest` passes 6 tests. The connected run uninstalls the app, so it was reinstalled for the device checks.
+- **Not done:** migration test (no second schema version yet); Kannada strings; ritual guides and Resources content (owner).
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text logs remain.

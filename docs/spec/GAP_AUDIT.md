@@ -19,7 +19,7 @@ No ritual procedure, mantra or prescription is added by this audit. Those need r
 | 10 Ritual and practice | Partial | Japa counters separate (instrumented). Svadhyaya and Stotra duration logs added (instrumented + device). Completion toggles. Progress corrections. | Ritual guides (detail, steps, sources, reviewer): **Owner**. Text or resource logs for Svadhyaya and Stotra: Open. |
 | 11 Data model (Room) | Done | Version 1; `ContentReference` and `ReminderEntity` tables exist. | `ContentReference` has no content (see Owner). `ReminderEntity` is not written by the reminder setting, which uses the profile's Sandhya config. |
 | 12 Domain types | Done | Model.kt, rules and tests. | None. |
-| 13 Module structure | Open | Single `dvija` app module plus `shared/core`. The spec lists `core/` and `feature/` modules. | Decision: keep single module (record it) or split. |
+| 13 Module structure | Open | Single `dvija` app module plus `shared/core`. The spec lists `core/` and `feature/` modules. | Decision recorded: keep the single module until M7; confirm with the owner before any split. |
 | 14 Material 3 inventory | Partial | Compose M3 components used; item actions use icon buttons. | Full inventory not reviewed. |
 | 15 Asset usage | Partial | Baloo 2, Noto Sans Kannada and Devanagari, Material Symbols bundled. | OFL text for Noto Sans not bundled. |
 | 16 Accessibility, privacy, localisation | Partial | Icon buttons have content descriptions; no internet permission; backup is user-initiated. | TalkBack not tested; font scaling not tested; Kannada strings missing; DST and device-clock changes not tested. |
@@ -32,14 +32,14 @@ No ritual procedure, mantra or prescription is added by this audit. Those need r
 | --- | --- | --- | --- |
 | 1 | Brahmachari onboarding to dashboard | Done | Device check (earlier session). |
 | 2 | Grihastha onboarding with household rites | Done | Device check (Ekadashi on at finish). |
-| 3 | Back and process death restore the onboarding draft | Open | Draft store exists; no test or device check. |
+| 3 | Back and process death restore the onboarding draft | Partial | `OnboardingDraftRestoreTest` (instrumented): draft survives reopening the store, and clear returns the defaults. Same process only; a real process kill is not tested. |
 | 4 | Repeated Finish: one profile, no duplicate rows | Done | `RecordsIntegrityTest.repeatedFinish_...` on device. |
 | 5 | Ashrama change keeps logs, revises future tasks | Done | `RecordsIntegrityTest.ashramaChange_...` on device; device settings check pending. |
 | 6 | NOT_SET paddhati never shows unverified steps | Done by design | No procedure screen exists; Resources is empty. |
 | 7 | Three Sandhya sessions separate; no future missed | Done | Unit tests (`DashboardLogicTest`) and device check. |
 | 8 | Gayatri and Nama Japa do not double count | Done | `RecordsIntegrityTest.gayatriAndNamaJapa_...` on device. |
-| 9 | Light, dark, system; font scale; Kannada; TalkBack; compact landscape | Partial | Light and dark checked on device. Others not checked. |
-| 10 | Works with airplane mode | Open | No internet permission, so expected to pass; not tested. |
+| 9 | Light, dark, system; font scale; Kannada; TalkBack; compact landscape | Partial | Light and dark checked on device. Font scale 1.3: onboarding ashrama step reads without clipping; paddhati step scrolls. Icon-button labels present in the accessibility tree. Spoken TalkBack, Kannada and the dashboard at 1.3 not checked. |
+| 10 | Works with airplane mode | Done | Device: airplane mode on; dashboard and Progress load with data; airplane mode restored. |
 | 11 | 8 dp shapes; circular primitives stay circular | Partial | 8 dp shapes in the theme; circular checks not done. |
 | 12 | Migrations, timezone change, notifications denied, restarts | Open | Only version 1 exists, so no migration test yet. Notification-denied path is in code only. |
 
