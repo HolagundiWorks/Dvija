@@ -58,15 +58,24 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Progress:** the last 30 days of Sandhyavandana, newest first, with the day's state and each period's state. Each past period can be marked done or undone, or excused. Excusing a completed period is refused, so an excuse never overwrites a record. Future days and days before the routine cannot be changed (`ProgressRules`).
 - **Corrections keep the record:** every change is an audited session row (`PracticeRepository`). Undoing a past completed period or removing an excuse returns it to MISSED, not PENDING, because a past day cannot still be pending (`PracticeRules.reopened`). This was a bug found on the device and fixed in this batch.
 - **Resources:** the empty state only. No reference is listed until its source is verified (spec section 6). The placeholder screen and its string were removed.
-- **Checked:** unit tests (39 pass: progress rules 7, practice rules 4, plus the earlier 28). Device: Progress lists 30 days; Excuse then Remove excuse on a past period writes and reverts; a past pending period shows MISSED after reopening Progress; Resources shows the empty state.
+- **Checked:** unit tests (40 pass at that point: catalogue 6, colour 2, dashboard 12, onboarding 9, practice 4, progress 7). Device: Progress lists 30 days; Excuse then Remove excuse on a past period writes and reverts; a past pending period shows MISSED after reopening Progress; Resources shows the empty state.
 - **Not checked:** the 30-day list on a longer history (only a few days have rows); Progress with Sandhya switched off (message shown, not tapped); the layout at phone-portrait width (the app is landscape-first).
+
+## Midnight refresh and backup (built; checked on device, except midnight)
+
+- **Midnight refresh:** `DateKeys.minuteTicks()` emits the time every minute. The dashboard, Progress and Nityanushthana/Pathana screens map it to the local day (and, on the dashboard, the period) and re-query only when one changes. Opening a new day refreshes its rows and closes past pending periods.
+- **Not checked:** the midnight change itself. It needs the device clock moved past midnight, which was not done. The code path is the same one used on open.
+- **Backup format:** `BackupCodec` writes versioned JSON (format `madhva-dvija-backup`, version 1) with the profile, revisions, profile activities, daily rows and practice sessions. Activity definitions are seeded by the app, so they are not in the file. Reminder rows are not in the file either; reminders are restored from the profile's Sandhya setting.
+- **Export and import:** through the system save and open dialogs (no file sharing or FileProvider). Import shows a confirmation, then replaces this profile's records in one transaction. The file is checked first: format, version, profile id, and that every reference points at a row in the file. A failed check changes nothing.
+- **Checked:** unit tests (43 pass: the new codec tests cover a full round trip with nulls, a wrong format and a wrong version). Device: export saved `madhva-dvija-backup.json` with 1 revision, 16 profile activities, 18 daily rows and 4 sessions; after marking today's Sandhya Pratah done, import restored the file and today's Pratah returned to Pending.
+- **Not checked:** importing a file for another profile or a damaged file on the device (covered by the code checks, not by a run); the 8-second cold start.
 
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text or duration logs remain.
 - **M5 Grihastha extras:** profile switching with revisions, history preserved.
 - **M6 Content:** reviewed references only (`ContentReference`). No procedure is shown anywhere yet. The Views-era bundled texts were removed on purpose.
-- **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`, awaiting native review), migration tests, timezone handling, midnight refresh (the dashboard refreshes only when opened), JSON backup export and import.
+- **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`, awaiting native review), migration tests, timezone handling, a check of the midnight change on the device.
 - **Cold start** shows a blank ivory frame for a few seconds on the test phone before the dashboard appears. Not yet investigated.
 - **Repository idempotency** is covered by design, not by an instrumented test yet.
 

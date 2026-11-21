@@ -144,4 +144,16 @@
     <string name="progress_not_tracked">Sandhyavandana is not tracked. Turn it on in Settings to see your history here.</string>
     <string name="progress_excuse">Excuse</string>
     <string name="progress_remove_excuse">Remove excuse</string>
+    <string name="settings_section_data">Backup</string>
+    <string name="backup_help">Export saves your profile and practice records to a file you choose. Import replaces this device\'s records with a file you pick. Nothing is sent anywhere.</string>
+    <string name="backup_export">Export backup</string>
+    <string name="backup_import">Import backup</string>
+    <string name="backup_export_done">Backup saved.</string>
+    <string name="backup_export_failed">The backup could not be saved.</string>
+    <string name="backup_import_confirm_title">Replace this device\'s records?</string>
+    <string name="backup_import_confirm_body">The records on this device will be replaced by the backup file. This cannot be undone.</string>
+    <string name="backup_import_confirm_action">Replace</string>
+    <string name="backup_import_done">Backup restored.</string>
+    <string name="backup_import_failed">That file is not a valid Madhva Dvija backup for this profile. Nothing was changed.</string>
+
 </resources>

@@ -40,6 +40,11 @@ import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.HouseholdObservance
 import com.hcworks.madhvadvija.ui.theme.DvijaText
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Settings (spec section 4), in one scrolling column. Each change is saved as it is made. */
 @Composable
@@ -47,6 +52,36 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
     val state by viewModel.state.collectAsState()
     var pendingAshrama by remember { mutableStateOf<Ashrama?>(null) }
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var message by remember { mutableStateOf<Int?>(null) }
+    var pendingImport by remember { mutableStateOf<String?>(null) }
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val saved = runCatching {
+                    val text = viewModel.exportBackup()
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use { it.write(text) }
+                            ?: error("no output stream")
+                    }
+                }.isSuccess
+                message = if (saved) R.string.backup_export_done else R.string.backup_export_failed
+            }
+        }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val text = runCatching {
+                    withContext(Dispatchers.IO) {
+                        context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                    }
+                }.getOrNull()
+                if (text == null) message = R.string.backup_import_failed else pendingImport = text
+            }
+        }
+    }
 
     // Until the profile is read, the state is the default (no ashrama, switches off). Showing that could save a wrong value on tap.
     if (!state.loaded) return
@@ -117,12 +152,50 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             }
         }
 
+        Section(R.string.settings_section_data) {
+            DvijaText(
+                stringResource(R.string.backup_help),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(
+                    onClick = { exportLauncher.launch("madhva-dvija-backup.json") },
+                    modifier = Modifier.weight(1f).height(48.dp).testTag("backup_export"),
+                ) { DvijaText(stringResource(R.string.backup_export)) }
+                OutlinedButton(
+                    onClick = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
+                    modifier = Modifier.weight(1f).height(48.dp).testTag("backup_import"),
+                ) { DvijaText(stringResource(R.string.backup_import)) }
+            }
+            message?.let { DvijaText(stringResource(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("backup_message")) }
+        }
+
         Section(R.string.settings_section_about) {
             DvijaText(stringResource(R.string.settings_about_body, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium)
             DvijaText(stringResource(R.string.settings_privacy_body), style = MaterialTheme.typography.bodyMedium)
             DvijaText(stringResource(R.string.settings_privacy_paddhati), style = MaterialTheme.typography.bodyMedium)
         }
         Spacer(Modifier.height(8.dp))
+    }
+
+    pendingImport?.let { text ->
+        AlertDialog(
+            onDismissRequest = { pendingImport = null },
+            title = { DvijaText(stringResource(R.string.backup_import_confirm_title)) },
+            text = { DvijaText(stringResource(R.string.backup_import_confirm_body)) },
+            confirmButton = {
+                Button(onClick = {
+                    pendingImport = null
+                    scope.launch {
+                        message = if (viewModel.importBackup(text)) R.string.backup_import_done else R.string.backup_import_failed
+                    }
+                }, modifier = Modifier.testTag("confirm_import")) { DvijaText(stringResource(R.string.backup_import_confirm_action)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingImport = null }) { DvijaText(stringResource(R.string.action_cancel)) }
+            },
+        )
     }
 
     pendingAshrama?.let { target ->

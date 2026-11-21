@@ -9,12 +9,18 @@ import com.hcworks.madhvadvija.domain.ActivityCatalogue
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.DashboardLogic
+import com.hcworks.madhvadvija.domain.DateKeys
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import java.util.Calendar
-import java.util.Locale
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** One day in the weekly Sandhya overview. */
@@ -38,33 +44,40 @@ data class DashboardState(
 )
 
 /**
- * Dashboard state from Room (spec section 9). Opening the dashboard first refreshes today's rows, which also closes
- * past days. Nothing here is a religious judgement: states are only completion records.
+ * Dashboard state from Room (spec section 9). The screen follows the clock: when the local day changes it
+ * refreshes today's rows (which also closes past days), and the period label follows the hour.
+ * Nothing here is a religious judgement: states are only completion records.
  */
-class DashboardViewModel(
-    private val container: AppContainer,
-    private val now: () -> Calendar = { Calendar.getInstance() },
-) : ViewModel() {
+@OptIn(ExperimentalCoroutinesApi::class)
+class DashboardViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _state = MutableStateFlow(DashboardState())
     val state: StateFlow<DashboardState> = _state.asStateFlow()
 
     init {
         viewModelScope.launch {
-            val calendar = now()
-            val today = dateKey(calendar)
-            container.profiles.refreshDay(today)
-            val profile = container.database.profiles().profile(PracticeDatabase.PROFILE_ID)
-            val ashrama = profile?.currentAshrama?.let { runCatching { Ashrama.valueOf(it) }.getOrNull() }
-            val tracked = container.profiles.enabledActivityIds()
-            val start = container.profiles.routineStartDate(::dateKey)
-            val period = DashboardLogic.periodFor(calendar.get(Calendar.HOUR_OF_DAY))
-            val from = DashboardLogic.shiftDate(today, -6)
-            container.database.dailyActivities()
-                .observeRange(PracticeDatabase.PROFILE_ID, from, today)
-                .collect { rows ->
-                    _state.value = build(rows, today, from, ashrama, period, tracked, start)
+            DateKeys.minuteTicks()
+                .map { millis ->
+                    val calendar = Calendar.getInstance().apply { timeInMillis = millis }
+                    Pair(DateKeys.of(millis), DashboardLogic.periodFor(calendar.get(Calendar.HOUR_OF_DAY)))
                 }
+                .distinctUntilChanged()
+                .flatMapLatest { (today, period) ->
+                    flow {
+                        container.profiles.refreshDay(today)
+                        val profile = container.database.profiles().profile(PracticeDatabase.PROFILE_ID)
+                        val ashrama = profile?.currentAshrama?.let { runCatching { Ashrama.valueOf(it) }.getOrNull() }
+                        val tracked = container.profiles.enabledActivityIds()
+                        val start = container.profiles.routineStartDate { DateKeys.of(it) }
+                        val from = DashboardLogic.shiftDate(today, -6)
+                        emitAll(
+                            container.database.dailyActivities()
+                                .observeRange(PracticeDatabase.PROFILE_ID, from, today)
+                                .map { rows -> build(rows, today, from, ashrama, period, tracked, start) },
+                        )
+                    }
+                }
+                .collect { _state.value = it }
         }
     }
 
@@ -114,14 +127,4 @@ class DashboardViewModel(
             trackedIds = tracked,
         )
     }
-
-    private fun dateKey(calendar: Calendar): String = String.format(
-        Locale.US,
-        "%04d-%02d-%02d",
-        calendar.get(Calendar.YEAR),
-        calendar.get(Calendar.MONTH) + 1,
-        calendar.get(Calendar.DAY_OF_MONTH),
-    )
-
-    private fun dateKey(epochMillis: Long): String = dateKey(Calendar.getInstance().apply { timeInMillis = epochMillis })
 }

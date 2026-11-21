@@ -7,13 +7,18 @@ import com.hcworks.madhvadvija.data.DailyActivityEntity
 import com.hcworks.madhvadvija.data.SessionTotal
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
 import com.hcworks.madhvadvija.domain.ActivityState
+import com.hcworks.madhvadvija.domain.DateKeys
 import com.hcworks.madhvadvija.domain.RitualPeriod
-import java.util.Calendar
-import java.util.Locale
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** One row of today's practice, with its count total and optional personal goal. */
@@ -34,28 +39,37 @@ data class PracticeState(
 )
 
 /** Today's practice for the Nityanushthana and Pathana screens. Changes go through PracticeRepository. */
+@OptIn(ExperimentalCoroutinesApi::class)
 class PracticeViewModel(
     private val container: AppContainer,
-    private val todayKey: () -> String = {
-        val c = Calendar.getInstance()
-        String.format(Locale.US, "%04d-%02d-%02d", c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH))
-    },
     private val nowMillis: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(PracticeState())
     val state: StateFlow<PracticeState> = _state.asStateFlow()
 
-    private val today = todayKey()
+    private var today: String = ""
 
     init {
         viewModelScope.launch {
-            container.profiles.refreshDay(today)
-            val tracked = container.profiles.enabledActivityIds()
-            val goals = mapOf("japa_nama" to container.practice.goalFor("japa_nama"))
-            combine(container.practice.observeDay(today), container.practice.observeTotals()) { rows, totals ->
-                build(rows, totals, tracked, goals)
-            }.collect { _state.value = it }
+            // Follows the clock: at local midnight the screen moves to the new day (refreshDay closes the old one).
+            DateKeys.minuteTicks()
+                .map { DateKeys.of(it) }
+                .distinctUntilChanged()
+                .flatMapLatest { day ->
+                    flow {
+                        today = day
+                        container.profiles.refreshDay(day)
+                        val tracked = container.profiles.enabledActivityIds()
+                        val goals = mapOf("japa_nama" to container.practice.goalFor("japa_nama"))
+                        emitAll(
+                            combine(container.practice.observeDay(day), container.practice.observeTotals()) { rows, totals ->
+                                build(rows, totals, tracked, goals)
+                            },
+                        )
+                    }
+                }
+                .collect { _state.value = it }
         }
     }
 

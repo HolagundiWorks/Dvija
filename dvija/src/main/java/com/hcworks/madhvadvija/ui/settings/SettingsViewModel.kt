@@ -3,6 +3,7 @@ package com.hcworks.madhvadvija.ui.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hcworks.madhvadvija.container.AppContainer
+import com.hcworks.madhvadvija.data.BackupCodec
 import com.hcworks.madhvadvija.data.PracticeDatabase
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
 import com.hcworks.madhvadvija.domain.ActivityCategory
@@ -91,4 +92,22 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     /** Household ids for the switch list, in catalogue order. */
     val householdOrder: List<HouseholdObservance> get() = ActivityCatalogue.household.mapNotNull { it.householdObservance }
+
+    /** The backup file's text for this profile. Nothing leaves the device; the UI writes it where the user chose. */
+    suspend fun exportBackup(): String =
+        BackupCodec.encode(container.settings.exportSnapshot(), System.currentTimeMillis())
+
+    /**
+     * Replaces this device's records with a backup. Returns false if the text is not a valid backup for this profile,
+     * and changes nothing in that case.
+     */
+    suspend fun importBackup(text: String): Boolean {
+        val snapshot = runCatching { BackupCodec.decode(text) }.getOrNull() ?: return false
+        return runCatching {
+            container.settings.restoreSnapshot(snapshot)
+            container.profiles.refreshDay(DateKeys.today())
+            container.reminders.apply(snapshot.profileActivities.any { it.activityDefinitionId == "sandhya" && it.reminderConfig != null })
+            true
+        }.getOrElse { false }
+    }
 }

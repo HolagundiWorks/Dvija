@@ -70,6 +70,16 @@ interface ProfileDao {
 
     @Query("SELECT * FROM profile_revision WHERE profileId = :profileId ORDER BY effectiveFrom DESC LIMIT 1")
     suspend fun latestRevision(profileId: Long): ProfileRevisionEntity?
+
+    // Backup and restore (BackupCodec). Restore replaces this profile's records inside one transaction.
+    @Query("SELECT * FROM profile_revision WHERE profileId = :profileId ORDER BY id")
+    suspend fun revisions(profileId: Long): List<ProfileRevisionEntity>
+
+    @Query("DELETE FROM profile_revision WHERE profileId = :profileId")
+    suspend fun deleteRevisions(profileId: Long)
+
+    @Query("DELETE FROM profile_activity WHERE profileId = :profileId")
+    suspend fun deleteProfileActivities(profileId: Long)
 }
 
 @Dao
@@ -100,6 +110,16 @@ interface DailyActivityDao {
 
     @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND localDate = :date AND activityDefinitionId = :activityId AND period = :period LIMIT 1")
     suspend fun find(profileId: Long, date: String, activityId: String, period: String): DailyActivityEntity?
+
+    /** Restore only: inserts a row with its original id, so practice sessions still point at it. */
+    @Insert
+    suspend fun insertRow(row: DailyActivityEntity): Long
+
+    @Query("SELECT * FROM daily_activity WHERE profileId = :profileId ORDER BY id")
+    suspend fun allForProfile(profileId: Long): List<DailyActivityEntity>
+
+    @Query("DELETE FROM daily_activity WHERE profileId = :profileId")
+    suspend fun deleteForProfile(profileId: Long)
 }
 
 @Dao
@@ -113,6 +133,12 @@ interface PracticeSessionDao {
     /** Sum of counts per daily row. Corrections are negative entries, so history is never rewritten. */
     @Query("SELECT dailyActivityId AS dailyActivityId, SUM(count) AS total FROM practice_session WHERE dailyActivityId IS NOT NULL GROUP BY dailyActivityId")
     fun observeTotals(): Flow<List<SessionTotal>>
+
+    @Query("SELECT s.* FROM practice_session s INNER JOIN daily_activity d ON s.dailyActivityId = d.id WHERE d.profileId = :profileId ORDER BY s.id")
+    suspend fun forProfile(profileId: Long): List<PracticeSessionEntity>
+
+    @Query("DELETE FROM practice_session WHERE dailyActivityId IN (SELECT id FROM daily_activity WHERE profileId = :profileId)")
+    suspend fun deleteForProfile(profileId: Long)
 }
 
 data class SessionTotal(val dailyActivityId: Long, val total: Long?)

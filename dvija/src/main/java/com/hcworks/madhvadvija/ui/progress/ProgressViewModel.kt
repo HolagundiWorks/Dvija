@@ -10,9 +10,15 @@ import com.hcworks.madhvadvija.domain.DashboardLogic
 import com.hcworks.madhvadvija.domain.DateKeys
 import com.hcworks.madhvadvija.domain.ProgressRules
 import com.hcworks.madhvadvija.domain.RitualPeriod
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** One day on the Progress screen. [periods] has no entry for a period that has no row. */
@@ -34,6 +40,7 @@ data class ProgressState(
  * The last [ProgressRules.WINDOW_DAYS] days of Sandhyavandana, newest first. Past periods can be corrected here.
  * Each correction goes through PracticeRepository, so it is recorded as an audit session.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _state = MutableStateFlow(ProgressState())
@@ -43,14 +50,25 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 
     init {
         viewModelScope.launch {
-            today = DateKeys.today()
-            container.profiles.refreshDay(today)
-            val tracked = container.profiles.enabledActivityIds()
-            val start = container.profiles.routineStartDate { DateKeys.of(it) }
-            val from = DashboardLogic.shiftDate(today, -(ProgressRules.WINDOW_DAYS - 1))
-            container.database.dailyActivities()
-                .observeRange(PracticeDatabase.PROFILE_ID, from, today)
-                .collect { rows -> _state.value = build(rows, from, tracked, start) }
+            // Follows the clock: a new local day refreshes the rows (closing past days) and shifts the window.
+            DateKeys.minuteTicks()
+                .map { DateKeys.of(it) }
+                .distinctUntilChanged()
+                .flatMapLatest { day ->
+                    flow {
+                        today = day
+                        container.profiles.refreshDay(day)
+                        val tracked = container.profiles.enabledActivityIds()
+                        val start = container.profiles.routineStartDate { DateKeys.of(it) }
+                        val from = DashboardLogic.shiftDate(day, -(ProgressRules.WINDOW_DAYS - 1))
+                        emitAll(
+                            container.database.dailyActivities()
+                                .observeRange(PracticeDatabase.PROFILE_ID, from, day)
+                                .map { rows -> build(rows, from, tracked, start) },
+                        )
+                    }
+                }
+                .collect { _state.value = it }
         }
     }
 

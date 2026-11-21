@@ -76,6 +76,50 @@ class SettingsRepository(private val db: PracticeDatabase, private val profiles:
         db.profiles().setTheme(profileId, theme)
     }
 
+    /** Reads everything this profile holds, in one transaction, so the snapshot is consistent. */
+    suspend fun exportSnapshot(): BackupSnapshot = db.withTransaction {
+        val profiles = db.profiles()
+        val profile = profiles.profile(profileId) ?: error("no profile to back up")
+        BackupSnapshot(
+            profile = profile,
+            revisions = profiles.revisions(profileId),
+            profileActivities = profiles.profileActivities(profileId),
+            dailyActivities = db.dailyActivities().allForProfile(profileId),
+            sessions = db.sessions().forProfile(profileId),
+        )
+    }
+
+    /**
+     * Replaces this profile's records with [snapshot]. The snapshot is checked first: it must be for this profile and
+     * every reference (revision, daily row, session) must point at a row in the same snapshot. Any failure rolls back.
+     */
+    suspend fun restoreSnapshot(snapshot: BackupSnapshot) = db.withTransaction {
+        require(snapshot.profile.id == profileId) { "this backup is for another profile" }
+        require(
+            snapshot.revisions.all { it.profileId == profileId } &&
+                snapshot.profileActivities.all { it.profileId == profileId } &&
+                snapshot.dailyActivities.all { it.profileId == profileId },
+        ) { "a row belongs to another profile" }
+        val revisionIds = snapshot.revisions.map { it.id }.toSet()
+        require(snapshot.dailyActivities.all { it.profileRevisionId in revisionIds }) { "a daily row points at a missing revision" }
+        val dailyIds = snapshot.dailyActivities.map { it.id }.toSet()
+        require(snapshot.sessions.all { it.dailyActivityId == null || it.dailyActivityId in dailyIds }) { "a session points at a missing row" }
+
+        val profiles = db.profiles()
+        val daily = db.dailyActivities()
+        val sessions = db.sessions()
+        sessions.deleteForProfile(profileId)
+        daily.deleteForProfile(profileId)
+        profiles.deleteProfileActivities(profileId)
+        profiles.deleteRevisions(profileId)
+
+        profiles.upsertProfile(snapshot.profile)
+        snapshot.revisions.forEach { profiles.insertRevision(it) }
+        profiles.upsertProfileActivities(snapshot.profileActivities)
+        snapshot.dailyActivities.forEach { daily.insertRow(it) }
+        snapshot.sessions.forEach { sessions.insert(it) }
+    }
+
     suspend fun remindersEnabled(): Boolean =
         db.profiles().profileActivity(profileId, "sandhya")?.reminderConfig != null
 }
