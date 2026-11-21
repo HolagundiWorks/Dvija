@@ -105,7 +105,7 @@ private fun MainShell(container: AppContainer) {
         ) {
             composable(Destination.DASHBOARD.route) {
                 val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }
-                DashboardScreen(viewModel = dashboard, onNavigate = { navController.navigate(it.route) })
+                DashboardScreen(viewModel = dashboard)
             }
             composable(Destination.NITYANUSHTHANA.route) {
                 val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }

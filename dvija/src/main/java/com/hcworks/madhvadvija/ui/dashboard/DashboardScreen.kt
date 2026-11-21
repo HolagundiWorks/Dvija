@@ -15,7 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
@@ -31,7 +30,6 @@ import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.RitualPeriod
-import com.hcworks.madhvadvija.ui.Destination
 import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.components.SectionTitle
 import com.hcworks.madhvadvija.ui.components.periodPictogram
@@ -46,7 +44,7 @@ import java.util.Locale
  * Scrolls vertically; text is never shrunk.
  */
 @Composable
-fun DashboardScreen(viewModel: DashboardViewModel, onNavigate: (Destination) -> Unit) {
+fun DashboardScreen(viewModel: DashboardViewModel) {
     val state by viewModel.state.collectAsState()
     Column(
         modifier = Modifier
@@ -64,7 +62,6 @@ fun DashboardScreen(viewModel: DashboardViewModel, onNavigate: (Destination) -> 
         }
         Week(state)
         TodayCard(state)
-        Shortcuts(onNavigate)
         Spacer(Modifier.height(8.dp))
     }
 }
@@ -197,32 +194,6 @@ private fun TodayCard(state: DashboardState) {
                 DvijaText(rowName, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                 DvijaText(stringResource(stateRes(item.state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-        }
-    }
-}
-
-@Composable
-private fun Shortcuts(onNavigate: (Destination) -> Unit) {
-    val shortcuts = listOf(
-        Triple(R.string.shortcut_sandhya, R.drawable.ic_wb_twilight, Destination.NITYANUSHTHANA),
-        Triple(R.string.shortcut_puja, R.drawable.ic_temple_hindu, Destination.NITYANUSHTHANA),
-        Triple(R.string.shortcut_stotra, R.drawable.ic_music_note, Destination.PATHANA),
-        Triple(R.string.shortcut_svadhyaya, R.drawable.ic_menu_book, Destination.PATHANA),
-        Triple(R.string.shortcut_resources, R.drawable.ic_library_books, Destination.RESOURCES),
-    )
-    shortcuts.chunked(2).forEach { pair ->
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            pair.forEach { (label, icon, destination) ->
-                OutlinedButton(
-                    onClick = { onNavigate(destination) },
-                    modifier = Modifier.weight(1f).height(52.dp),
-                ) {
-                    Pictogram(icon, size = 20.dp, tint = MaterialTheme.colorScheme.primary)
-                    Spacer(Modifier.width(8.dp))
-                    DvijaText(stringResource(label), style = MaterialTheme.typography.labelLarge)
-                }
-            }
-            if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
     }
 }
