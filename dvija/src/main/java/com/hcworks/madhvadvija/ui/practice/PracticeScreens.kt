@@ -10,11 +10,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -26,6 +24,8 @@ import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
+import com.hcworks.madhvadvija.ui.components.FilledItemIcon
+import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
 /**
@@ -95,11 +95,13 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(8.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     listOf(1L, 10L, 108L).forEach { amount ->
-                        OutlinedButton(onClick = { viewModel.logCount(id, amount) }, modifier = Modifier.weight(1f).height(48.dp)) {
-                            DvijaText(stringResource(R.string.practice_add_count, amount))
-                        }
+                        CountIcon(
+                            amount = amount,
+                            onClick = { viewModel.logCount(id, amount) },
+                            testTag = "add_${id}_$amount",
+                        )
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -152,14 +154,32 @@ private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit,
             DvijaText(stringResource(stateRes(state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (done) {
-            OutlinedButton(onClick = onToggle, modifier = Modifier.height(48.dp)) {
-                DvijaText(stringResource(R.string.action_undo))
-            }
+            OutlinedItemIcon(
+                icon = R.drawable.ic_undo,
+                description = stringResource(R.string.action_undo),
+                onClick = onToggle,
+            )
         } else {
-            Button(onClick = onToggle, modifier = Modifier.height(48.dp)) {
-                DvijaText(stringResource(R.string.practice_mark_done))
-            }
+            FilledItemIcon(
+                icon = R.drawable.ic_check,
+                description = stringResource(R.string.practice_mark_done),
+                onClick = onToggle,
+            )
         }
+    }
+}
+
+/** Adds [amount] to a count. The icon is the action; the amount is shown under it. */
+@Composable
+private fun CountIcon(amount: Long, onClick: () -> Unit, testTag: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        OutlinedItemIcon(
+            icon = R.drawable.ic_add,
+            description = stringResource(R.string.action_add_count, amount),
+            onClick = onClick,
+            testTag = testTag,
+        )
+        DvijaText(stringResource(R.string.practice_add_count, amount), style = MaterialTheme.typography.labelMedium)
     }
 }
 

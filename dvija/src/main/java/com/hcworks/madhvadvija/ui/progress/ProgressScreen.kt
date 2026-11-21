@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -24,6 +23,8 @@ import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.DashboardLogic
 import com.hcworks.madhvadvija.domain.ProgressRules
 import com.hcworks.madhvadvija.domain.RitualPeriod
+import com.hcworks.madhvadvija.ui.components.FilledItemIcon
+import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -115,25 +116,30 @@ private fun PeriodCell(
         DvijaText(stringResource(periodRes(period)), style = MaterialTheme.typography.labelLarge)
         DvijaText(stringResource(stateLabelRes(state)), style = MaterialTheme.typography.bodySmall)
         if (editable) {
-            Row(horizontalArrangement = Arrangement.Center) {
-                TextButton(
-                    onClick = onToggle,
-                    modifier = Modifier.testTag("toggle_${date}_${period.name}"),
-                ) {
-                    DvijaText(
-                        stringResource(if (state == ActivityState.COMPLETED) R.string.action_undo else R.string.practice_mark_done),
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+                if (state == ActivityState.COMPLETED) {
+                    OutlinedItemIcon(
+                        icon = R.drawable.ic_undo,
+                        description = stringResource(R.string.action_undo),
+                        onClick = onToggle,
+                        testTag = "toggle_${date}_${period.name}",
+                    )
+                } else {
+                    FilledItemIcon(
+                        icon = R.drawable.ic_check,
+                        description = stringResource(R.string.practice_mark_done),
+                        onClick = onToggle,
+                        testTag = "toggle_${date}_${period.name}",
                     )
                 }
                 if (ProgressRules.canExcuse(state) || state == ActivityState.EXCUSED) {
                     val excused = state == ActivityState.EXCUSED
-                    TextButton(
+                    OutlinedItemIcon(
+                        icon = if (excused) R.drawable.ic_undo else R.drawable.ic_event_busy,
+                        description = stringResource(if (excused) R.string.progress_remove_excuse else R.string.progress_excuse),
                         onClick = { onExcuse(!excused) },
-                        modifier = Modifier.testTag("excuse_${date}_${period.name}"),
-                    ) {
-                        DvijaText(
-                            stringResource(if (excused) R.string.progress_remove_excuse else R.string.progress_excuse),
-                        )
-                    }
+                        testTag = "excuse_${date}_${period.name}",
+                    )
                 }
             }
         }

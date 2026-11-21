@@ -88,6 +88,14 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Open:** the OFL text for Noto Sans Kannada and Devanagari is not bundled yet. Decide whether `shared/core` stays until M7.
 - **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` pass (46 tests). Device: dashboard renders with Baloo 2 and the icons after the removals; no crash in logcat.
 
+## Icon buttons on item actions (checked on device)
+
+- **Changed:** per-item actions on Nityanushthana, Pathana & Japa and Progress are icon buttons with 48 dp targets and a content description for screen readers: Mark done (check), Undo (undo), Excuse (event busy), Remove excuse (undo), count +1, +10, +108 (add, with the amount shown beneath), Mark complete (check).
+- **Icons:** Material Symbols Outlined, converted to vector drawables (`ic_check`, `ic_undo`, `ic_event_busy`, `ic_add`, `ic_done_all`, `ic_exposure_plus_1`). `ic_done_all` and `ic_exposure_plus_1` are not used yet.
+- **Left as text:** screen-level buttons (Continue, Back, Finish, Export backup, Import backup, Replace, Cancel), because they are not per-item.
+- **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` pass (46 tests). Device: all three screens show the icon buttons; Progress spacing fixed.
+- **Not checked:** tapping each icon on the device (the click handlers are unchanged); the TalkBack reading of the icons.
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text or duration logs remain.

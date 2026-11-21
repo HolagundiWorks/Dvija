@@ -108,6 +108,7 @@
     <string name="practice_goal">Your goal: %1$d</string>
     <string name="practice_no_goal">No personal goal set.</string>
     <string name="practice_add_count">+%1$d</string>
+    <string name="action_add_count">Add %1$d</string>
     <string name="practice_mark_complete">Mark complete</string>
     <string name="practice_mark_done">Mark done</string>
     <string name="action_undo">Undo</string>
