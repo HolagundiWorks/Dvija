@@ -159,7 +159,7 @@ data class SessionTotal(val dailyActivityId: Long, val total: Long?)
         ReminderEntity::class,
     ],
     version = 1,
-    exportSchema = false,
+    exportSchema = true,
 )
 abstract class PracticeDatabase : RoomDatabase() {
     abstract fun profiles(): ProfileDao

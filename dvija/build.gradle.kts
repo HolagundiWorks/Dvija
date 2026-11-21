@@ -90,4 +90,12 @@ dependencies {
     // Instrumented tests run the Room repositories against an in-memory database on a device.
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.room:room-testing:2.6.1")
 }
+
+// Room exports each schema version here. The migration test reads these files from the test assets.
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
+android.sourceSets.getByName("androidTest").assets.srcDirs("$projectDir/schemas")

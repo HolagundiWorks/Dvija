@@ -115,6 +115,13 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Checks:** `connectedDebugAndroidTest` passes 6 tests. The connected run uninstalls the app, so it was reinstalled for the device checks.
 - **Not done:** migration test (no second schema version yet); Kannada strings; ritual guides and Resources content (owner).
 
+## Schema baseline and font scale (checked)
+
+- **Schema:** Room exports version 1 to `dvija/schemas` (`exportSchema = true`, `room.schemaLocation` set). `SchemaBaselineTest` validates the current entities against the exported v1 schema. It fails if an entity changes without a version bump. Passes on the device.
+- **Font scale 1.3:** dashboard fits (week grid and streak readable); onboarding ashrama step reads without clipping; paddhati step scrolls.
+- **Checks:** `:dvija:testDebugUnitTest` 47 pass; `:dvija:connectedDebugAndroidTest` 7 pass.
+- **Not done:** a migration test needs a second schema version; Kannada strings; spoken TalkBack; timezone and device-clock tests; ritual guides and Resources content (owner).
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text logs remain.

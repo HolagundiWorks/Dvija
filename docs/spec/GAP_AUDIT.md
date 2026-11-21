@@ -38,10 +38,10 @@ No ritual procedure, mantra or prescription is added by this audit. Those need r
 | 6 | NOT_SET paddhati never shows unverified steps | Done by design | No procedure screen exists; Resources is empty. |
 | 7 | Three Sandhya sessions separate; no future missed | Done | Unit tests (`DashboardLogicTest`) and device check. |
 | 8 | Gayatri and Nama Japa do not double count | Done | `RecordsIntegrityTest.gayatriAndNamaJapa_...` on device. |
-| 9 | Light, dark, system; font scale; Kannada; TalkBack; compact landscape | Partial | Light and dark checked on device. Font scale 1.3: onboarding ashrama step reads without clipping; paddhati step scrolls. Icon-button labels present in the accessibility tree. Spoken TalkBack, Kannada and the dashboard at 1.3 not checked. |
+| 9 | Light, dark, system; font scale; Kannada; TalkBack; compact landscape | Partial | Light and dark checked on device. Font scale 1.3: onboarding ashrama step reads without clipping; paddhati step scrolls. Icon-button labels present in the accessibility tree. Dashboard at 1.3 fits (week grid and streak readable; lower rows scroll). Spoken TalkBack and Kannada not checked. |
 | 10 | Works with airplane mode | Done | Device: airplane mode on; dashboard and Progress load with data; airplane mode restored. |
 | 11 | 8 dp shapes; circular primitives stay circular | Partial | 8 dp shapes in the theme; circular checks not done. |
-| 12 | Migrations, timezone change, notifications denied, restarts | Open | Only version 1 exists, so no migration test yet. Notification-denied path is in code only. |
+| 12 | Migrations, timezone change, notifications denied, restarts | Partial | Schema v1 is exported to `dvija/schemas`; `SchemaBaselineTest` validates the current entities against it (passes on device). No second version yet, so no migration test. Timezone change and notification-denied path are not device-tested. |
 
 ## 3. Milestones (section 18)
 
