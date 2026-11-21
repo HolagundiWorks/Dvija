@@ -28,6 +28,7 @@ import com.hcworks.madhvadvija.ui.components.FilledItemIcon
 import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
 import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.components.SectionTitle
+import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import androidx.compose.foundation.layout.width
 import com.hcworks.madhvadvija.ui.theme.DvijaText
@@ -179,7 +180,7 @@ private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit,
             }
             Column {
                 DvijaText(label, style = MaterialTheme.typography.titleSmall)
-                DvijaText(stringResource(stateRes(state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                StateGlyph(state, MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         if (done) {

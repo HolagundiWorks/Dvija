@@ -26,6 +26,7 @@ import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.components.FilledItemIcon
 import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
 import com.hcworks.madhvadvija.ui.components.Pictogram
+import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import java.text.SimpleDateFormat
@@ -84,11 +85,7 @@ private fun DayRow(
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             DvijaText(formatDate(day.date), style = MaterialTheme.typography.titleSmall)
-            DvijaText(
-                stringResource(stateRes(day.dayState)),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            StateGlyph(day.dayState, MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Row(Modifier.fillMaxWidth()) {
         DashboardLogic.SANDHYA_PERIODS.forEach { period ->
@@ -121,7 +118,11 @@ private fun PeriodCell(
     Column(modifier.padding(horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Pictogram(periodPictogram(period), size = 22.dp, tint = MaterialTheme.colorScheme.primary)
         DvijaText(stringResource(periodRes(period)), style = MaterialTheme.typography.labelLarge)
-        DvijaText(stringResource(stateLabelRes(state)), style = MaterialTheme.typography.bodySmall)
+        if (state == null) {
+            DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodySmall)
+        } else {
+            StateGlyph(state, MaterialTheme.colorScheme.onSurface)
+        }
         if (editable) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
                 if (state == ActivityState.COMPLETED) {

@@ -14,7 +14,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import com.hcworks.madhvadvija.R
+import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
@@ -41,6 +44,44 @@ fun periodPictogram(period: RitualPeriod): Int = when (period) {
     RitualPeriod.SAYAM -> R.drawable.ic_nights_stay
     RitualPeriod.RATRI -> R.drawable.ic_nightlight
     RitualPeriod.ANYTIME -> R.drawable.ic_schedule
+}
+
+/** The pictogram for a state that is shown as an icon, or null for states still shown as text. */
+fun stateIcon(state: ActivityState): Int? = when (state) {
+    ActivityState.COMPLETED -> R.drawable.ic_check_circle
+    ActivityState.PENDING -> R.drawable.ic_schedule
+    ActivityState.NOT_APPLICABLE -> R.drawable.ic_block
+    else -> null
+}
+
+/** The word for a state. It is the text for states without an icon, and the description for those with one. */
+fun stateLabelRes(state: ActivityState): Int = when (state) {
+    ActivityState.COMPLETED -> R.string.state_completed
+    ActivityState.MISSED, ActivityState.SKIPPED -> R.string.state_missed
+    ActivityState.PENDING -> R.string.state_pending
+    ActivityState.NOT_DUE -> R.string.state_not_due
+    ActivityState.NOT_APPLICABLE -> R.string.state_not_applicable
+    ActivityState.EXCUSED -> R.string.state_excused
+}
+
+/**
+ * A state as a pictogram (Completed, Pending, N/A) or as its word (Missed, Excused, Upcoming). The word is always the
+ * accessible name, so screen readers say the state either way.
+ */
+@Composable
+fun StateGlyph(state: ActivityState, tint: Color, textStyle: TextStyle = MaterialTheme.typography.bodySmall, modifier: Modifier = Modifier) {
+    val label = stringResource(stateLabelRes(state))
+    val icon = stateIcon(state)
+    if (icon != null) {
+        Icon(
+            painter = painterResource(icon),
+            contentDescription = label,
+            modifier = modifier.size(22.dp),
+            tint = tint,
+        )
+    } else {
+        DvijaText(label, style = textStyle, color = tint, modifier = modifier, textAlign = TextAlign.Center)
+    }
 }
 
 /** A single pictogram. Pass a description only when the icon alone carries the meaning. */

@@ -32,7 +32,9 @@ import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.components.SectionTitle
+import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.periodPictogram
+import androidx.compose.foundation.layout.Box
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -192,7 +194,7 @@ private fun TodayCard(state: DashboardState) {
                     stringResource(activityRes(item.activityId))
                 }
                 DvijaText(rowName, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-                DvijaText(stringResource(stateRes(item.state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                StateGlyph(item.state, MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -231,13 +233,9 @@ private fun StateChip(state: ActivityState, modifier: Modifier = Modifier) {
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = container),
     ) {
-        DvijaText(
-            stringResource(stateRes(state)),
-            modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp).fillMaxWidth(),
-            style = MaterialTheme.typography.labelSmall,
-            color = content,
-            textAlign = TextAlign.Center,
-        )
+        Box(Modifier.padding(horizontal = 4.dp, vertical = 6.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            StateGlyph(state, content, textStyle = MaterialTheme.typography.labelSmall)
+        }
     }
 }
 
