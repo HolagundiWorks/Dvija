@@ -140,6 +140,13 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Not yet:** state chips have no pictograms; no colour and spacing design pass yet.
 - **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device (portrait): dashboard top and middle, Settings top render with the pictograms; no clipped labels (Nama Japa fixed).
 
+## Earth palette (owner request, 21 Nov 2026)
+
+- **Change:** the app UI moved from the board palette (burnt orange and ivory, decided 20 Nov) to an earth palette: light uses moss and sage, terracotta, clay, oat cream and espresso; dark uses espresso, sage, peach and sand. Roles are set in `ui/theme/Color.kt`.
+- **Contrast:** `ColorContractTest` (WCAG AA for the text pairs) passes in both themes.
+- **Not changed:** the launcher and notification artwork (`ic_brand_foreground`, `palette_tokens.xml`) still use the board colours. Decide whether to recolour the launcher icon to match.
+- **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device: dashboard renders in light and dark mode with the new palette.
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text logs remain.
