@@ -48,6 +48,7 @@ import com.hcworks.madhvadvija.domain.OnboardingState
 import com.hcworks.madhvadvija.domain.OnboardingStep
 import com.hcworks.madhvadvija.domain.PaddhatiStatus
 import com.hcworks.madhvadvija.onboarding.OnboardingViewModel
+import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
 /** The seven-step onboarding in landscape (spec sections 3 and 5). Content is capped in width for large screens. */
@@ -113,6 +114,7 @@ private fun AshramaStep(state: OnboardingState, vm: OnboardingViewModel) {
     Heading(R.string.ashrama_title, R.string.ashrama_help)
     AshramaCard(
         title = R.string.ashrama_brahmachari,
+        icon = R.drawable.ic_person,
         description = R.string.ashrama_brahmachari_desc,
         isSelected = state.ashrama == Ashrama.BRAHMACHARI,
         onClick = { vm.chooseAshrama(Ashrama.BRAHMACHARI) },
@@ -120,6 +122,7 @@ private fun AshramaStep(state: OnboardingState, vm: OnboardingViewModel) {
     Spacer(Modifier.height(12.dp))
     AshramaCard(
         title = R.string.ashrama_grihastha,
+        icon = R.drawable.ic_home,
         description = R.string.ashrama_grihastha_desc,
         isSelected = state.ashrama == Ashrama.GRIHASTHA,
         onClick = { vm.chooseAshrama(Ashrama.GRIHASTHA) },
@@ -131,7 +134,7 @@ private fun AshramaStep(state: OnboardingState, vm: OnboardingViewModel) {
 }
 
 @Composable
-private fun AshramaCard(title: Int, description: Int, isSelected: Boolean, onClick: () -> Unit) {
+private fun AshramaCard(title: Int, icon: Int, description: Int, isSelected: Boolean, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     Card(
         onClick = onClick,
@@ -145,11 +148,18 @@ private fun AshramaCard(title: Int, description: Int, isSelected: Boolean, onCli
         border = BorderStroke(if (isSelected) 2.dp else 1.dp, if (isSelected) scheme.primary else scheme.outlineVariant),
     ) {
         Column(Modifier.padding(16.dp)) {
-            DvijaText(
-                stringResource(title),
-                style = MaterialTheme.typography.titleMedium,
-                color = if (isSelected) scheme.onPrimaryContainer else scheme.onSurface,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Pictogram(
+                    icon,
+                    size = 28.dp,
+                    tint = if (isSelected) scheme.onPrimaryContainer else scheme.primary,
+                )
+                DvijaText(
+                    stringResource(title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (isSelected) scheme.onPrimaryContainer else scheme.onSurface,
+                )
+            }
             Spacer(Modifier.height(4.dp))
             DvijaText(
                 stringResource(description),

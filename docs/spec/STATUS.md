@@ -135,7 +135,9 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 
 - **Pictograms:** Material Symbols Outlined (Apache 2.0), converted to vector drawables. Section titles use `SectionTitle` (`ui/components/Pictograms.kt`): Sandhya (wb_twilight), Deva Puja (temple_hindu), Gayatri (self_improvement), Nama Japa (spa), Svadhyaya (menu_book), Stotra (music_note), household (home), streak (local_fire_department), Settings sections, shortcuts, and the Resources empty state (library_books).
 - **Dashboard:** card titles carry pictograms; the Nama Japa card uses the short title "Nama Japa" so it does not break mid-word.
-- **Not yet:** onboarding ashrama cards and state chips do not have pictograms yet; the Progress screen has no section pictograms.
+- **Onboarding:** ashrama cards carry a person (Brahmachari) or home (Grihastha) pictogram. Compiled; not checked on the device (needs a data reset).
+- **Progress:** the "Days complete" summary has a calendar pictogram.
+- **Not yet:** state chips have no pictograms; no colour and spacing design pass yet.
 - **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device (portrait): dashboard top and middle, Settings top render with the pictograms; no clipped labels (Nama Japa fixed).
 
 ## Not done

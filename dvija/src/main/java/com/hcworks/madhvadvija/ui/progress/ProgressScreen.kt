@@ -25,6 +25,7 @@ import com.hcworks.madhvadvija.domain.ProgressRules
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.components.FilledItemIcon
 import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
+import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -44,11 +45,13 @@ fun ProgressScreen(viewModel: ProgressViewModel) {
         if (!state.sandhyaEnabled) {
             DvijaText(stringResource(R.string.progress_not_tracked), style = MaterialTheme.typography.bodyLarge)
         } else {
-            DvijaText(
-                stringResource(R.string.progress_completed_days, state.completedDays, ProgressRules.WINDOW_DAYS),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.testTag("progress_summary"),
-            )
+            Row(Modifier.testTag("progress_summary"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Pictogram(R.drawable.ic_nav_calendar, size = 22.dp, tint = MaterialTheme.colorScheme.primary)
+                DvijaText(
+                    stringResource(R.string.progress_completed_days, state.completedDays, ProgressRules.WINDOW_DAYS),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(state.days, key = { it.date }) { day ->
                     DayRow(
