@@ -131,6 +131,13 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device (portrait): onboarding ashrama step, dashboard, lower dashboard and Progress render; bottom bar labels read whole (short labels "Nitya" and "Japa").
 - **Not checked:** Nityanushthana, Pathana, Settings and onboarding paddhati and review steps in portrait; the reader orientation switch (no reader exists yet).
 
+## Pictograms and visual polish (21 Nov 2026, owner request)
+
+- **Pictograms:** Material Symbols Outlined (Apache 2.0), converted to vector drawables. Section titles use `SectionTitle` (`ui/components/Pictograms.kt`): Sandhya (wb_twilight), Deva Puja (temple_hindu), Gayatri (self_improvement), Nama Japa (spa), Svadhyaya (menu_book), Stotra (music_note), household (home), streak (local_fire_department), Settings sections, shortcuts, and the Resources empty state (library_books).
+- **Dashboard:** card titles carry pictograms; the Nama Japa card uses the short title "Nama Japa" so it does not break mid-word.
+- **Not yet:** onboarding ashrama cards and state chips do not have pictograms yet; the Progress screen has no section pictograms.
+- **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device (portrait): dashboard top and middle, Settings top render with the pictograms; no clipped labels (Nama Japa fixed).
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text logs remain.

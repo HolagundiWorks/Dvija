@@ -39,6 +39,7 @@ import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.HouseholdObservance
+import com.hcworks.madhvadvija.ui.components.SectionTitle
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
@@ -219,9 +220,20 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
 @Composable
 private fun Section(title: Int, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        DvijaText(stringResource(title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+        SectionTitle(sectionIcon(title), title)
         content()
     }
+}
+
+private fun sectionIcon(title: Int): Int = when (title) {
+    R.string.settings_section_ashrama -> R.drawable.ic_person
+    R.string.settings_section_activities -> R.drawable.ic_today
+    R.string.household_title -> R.drawable.ic_home
+    R.string.settings_section_goals -> R.drawable.ic_self_improvement
+    R.string.settings_section_reminders -> R.drawable.ic_schedule
+    R.string.settings_section_theme -> R.drawable.ic_wb_sunny
+    R.string.settings_section_data -> R.drawable.ic_library_books
+    else -> R.drawable.ic_menu_book
 }
 
 @Composable

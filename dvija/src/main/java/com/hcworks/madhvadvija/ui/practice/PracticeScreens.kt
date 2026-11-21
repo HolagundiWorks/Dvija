@@ -26,6 +26,7 @@ import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.components.FilledItemIcon
 import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
+import com.hcworks.madhvadvija.ui.components.SectionTitle
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
 /**
@@ -38,7 +39,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("nityanushthana"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Notice(R.string.practice_notice_nityanushthana)
         val sandhya = state.rows.filter { it.activityId == "sandhya" }
-        DashCard(R.string.activity_sandhya) {
+        DashCard(R.string.activity_sandhya, R.drawable.ic_wb_twilight) {
             if ("sandhya" !in state.tracked) {
                 DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             }
@@ -55,7 +56,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
             }
         }
         val puja = state.rows.filter { it.activityId == "puja" }
-        DashCard(R.string.activity_puja) {
+        DashCard(R.string.activity_puja, R.drawable.ic_temple_hindu) {
             if (puja.isEmpty()) {
                 DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             }
@@ -65,7 +66,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
         }
         val household = state.rows.filter { it.activityId.startsWith("household_") }
         if (household.isNotEmpty()) {
-            DashCard(R.string.household_title) {
+            DashCard(R.string.household_title, R.drawable.ic_home) {
                 DvijaText(stringResource(R.string.household_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 household.forEach { row ->
                     ToggleRow(stringResource(householdRes(row.activityId)), row.state, { viewModel.toggle(row.activityId, row.period) }, row.activityId)
@@ -83,7 +84,7 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
         Notice(R.string.practice_notice_pathana)
         listOf("japa_gayatri" to R.string.activity_japa_gayatri, "japa_nama" to R.string.activity_japa_nama).forEach { (id, title) ->
             val row = state.rows.firstOrNull { it.activityId == id }
-            DashCard(title) {
+            DashCard(title, practiceIcon(id)) {
                 if (row == null) {
                     DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
                     return@DashCard
@@ -110,7 +111,7 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
         }
         listOf("svadhyaya" to R.string.activity_svadhyaya, "stotra" to R.string.activity_stotra).forEach { (id, title) ->
             val rows = state.rows.filter { it.activityId == id }
-            DashCard(title) {
+            DashCard(title, practiceIcon(id)) {
                 if (rows.isEmpty()) {
                     DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
                 }
@@ -140,14 +141,18 @@ private fun Notice(text: Int) {
 }
 
 @Composable
-private fun DashCard(title: Int, content: @Composable () -> Unit) {
+private fun DashCard(title: Int, icon: Int? = null, content: @Composable () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.padding(12.dp)) {
-            DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(Modifier.padding(16.dp)) {
+            if (icon != null) {
+                SectionTitle(icon, title)
+            } else {
+                DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Spacer(Modifier.height(8.dp))
             content()
         }
@@ -226,6 +231,17 @@ private fun stateRes(s: ActivityState): Int = when (s) {
     ActivityState.NOT_DUE -> R.string.state_not_due
     ActivityState.NOT_APPLICABLE -> R.string.state_not_applicable
     ActivityState.EXCUSED -> R.string.state_excused
+}
+
+/** The pictogram for a practice card, by activity id. */
+private fun practiceIcon(id: String): Int = when (id) {
+    "sandhya" -> R.drawable.ic_wb_twilight
+    "puja" -> R.drawable.ic_temple_hindu
+    "japa_gayatri" -> R.drawable.ic_self_improvement
+    "japa_nama" -> R.drawable.ic_spa
+    "svadhyaya" -> R.drawable.ic_menu_book
+    "stotra" -> R.drawable.ic_music_note
+    else -> R.drawable.ic_home
 }
 
 private fun householdRes(id: String): Int = when (id) {

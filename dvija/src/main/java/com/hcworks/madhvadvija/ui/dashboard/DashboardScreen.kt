@@ -32,6 +32,8 @@ import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.Destination
+import com.hcworks.madhvadvija.ui.components.Pictogram
+import com.hcworks.madhvadvija.ui.components.SectionTitle
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -39,8 +41,8 @@ import java.util.Locale
 
 /**
  * Dashboard (spec section 9), portrait. Top to bottom: today's Sandhya periods; streak and the two Japa cards side
- * by side; the week as a list; today's remaining activities; shortcuts in pairs. Scrolls vertically; text is never
- * shrunk.
+ * by side; the week as a list; today's remaining items; shortcuts in pairs, each with its pictogram.
+ * Scrolls vertically; text is never shrunk.
  */
 @Composable
 fun DashboardScreen(viewModel: DashboardViewModel, onNavigate: (Destination) -> Unit) {
@@ -75,8 +77,15 @@ private fun Header(state: DashboardState) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            DvijaText(stringResource(R.string.dashboard_current_period), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            Modifier.fillMaxWidth().padding(top = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Pictogram(periodIcon(state.currentPeriod), size = 18.dp, tint = MaterialTheme.colorScheme.primary)
+                DvijaText(stringResource(R.string.dashboard_current_period), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             DvijaText(stringResource(periodRes(state.currentPeriod)), style = MaterialTheme.typography.titleSmall)
         }
     }
@@ -84,7 +93,7 @@ private fun Header(state: DashboardState) {
 
 @Composable
 private fun TodayPeriods(state: DashboardState) {
-    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_today) {
+    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_today, icon = R.drawable.ic_wb_twilight) {
         if (!state.sandhyaEnabled) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             return@DashCard
@@ -99,7 +108,7 @@ private fun TodayPeriods(state: DashboardState) {
 
 @Composable
 private fun Week(state: DashboardState) {
-    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_week) {
+    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_week, icon = R.drawable.ic_today) {
         if (!state.sandhyaEnabled) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             return@DashCard
@@ -124,7 +133,10 @@ private fun Week(state: DashboardState) {
 @Composable
 private fun Streak(state: DashboardState, modifier: Modifier) {
     DashCard(modifier, title = R.string.dashboard_streak) {
-        DvijaText(state.streak.toString(), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Pictogram(R.drawable.ic_local_fire_department, size = 24.dp, tint = MaterialTheme.colorScheme.primary)
+            DvijaText(state.streak.toString(), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+        }
         DvijaText(stringResource(R.string.dashboard_days), style = MaterialTheme.typography.bodySmall)
         Spacer(Modifier.height(6.dp))
         DvijaText(
@@ -137,7 +149,7 @@ private fun Streak(state: DashboardState, modifier: Modifier) {
 
 @Composable
 private fun GayatriCard(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.activity_japa_gayatri) {
+    DashCard(modifier, title = R.string.activity_japa_gayatri, icon = R.drawable.ic_self_improvement) {
         val tracked = "japa_gayatri" in state.trackedIds
         DvijaText(
             stringResource(if (tracked) R.string.dashboard_target_not_set else R.string.dashboard_not_tracked),
@@ -149,7 +161,7 @@ private fun GayatriCard(state: DashboardState, modifier: Modifier) {
 
 @Composable
 private fun NamaJapaCard(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.activity_japa_nama) {
+    DashCard(modifier, title = R.string.dashboard_japa_nama_short, icon = R.drawable.ic_spa) {
         val tracked = "japa_nama" in state.trackedIds
         DvijaText(
             stringResource(if (tracked) R.string.dashboard_target_not_set else R.string.dashboard_not_tracked),
@@ -161,7 +173,7 @@ private fun NamaJapaCard(state: DashboardState, modifier: Modifier) {
 
 @Composable
 private fun TodayCard(state: DashboardState) {
-    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_today) {
+    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_today, icon = R.drawable.ic_schedule) {
         val next = state.nextItem
         if (next == null) {
             DvijaText(stringResource(R.string.dashboard_nothing_left), style = MaterialTheme.typography.bodyLarge)
@@ -191,19 +203,21 @@ private fun TodayCard(state: DashboardState) {
 @Composable
 private fun Shortcuts(onNavigate: (Destination) -> Unit) {
     val shortcuts = listOf(
-        R.string.shortcut_sandhya to Destination.NITYANUSHTHANA,
-        R.string.shortcut_puja to Destination.NITYANUSHTHANA,
-        R.string.shortcut_stotra to Destination.PATHANA,
-        R.string.shortcut_svadhyaya to Destination.PATHANA,
-        R.string.shortcut_resources to Destination.RESOURCES,
+        Triple(R.string.shortcut_sandhya, R.drawable.ic_wb_twilight, Destination.NITYANUSHTHANA),
+        Triple(R.string.shortcut_puja, R.drawable.ic_temple_hindu, Destination.NITYANUSHTHANA),
+        Triple(R.string.shortcut_stotra, R.drawable.ic_music_note, Destination.PATHANA),
+        Triple(R.string.shortcut_svadhyaya, R.drawable.ic_menu_book, Destination.PATHANA),
+        Triple(R.string.shortcut_resources, R.drawable.ic_library_books, Destination.RESOURCES),
     )
     shortcuts.chunked(2).forEach { pair ->
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            pair.forEach { (label, destination) ->
+            pair.forEach { (label, icon, destination) ->
                 OutlinedButton(
                     onClick = { onNavigate(destination) },
-                    modifier = Modifier.weight(1f).height(48.dp),
+                    modifier = Modifier.weight(1f).height(52.dp),
                 ) {
+                    Pictogram(icon, size = 20.dp, tint = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.width(8.dp))
                     DvijaText(stringResource(label), style = MaterialTheme.typography.labelLarge)
                 }
             }
@@ -213,15 +227,19 @@ private fun Shortcuts(onNavigate: (Destination) -> Unit) {
 }
 
 @Composable
-private fun DashCard(modifier: Modifier, title: Int, content: @Composable () -> Unit) {
+private fun DashCard(modifier: Modifier, title: Int, icon: Int? = null, content: @Composable () -> Unit) {
     Card(
         modifier = modifier,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.padding(12.dp)) {
-            DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(8.dp))
+        Column(Modifier.padding(16.dp)) {
+            if (icon != null) {
+                SectionTitle(icon, title)
+            } else {
+                DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Spacer(Modifier.height(10.dp))
             content()
         }
     }
@@ -255,10 +273,19 @@ private fun StateChip(state: ActivityState, modifier: Modifier = Modifier) {
 private fun PeriodChip(period: RitualPeriod, state: ActivityState?, modifier: Modifier) {
     val label = stringResource(periodRes(period))
     val status = state ?: ActivityState.NOT_DUE
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Pictogram(periodIcon(period), size = 20.dp, tint = MaterialTheme.colorScheme.primary)
         DvijaText(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         StateChip(status, Modifier.testTag("period_${period.name.lowercase()}"))
     }
+}
+
+private fun periodIcon(p: RitualPeriod): Int = when (p) {
+    RitualPeriod.PRATAH -> R.drawable.ic_wb_sunny
+    RitualPeriod.MADHYAHNA -> R.drawable.ic_wb_sunny
+    RitualPeriod.SAYAM -> R.drawable.ic_wb_twilight
+    RitualPeriod.RATRI -> R.drawable.ic_nightlight
+    RitualPeriod.ANYTIME -> R.drawable.ic_schedule
 }
 
 private fun formatToday(date: String): String {
