@@ -1,14 +1,18 @@
 ﻿package com.hcworks.madhvadvija.domain
 
 import androidx.compose.ui.graphics.Color
-import com.hcworks.madhvadvija.designsystem.DarkColors
-import com.hcworks.madhvadvija.designsystem.LightColors
+import com.hcworks.madhvadvija.designsystem.AlertKind
+import com.hcworks.madhvadvija.designsystem.CarbonLight
+import com.hcworks.madhvadvija.designsystem.container
+import com.hcworks.madhvadvija.designsystem.onContainer
+import com.hcworks.madhvadvija.designsystem.solid
 import kotlin.math.pow
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * WCAG AA (4.5:1) for text pairs in both themes (spec section 3 and 16). The palette lives in ui/theme/Color.kt.
+ * WCAG AA (4.5:1) for every text pair of the single theme (IBM Carbon, white), and for the alert colours used as
+ * chip text. Icon contrast (3:1) is checked for the alert solids on white.
  */
 class ColorContractTest {
 
@@ -25,8 +29,9 @@ class ColorContractTest {
         return (maxOf(la, lb) + 0.05) / (minOf(la, lb) + 0.05)
     }
 
-    private fun check(name: String, scheme: androidx.compose.material3.ColorScheme) {
-        // (label, background, foreground)
+    @Test
+    fun carbonLight_meetsWcagAaForTextPairs() {
+        val scheme = CarbonLight
         val pairs = listOf(
             Triple("onPrimary/primary", scheme.primary, scheme.onPrimary),
             Triple("onPrimaryContainer/primaryContainer", scheme.primaryContainer, scheme.onPrimaryContainer),
@@ -42,13 +47,24 @@ class ColorContractTest {
         )
         pairs.forEach { (label, background, foreground) ->
             val ratio = contrast(foreground, background)
-            assertTrue("$name $label is ${"%.2f".format(ratio)}:1 (needs 4.5)", ratio >= 4.5)
+            assertTrue("carbon $label is ${"%.2f".format(ratio)}:1 (needs 4.5)", ratio >= 4.5)
         }
     }
 
     @Test
-    fun lightTheme_meetsWcagAaForTextPairs() = check("light", LightColors)
+    fun alertText_meetsWcagAaOnItsContainer() {
+        AlertKind.entries.forEach { kind ->
+            val ratio = contrast(kind.onContainer(), kind.container())
+            assertTrue("$kind text is ${"%.2f".format(ratio)}:1 (needs 4.5)", ratio >= 4.5)
+        }
+    }
 
     @Test
-    fun darkTheme_meetsWcagAaForTextPairs() = check("dark", DarkColors)
+    fun alertSolid_meetsGraphicContrastOnWhite() {
+        // Icons need 3:1. Warning is shown as text on its container, so only the others are icons.
+        listOf(AlertKind.SUCCESS, AlertKind.INFO, AlertKind.ERROR).forEach { kind ->
+            val ratio = contrast(kind.solid(), CarbonLight.surface)
+            assertTrue("$kind icon is ${"%.2f".format(ratio)}:1 (needs 3)", ratio >= 3.0)
+        }
+    }
 }

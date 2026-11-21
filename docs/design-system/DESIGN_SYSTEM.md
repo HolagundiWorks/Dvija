@@ -82,26 +82,45 @@ The amounts on the Japa and minute cards (`PracticeRules.COUNT_AMOUNTS`, `MINUTE
 
 ### 3.5 Colour
 
-Colours are defined in `designsystem/.../Color.kt`. The earth palette (owner request, 21 Nov 2026):
+Colours are defined in `designsystem/.../Color.kt`. There is one theme: a light IBM Carbon theme (owner request, 21 Nov
+2026). No dark mode and no theme switch. The earlier earth palette and the dark scheme were removed.
 
-| Name | Hex | Role use |
+`CarbonPalette` holds the Carbon grey, blue, red, green and yellow values used by the app. The accent is IBM Blue 60
+(`#0F62FE`).
+
+| Role | Value | Note |
 | --- | --- | --- |
-| Moss | `#4E6B3E` | Primary (light) |
-| Terracotta | `#A4532E` | Secondary (light) |
-| Clay | `#7A5C3E` | Tertiary (light) |
-| Oat | `#FBF7F0` | Background (light) |
-| Espresso | `#2B2420` | Text on light (`onBackground`, `onSurface`) |
-| Sage | `#A8C68F` | Primary (dark) |
-| Peach | `#F0A27E` | Secondary (dark) |
-| Sand | `#D9BF9A` | Tertiary (dark) |
+| `primary` | `#0F62FE` | Carbon Blue 60, the accent |
+| `primaryContainer` | `#D0E2FF` | Selected dock item fill |
+| `background`, `surface` | `#FFFFFF` | White |
+| `onBackground`, `onSurface` | `#161616` | Gray 100 text |
+| `surfaceVariant`, `surfaceContainer` | `#F4F4F4` | Card fill |
+| `onSurfaceVariant` | `#525252` | Secondary text |
+| `outline`, `outlineVariant` | `#8D8D8D`, `#E0E0E0` | Borders and hairlines |
+| `error` | `#DA1E28` | Carbon Red 60 |
+| `tertiary` | `#198038` | Carbon Green 60 |
 
-Each theme sets the full Material 3 role set (`primary`, `onPrimary`, `primaryContainer`, `secondary`, `tertiary`, `error`,
-`background`, `surface`, `surfaceVariant`, `surfaceContainer*`, `outline`, `outlineVariant`, and the inverse roles). App
-code uses the roles only, for example `MaterialTheme.colorScheme.primary`, `surfaceContainer`, `onSurfaceVariant`.
+Alert colours (`Alert.kt`, `AlertKind`: SUCCESS, WARNING, INFO, ERROR) come from `CarbonAlert`. Each kind has a solid
+colour (for icons), a container colour and an on-container colour:
 
-Contrast: `ColorContractTest` checks WCAG AA (4.5:1) for 11 text pairs in each theme. All pass.
+| Kind | Solid | Container | On container |
+| --- | --- | --- | --- |
+| Success | `#24A148` | `#DEFBE6` | `#0E6027` |
+| Warning | `#F1C21B` | `#FCF4D6` | `#161616` |
+| Info | `#0043CE` | `#EDF5FF` | `#0043CE` |
+| Error | `#DA1E28` | `#FFF1F1` | `#A2191F` |
 
-Theme choice: `ThemeMode` is SYSTEM, LIGHT or DARK, stored in the profile and set in Settings.
+App code maps activity states to alert kinds in `stateAlert(state)` (Completed to Success, Missed and Skipped to Error,
+Pending to Info, Excused to Warning). Missing or not-applicable states use the neutral roles.
+
+App code uses the roles only, for example `MaterialTheme.colorScheme.primary`, `surfaceContainer`, `onSurfaceVariant`.
+
+Contrast: `ColorContractTest` checks WCAG AA for the text pairs of the Carbon scheme (4.5:1), alert text on its
+container (4.5:1), and alert solid colours on white for graphics (3:1). All pass.
+
+Surfaces (`Patterns.kt`): `glassSurface` gives a translucent surface (alpha `Glass.Alpha` = 0.9), a `Elevation.Dock` soft
+shadow and a hairline outline. It does not blur the content behind it. `selectedFill` gives a clipped filled background
+for the selected dock item.
 
 The launcher and notification artwork (`ic_brand_foreground`, `palette_tokens.xml`) still use the earlier board colours.
 This is open (see section 9).
@@ -181,7 +200,10 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | `SectionTitle` | icon, title, modifier | Icon at `Size.IconInline` and title in `titleSmall`, primary colour. |
 | `FilledItemIcon` | icon, description, onClick, testTag, modifier | Primary action. 48 dp target, 24 dp icon, 8 dp corner. |
 | `OutlinedItemIcon` | icon, description, onClick, testTag, modifier | Secondary action. 48 dp target, 24 dp icon, 8 dp corner. |
-| `Color.kt`, `Theme.kt` | `MadhvaDvijaTheme(mode)`, `LightColors`, `DarkColors`, `DvijaShapes`, `ThemeMode` | Theme entry point. |
+| `FloatingDock` | items (`DockItem`: label, icon, selected, onClick), modifier | Floating translucent bottom navigation, 64 dp high, 8 dp corners, role Tab. |
+| `AlertKind`, `solid()`, `container()`, `onContainer()` | `Alert.kt` | Status colours from `CarbonAlert`. |
+| `glassSurface`, `selectedFill` | `Patterns.kt` | The only place clip, shadow and alpha are written. |
+| `Color.kt`, `Theme.kt` | `MadhvaDvijaTheme(content)`, `CarbonLight`, `DvijaShapes` | Single light theme entry point. |
 | `Type.kt` | `ScriptFonts`, `dvijaTypography(family)` | Fonts and type scale. |
 | `Tokens.kt` | `Space`, `Size`, `Radius`, `Border` | See section 3. |
 
@@ -200,9 +222,8 @@ These are implemented in the screens and use tokens. They are candidates to move
 
 | Component | Screen | Structure |
 | --- | --- | --- |
-| `DashCard(modifier, title, icon, content)` | Dashboard | Card, `surfaceContainer`, 8 dp corner, 1 dp outline, `Space.S16` padding, optional `SectionTitle`. |
-| `DashCard(title, icon, content)` | Nityanushthana and Pathana | Same look as the dashboard card. Duplicated, to be merged. |
-| `StateChip(state)` | Dashboard | Card in the state's container colour, with `StateGlyph` centred. |
+| `SectionCard(title, icon, modifier, content)` | Design system; used by Dashboard, Nityanushthana, Pathana | Card, `surfaceContainer`, 8 dp corner, 1 dp outline, `Space.S16` padding, `SectionTitle`. Replaces the earlier duplicate `DashCard`. |
+| `StateChip(state)` | Dashboard | Card in the state's alert container colour (neutral when there is no alert), with `StateGlyph` centred. |
 | `PeriodChip(period, state)` | Dashboard | Period pictogram, label and state chip. |
 | `TodayCard`, `Streak`, `GayatriCard`, `NamaJapaCard`, `Week`, `TodayPeriods` | Dashboard | Dashboard cards (sections 5.1). |
 | `ToggleRow(label, state, onToggle, testTag, icon)` | Nityanushthana, Pathana | Row: pictogram (optional), label and state glyph, then a filled check or outlined undo button. |
@@ -236,8 +257,8 @@ Empty state: title and body text. No pictogram (removed).
 
 ### 5.6 Settings
 Sections with titles and pictograms: Ashrama (two outlined buttons), Daily activities (five switches), household switches
-(Grihastha only), Personal goals (two outlined text fields), Reminders (one switch), Theme (three radio buttons), Backup
-(two outlined buttons; confirmation dialog), About and privacy (text). Dialogs use 8 dp corners.
+(Grihastha only), Personal goals (two outlined text fields), Reminders (one switch), Backup (two outlined buttons;
+confirmation dialog), About and privacy (text). Dialogs use 8 dp corners. The theme section was removed (single theme).
 
 ### 5.7 Onboarding
 Seven steps: welcome; ashrama cards (pictogram, 2 dp border when selected); paddhati options; activities switches;
@@ -245,17 +266,24 @@ preferences (reminders switch, goal field); review (edit buttons); finish. Botto
 Continue or Finish (filled). Buttons are 48 dp high with 8 dp corners.
 
 ### 5.8 Shell
-Top bar: screen title and settings icon. Bottom bar: five items (Dashboard, Nitya, Japa, Progress, Resources) with short
-labels. The bottom bar and top bar use Material defaults for their shapes (section 6).
+Top bar: screen title and settings icon (Material top bar). Floating dock: five items (Dashboard, Nitya, Japa, Progress,
+Resources) with short labels, placed over the content with a translucent glass surface. Screens reserve
+`Size.DockClearance` (96 dp) at the bottom so the last row stays above the dock.
 
 ## 6. Exceptions (Material defaults kept)
 
-- Top bar and bottom bar: the bar heights and the indicator shape are Material component defaults. The icons and the settings touch target are set from `Size`.
-- Bottom bar active indicator: pill (Material 3 fixes this shape).
+- Top bar: the bar height and shape are Material component defaults. The icon and the settings touch target are set from `Size`.
+- Floating dock: the selected item uses an 8 dp clipped fill (`selectedFill`), not a Material pill indicator. The dock's own shape is 8 dp.
 - Switches, radio buttons and checkboxes: Material component sizes and circular shapes (no size or shape parameter used).
 - Onboarding progress bar: Material linear indicator.
 
 ## 7. Changes in this pass (21 Nov 2026)
+
+Carbon redesign (latest):
+- Single light IBM Carbon theme (`CarbonLight`), IBM Blue accent. Dark mode, `ThemeMode` and the Settings theme section removed.
+- Carbon alert colours (`AlertKind`) used for activity state chips and icons.
+- Floating translucent dock (`FloatingDock`) replaces the bottom navigation bar. Glass surface and hairline outline (`glassSurface`); no background blur.
+- `SectionCard` replaces the duplicate `DashCard`.
 
 - Created `designsystem` module. Moved theme, colours, type, fonts, text, icon buttons and pictogram components into it.
 - Added `Tokens.kt` (`Space`, `Size`, `Radius`, `Border`). Removed the older `Dimens` object.
@@ -267,7 +295,9 @@ labels. The bottom bar and top bar use Material defaults for their shapes (secti
 
 ## 8. Checks
 
-- `:dvija:assembleDebug`, `:dvija:testDebugUnitTest`: 48 pass, including `NoRawValuesTest` (strict rule) and `ColorContractTest`.
+- `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- Strict scan of the Kotlin UI and design system sources (scratch script `scan.ps1`, same exemptions as `NoRawValuesTest`): 0 violations.
+- Device (portrait, one connected phone): dashboard renders with the Carbon light theme, the IBM Blue accent and the floating dock; no fatal exceptions in logcat. Dark mode and the theme switch no longer exist.
 - Audit passes (21 Nov 2026):
   - Pass 1: strict scan of UI and design system code. 24 violations found (weights, line limits, numbers in UI logic, and a border expression). All fixed.
   - Pass 2: manual review. XML drawables had raw sizes and colours (104 hits, of which 91 were tokenized and 13 are artwork path data). Top and bottom bar icons and buttons used Material defaults; now set from `Size`. Brand colours moved from the app to the design system.

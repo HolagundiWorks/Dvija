@@ -32,12 +32,26 @@ object Size {
     val StateChipWidth = 128.dp
     /** Maximum width of text-heavy content on large screens. */
     val ContentMaxWidth = 720.dp
+    /** Height of the floating dock. */
+    val DockHeight = 64.dp
+    /** Space the content keeps clear above the floating dock (dock height plus both margins). */
+    val DockClearance = 96.dp
 }
 
 /** Corner radius. One radius for every container, button and field. */
 object Radius {
     val Corner = 8.dp
     val Shape = RoundedCornerShape(8.dp)
+}
+
+/** Glass surfaces: the share of the surface colour that is opaque. The rest shows the content behind. */
+object Glass {
+    val Alpha = 0.9f
+}
+
+/** Shadow depths in dp. */
+object Elevation {
+    val Dock = 8.dp
 }
 
 /** Border widths in dp. */

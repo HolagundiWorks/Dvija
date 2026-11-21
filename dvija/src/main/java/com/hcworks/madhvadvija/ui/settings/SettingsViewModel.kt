@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija.ui.settings
+﻿package com.hcworks.madhvadvija.ui.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -24,7 +24,6 @@ data class SettingsState(
     val gayatriGoal: Long? = null,
     val namaGoal: Long? = null,
     val reminders: Boolean = false,
-    val theme: String = "system",
 )
 
 /** Settings (spec section 4). Each change goes through SettingsRepository, so history is kept. */
@@ -55,7 +54,6 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                     gayatriGoal = byId["japa_gayatri"]?.goal,
                     namaGoal = byId["japa_nama"]?.goal,
                     reminders = byId["sandhya"]?.reminderConfig != null,
-                    theme = profile?.theme ?: "system",
                 )
             }.collect { _state.value = it }
         }
@@ -84,10 +82,6 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
             container.settings.setSandhyaReminders(on)
             container.reminders.apply(on)
         }
-    }
-
-    fun setTheme(theme: String) {
-        viewModelScope.launch { container.settings.setTheme(theme) }
     }
 
     /** Household ids for the switch list, in catalogue order. */

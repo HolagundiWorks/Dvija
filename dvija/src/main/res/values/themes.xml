@@ -1,9 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Window chrome only; all screen colours come from the Compose Material 3 theme (ui/theme). -->
+    <!-- Window chrome only; all screen colours come from the design system (IBM Carbon, white). -->
     <style name="Theme.MadhvaDvija" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@color/brand_ink</item>
-        <item name="android:statusBarColor">@color/brand_ink</item>
-        <item name="android:navigationBarColor">@color/brand_ink</item>
+        <item name="android:windowBackground">@color/carbon_white</item>
+        <item name="android:statusBarColor">@color/carbon_white</item>
+        <item name="android:navigationBarColor">@color/carbon_white</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

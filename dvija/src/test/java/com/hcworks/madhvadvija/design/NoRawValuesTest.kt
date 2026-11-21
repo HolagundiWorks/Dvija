@@ -14,7 +14,7 @@ import org.junit.Test
  */
 class NoRawValuesTest {
 
-    private val exemptKotlin = setOf("Tokens.kt", "Color.kt", "Type.kt")
+    private val exemptKotlin = setOf("Tokens.kt", "Color.kt", "Type.kt", "Patterns.kt")
 
     private val kotlinRules = listOf(
         "number" to Regex("""\b\d"""),

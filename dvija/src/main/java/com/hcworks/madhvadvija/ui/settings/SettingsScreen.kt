@@ -153,14 +153,6 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             DvijaText(stringResource(R.string.settings_reminders_notice), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
-        Section(R.string.settings_section_theme) {
-            listOf("system" to R.string.theme_system, "light" to R.string.theme_light, "dark" to R.string.theme_dark).forEach { (value, label) ->
-                Row(Modifier.fillMaxWidth().height(Size.TouchTarget), verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(selected = state.theme == value, onClick = { viewModel.setTheme(value) })
-                    DvijaText(stringResource(label))
-                }
-            }
-        }
 
         Section(R.string.settings_section_data) {
             DvijaText(
@@ -244,7 +236,6 @@ private fun sectionIcon(title: Int): Int = when (title) {
     R.string.household_title -> R.drawable.ic_home
     R.string.settings_section_goals -> R.drawable.ic_self_improvement
     R.string.settings_section_reminders -> R.drawable.ic_schedule
-    R.string.settings_section_theme -> R.drawable.ic_wb_sunny
     R.string.settings_section_data -> R.drawable.ic_library_books
     else -> R.drawable.ic_menu_book
 }

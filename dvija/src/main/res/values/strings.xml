@@ -128,10 +128,6 @@
     <string name="settings_nama_goal">Nama Japa goal</string>
     <string name="settings_section_reminders">Reminders</string>
     <string name="settings_reminders_notice">Local to this device. Notification permission is requested only when you turn reminders on.</string>
-    <string name="settings_section_theme">Theme</string>
-    <string name="theme_system">Follow device</string>
-    <string name="theme_light">Light</string>
-    <string name="theme_dark">Dark</string>
     <string name="settings_section_about">About and privacy</string>
     <string name="settings_about_body">Madhva Dvija %1$s. Offline. No account, no analytics, no network use.</string>
     <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded.</string>

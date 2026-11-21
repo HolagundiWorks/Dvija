@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija.data
+﻿package com.hcworks.madhvadvija.data
 
 import androidx.room.withTransaction
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
@@ -15,8 +15,6 @@ import kotlinx.coroutines.flow.Flow
 class SettingsRepository(private val db: PracticeDatabase, private val profiles: ProfileRepository) {
 
     private val profileId = PracticeDatabase.PROFILE_ID
-
-    fun observeTheme(): Flow<String?> = db.profiles().observeTheme(profileId)
 
     /**
      * Changes the ashrama. Grihastha to Brahmachari hides the household observances from today's schedule
@@ -70,10 +68,6 @@ class SettingsRepository(private val db: PracticeDatabase, private val profiles:
     /** Reminders are per profile for Sandhya. The config is "per-period", or null when off. Scheduling is in ReminderScheduler. */
     suspend fun setSandhyaReminders(enabled: Boolean) {
         db.profiles().setReminderConfig(profileId, "sandhya", if (enabled) "per-period" else null)
-    }
-
-    suspend fun setTheme(theme: String) {
-        db.profiles().setTheme(profileId, theme)
     }
 
     /** Reads everything this profile holds, in one transaction, so the snapshot is consistent. */

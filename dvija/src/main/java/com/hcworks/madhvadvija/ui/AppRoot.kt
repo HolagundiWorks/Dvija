@@ -13,19 +13,20 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
+import com.hcworks.madhvadvija.designsystem.DockItem
+import com.hcworks.madhvadvija.designsystem.FloatingDock
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -97,59 +98,61 @@ private fun MainShell(container: AppContainer) {
     val navController = rememberNavController()
     val entry by navController.currentBackStackEntryAsState()
     val current = Destination.entries.firstOrNull { it.route == entry?.destination?.route } ?: Destination.DASHBOARD
-
-    Column(Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { DvijaText(stringResource(current.label), style = MaterialTheme.typography.titleLarge) },
-            actions = {
-                IconButton(onClick = { navController.navigate(Destination.SETTINGS.route) }, modifier = Modifier.size(Size.TouchTarget)) {
-                    Icon(painterResource(Destination.SETTINGS.icon), contentDescription = stringResource(R.string.nav_settings), modifier = Modifier.size(Size.IconAction))
+    val dock = BarDestinations.map { destination ->
+        DockItem(
+            label = barLabel(destination),
+            icon = destination.icon,
+            selected = current == destination,
+            onClick = {
+                navController.navigate(destination.route) {
+                    popUpTo(navController.graph.startDestinationId)
+                    launchSingleTop = true
                 }
             },
         )
-        NavHost(
-            navController = navController,
-            startDestination = Destination.DASHBOARD.route,
-            modifier = Modifier.weight(Grid.Equal).padding(horizontal = Space.S16),
-        ) {
-            composable(Destination.DASHBOARD.route) {
-                val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }
-                DashboardScreen(viewModel = dashboard)
-            }
-            composable(Destination.NITYANUSHTHANA.route) {
-                val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
-                NityanushthanaScreen(practice)
-            }
-            composable(Destination.PATHANA.route) {
-                val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
-                PathanaScreen(practice)
-            }
-            composable(Destination.SETTINGS.route) {
-                val settings: SettingsViewModel = viewModel { SettingsViewModel(container) }
-                SettingsScreen(settings)
-            }
-            composable(Destination.PROGRESS.route) {
-                val progress: ProgressViewModel = viewModel { ProgressViewModel(container) }
-                ProgressScreen(progress)
-            }
-            composable(Destination.RESOURCES.route) {
-                ResourcesScreen()
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            TopAppBar(
+                title = { DvijaText(stringResource(current.label), style = MaterialTheme.typography.titleLarge) },
+                actions = {
+                    IconButton(onClick = { navController.navigate(Destination.SETTINGS.route) }, modifier = Modifier.size(Size.TouchTarget)) {
+                        Icon(painterResource(Destination.SETTINGS.icon), contentDescription = stringResource(R.string.nav_settings), modifier = Modifier.size(Size.IconAction))
+                    }
+                },
+            )
+            // The bottom clearance keeps the last row of each screen above the floating dock.
+            NavHost(
+                navController = navController,
+                startDestination = Destination.DASHBOARD.route,
+                modifier = Modifier.weight(Grid.Equal).padding(start = Space.S16, end = Space.S16, bottom = Size.DockClearance),
+            ) {
+                composable(Destination.DASHBOARD.route) {
+                    val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }
+                    DashboardScreen(viewModel = dashboard)
+                }
+                composable(Destination.NITYANUSHTHANA.route) {
+                    val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
+                    NityanushthanaScreen(practice)
+                }
+                composable(Destination.PATHANA.route) {
+                    val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
+                    PathanaScreen(practice)
+                }
+                composable(Destination.SETTINGS.route) {
+                    val settings: SettingsViewModel = viewModel { SettingsViewModel(container) }
+                    SettingsScreen(settings)
+                }
+                composable(Destination.PROGRESS.route) {
+                    val progress: ProgressViewModel = viewModel { ProgressViewModel(container) }
+                    ProgressScreen(progress)
+                }
+                composable(Destination.RESOURCES.route) {
+                    ResourcesScreen()
+                }
             }
         }
-        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-            BarDestinations.forEach { destination ->
-                NavigationBarItem(
-                    selected = current == destination,
-                    onClick = {
-                        navController.navigate(destination.route) {
-                            popUpTo(navController.graph.startDestinationId)
-                            launchSingleTop = true
-                        }
-                    },
-                    icon = { Icon(painterResource(destination.icon), contentDescription = null, modifier = Modifier.size(Size.IconAction)) },
-                    label = { DvijaText(stringResource(barLabel(destination)), style = MaterialTheme.typography.labelSmall, maxLines = Lines.Single) },
-                )
-            }
-        }
+        FloatingDock(dock, Modifier.align(Alignment.BottomCenter))
     }
 }

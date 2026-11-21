@@ -11,7 +11,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import com.hcworks.madhvadvija.R
+import com.hcworks.madhvadvija.designsystem.AlertKind
 import com.hcworks.madhvadvija.designsystem.DvijaText
+import com.hcworks.madhvadvija.designsystem.solid
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
@@ -30,6 +32,15 @@ fun stateIcon(state: ActivityState): Int? = when (state) {
     ActivityState.COMPLETED -> R.drawable.ic_check_circle
     ActivityState.PENDING -> R.drawable.ic_schedule
     ActivityState.NOT_APPLICABLE -> R.drawable.ic_block
+    else -> null
+}
+
+/** The alert kind of a state: completed is success, missed is error, pending is info, excused is warning. */
+fun stateAlert(state: ActivityState): AlertKind? = when (state) {
+    ActivityState.COMPLETED -> AlertKind.SUCCESS
+    ActivityState.MISSED, ActivityState.SKIPPED -> AlertKind.ERROR
+    ActivityState.PENDING -> AlertKind.INFO
+    ActivityState.EXCUSED -> AlertKind.WARNING
     else -> null
 }
 
@@ -56,7 +67,7 @@ fun StateGlyph(state: ActivityState, tint: Color, textStyle: TextStyle = Materia
             painter = painterResource(icon),
             contentDescription = label,
             modifier = modifier.size(Size.IconInline),
-            tint = tint,
+            tint = stateAlert(state)?.solid() ?: tint,
         )
     } else {
         DvijaText(label, style = textStyle, color = tint, modifier = modifier, textAlign = TextAlign.Center)

@@ -41,6 +41,9 @@ import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
+import com.hcworks.madhvadvija.ui.components.stateAlert
+import com.hcworks.madhvadvija.designsystem.container
+import com.hcworks.madhvadvija.designsystem.onContainer
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import androidx.compose.foundation.layout.Box
 import com.hcworks.madhvadvija.designsystem.DvijaText
@@ -210,12 +213,9 @@ private fun TodayCard(state: DashboardState) {
 @Composable
 private fun StateChip(state: ActivityState, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
-    val (container, content) = when (state) {
-        ActivityState.COMPLETED -> scheme.tertiaryContainer to scheme.onTertiaryContainer
-        ActivityState.MISSED -> scheme.errorContainer to scheme.onErrorContainer
-        ActivityState.PENDING -> scheme.primaryContainer to scheme.onPrimaryContainer
-        else -> scheme.surfaceContainerHighest to scheme.onSurfaceVariant
-    }
+    val alert = stateAlert(state)
+    val container = alert?.container() ?: scheme.surfaceContainerHighest
+    val content = alert?.onContainer() ?: scheme.onSurfaceVariant
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = Radius.Shape,

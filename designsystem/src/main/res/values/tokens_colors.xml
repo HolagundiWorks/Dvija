@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Design tokens for colour in XML: brand artwork (launcher and notification) and the icon fill. App UI colours are theme roles (Color.kt). -->
 <resources>
+    <color name="carbon_white">#FFFFFF</color>
     <color name="brand_burnt_orange">#8C2F06</color>
     <color name="brand_amber_orange">#F59E0B</color>
     <color name="brand_ivory">#FFF8E8</color>
