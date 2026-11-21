@@ -1,5 +1,7 @@
 ﻿package com.hcworks.madhvadvija.ui.dashboard
 
+import com.hcworks.madhvadvija.designsystem.Grid
+
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.designsystem.Radius
@@ -63,9 +65,9 @@ fun DashboardScreen(viewModel: DashboardViewModel) {
         Header(state)
         TodayPeriods(state)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S12)) {
-            Streak(state, Modifier.weight(1f))
-            GayatriCard(state, Modifier.weight(1f))
-            NamaJapaCard(state, Modifier.weight(1f))
+            Streak(state, Modifier.weight(Grid.Equal))
+            GayatriCard(state, Modifier.weight(Grid.Equal))
+            NamaJapaCard(state, Modifier.weight(Grid.Equal))
         }
         Week(state)
         TodayCard(state)
@@ -101,9 +103,9 @@ private fun TodayPeriods(state: DashboardState) {
             return@DashCard
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S8)) {
-            PeriodChip(RitualPeriod.PRATAH, state.sandhyaPeriods[RitualPeriod.PRATAH], Modifier.weight(1f))
-            PeriodChip(RitualPeriod.MADHYAHNA, state.sandhyaPeriods[RitualPeriod.MADHYAHNA], Modifier.weight(1f))
-            PeriodChip(RitualPeriod.SAYAM, state.sandhyaPeriods[RitualPeriod.SAYAM], Modifier.weight(1f))
+            PeriodChip(RitualPeriod.PRATAH, state.sandhyaPeriods[RitualPeriod.PRATAH], Modifier.weight(Grid.Equal))
+            PeriodChip(RitualPeriod.MADHYAHNA, state.sandhyaPeriods[RitualPeriod.MADHYAHNA], Modifier.weight(Grid.Equal))
+            PeriodChip(RitualPeriod.SAYAM, state.sandhyaPeriods[RitualPeriod.SAYAM], Modifier.weight(Grid.Equal))
         }
     }
 }
@@ -125,7 +127,7 @@ private fun Week(state: DashboardState) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                DvijaText(formatDay(day.date), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                DvijaText(formatDay(day.date), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(Grid.Equal))
                 StateChip(day.state, Modifier.width(Size.StateChipWidth).testTag("week_${day.date}"))
             }
         }
@@ -195,7 +197,7 @@ private fun TodayCard(state: DashboardState) {
                 } else {
                     stringResource(activityRes(item.activityId))
                 }
-                DvijaText(rowName, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                DvijaText(rowName, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(Grid.Equal))
                 StateGlyph(item.state, MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

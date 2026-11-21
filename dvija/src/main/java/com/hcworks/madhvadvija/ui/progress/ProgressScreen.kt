@@ -1,5 +1,7 @@
 ﻿package com.hcworks.madhvadvija.ui.progress
 
+import com.hcworks.madhvadvija.designsystem.Grid
+
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.designsystem.Size
 
@@ -99,7 +101,7 @@ private fun DayRow(
                 editable = editable,
                 onToggle = { onToggle(period) },
                 onExcuse = { excused -> onExcuse(period, excused) },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(Grid.Equal),
             )
         }
         }

@@ -1,5 +1,9 @@
 ﻿package com.hcworks.madhvadvija.ui.practice
 
+import com.hcworks.madhvadvija.domain.PracticeRules
+
+import com.hcworks.madhvadvija.designsystem.Grid
+
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.designsystem.Radius
@@ -107,7 +111,7 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                 )
                 Spacer(Modifier.height(Space.S8))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S24)) {
-                    listOf(1L, 10L, 108L).forEach { amount ->
+                    PracticeRules.COUNT_AMOUNTS.forEach { amount ->
                         CountIcon(
                             amount = amount,
                             onClick = { viewModel.logCount(id, amount) },
@@ -129,7 +133,7 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                     DvijaText(stringResource(R.string.practice_minutes_today, row.minutes), style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(Space.S8))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S24)) {
-                        listOf(5L, 10L, 15L).forEach { minutes ->
+                        PracticeRules.MINUTE_AMOUNTS.forEach { minutes ->
                             MinuteIcon(
                                 minutes = minutes,
                                 onClick = { viewModel.logMinutes(id, minutes) },
@@ -179,7 +183,7 @@ private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(Modifier.weight(1f).padding(end = Space.S8), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.weight(Grid.Equal).padding(end = Space.S8), verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) {
                 Pictogram(icon, size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(Space.S12))

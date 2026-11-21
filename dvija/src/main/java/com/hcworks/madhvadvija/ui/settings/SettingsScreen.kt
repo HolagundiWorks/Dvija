@@ -1,5 +1,9 @@
 ﻿package com.hcworks.madhvadvija.ui.settings
 
+import com.hcworks.madhvadvija.reminders.needsNotificationPermission
+
+import com.hcworks.madhvadvija.designsystem.Grid
+
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.designsystem.Radius
@@ -102,7 +106,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                     OutlinedButton(
                         onClick = { if (option != state.ashrama) pendingAshrama = option },
                         shape = Radius.Shape,
-                        modifier = Modifier.weight(1f).height(Size.TouchTarget),
+                        modifier = Modifier.weight(Grid.Equal).height(Size.TouchTarget),
                     ) { DvijaText(stringResource(ashramaRes(option))) }
                 }
             }
@@ -143,7 +147,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
 
         Section(R.string.settings_section_reminders) {
             Toggle(R.string.reminders_label, state.reminders, "toggle_reminders") { on ->
-                if (on && Build.VERSION.SDK_INT >= 33) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+                if (on && needsNotificationPermission()) askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
                 viewModel.setReminders(on)
             }
             DvijaText(stringResource(R.string.settings_reminders_notice), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -168,12 +172,12 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                 OutlinedButton(
                     onClick = { exportLauncher.launch("madhva-dvija-backup.json") },
                     shape = Radius.Shape,
-                    modifier = Modifier.weight(1f).height(Size.TouchTarget).testTag("backup_export"),
+                    modifier = Modifier.weight(Grid.Equal).height(Size.TouchTarget).testTag("backup_export"),
                 ) { DvijaText(stringResource(R.string.backup_export)) }
                 OutlinedButton(
                     onClick = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
                     shape = Radius.Shape,
-                    modifier = Modifier.weight(1f).height(Size.TouchTarget).testTag("backup_import"),
+                    modifier = Modifier.weight(Grid.Equal).height(Size.TouchTarget).testTag("backup_import"),
                 ) { DvijaText(stringResource(R.string.backup_import)) }
             }
             message?.let { DvijaText(stringResource(it), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("backup_message")) }
@@ -252,7 +256,7 @@ private fun Toggle(label: Int, checked: Boolean, testTag: String, onChange: (Boo
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        DvijaText(stringResource(label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        DvijaText(stringResource(label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(Grid.Equal))
         Switch(checked = checked, onCheckedChange = onChange)
     }
 }

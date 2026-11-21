@@ -1,11 +1,18 @@
 ﻿package com.hcworks.madhvadvija.ui
 
+import com.hcworks.madhvadvija.designsystem.Size
+
+import com.hcworks.madhvadvija.designsystem.Lines
+
+import com.hcworks.madhvadvija.designsystem.Grid
+
 import com.hcworks.madhvadvija.designsystem.Space
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -95,15 +102,15 @@ private fun MainShell(container: AppContainer) {
         TopAppBar(
             title = { DvijaText(stringResource(current.label), style = MaterialTheme.typography.titleLarge) },
             actions = {
-                IconButton(onClick = { navController.navigate(Destination.SETTINGS.route) }) {
-                    Icon(painterResource(Destination.SETTINGS.icon), contentDescription = stringResource(R.string.nav_settings))
+                IconButton(onClick = { navController.navigate(Destination.SETTINGS.route) }, modifier = Modifier.size(Size.TouchTarget)) {
+                    Icon(painterResource(Destination.SETTINGS.icon), contentDescription = stringResource(R.string.nav_settings), modifier = Modifier.size(Size.IconAction))
                 }
             },
         )
         NavHost(
             navController = navController,
             startDestination = Destination.DASHBOARD.route,
-            modifier = Modifier.weight(1f).padding(horizontal = Space.S16),
+            modifier = Modifier.weight(Grid.Equal).padding(horizontal = Space.S16),
         ) {
             composable(Destination.DASHBOARD.route) {
                 val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }
@@ -139,8 +146,8 @@ private fun MainShell(container: AppContainer) {
                             launchSingleTop = true
                         }
                     },
-                    icon = { Icon(painterResource(destination.icon), contentDescription = null) },
-                    label = { DvijaText(stringResource(barLabel(destination)), style = MaterialTheme.typography.labelSmall, maxLines = 1) },
+                    icon = { Icon(painterResource(destination.icon), contentDescription = null, modifier = Modifier.size(Size.IconAction)) },
+                    label = { DvijaText(stringResource(barLabel(destination)), style = MaterialTheme.typography.labelSmall, maxLines = Lines.Single) },
                 )
             }
         }

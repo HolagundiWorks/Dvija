@@ -45,3 +45,15 @@ object Border {
     val Hairline = 1.dp
     val Emphasis = 2.dp
 }
+
+/** Layout grid. Columns share a row with equal weight. */
+object Grid {
+    /** Equal share of a row (weight). */
+    const val Equal = 1f
+}
+
+/** Text line limits. */
+object Lines {
+    /** One line only; longer text is cut rather than broken mid-word. */
+    const val Single = 1
+}

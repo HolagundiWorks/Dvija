@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija.reminders
+﻿package com.hcworks.madhvadvija.reminders
 
 import android.Manifest
 import android.app.NotificationManager
@@ -55,6 +55,9 @@ class ReminderScheduler(private val context: Context) {
 }
 
 /** Notification permission is requested only on the user's action, so it is checked here, not assumed. */
+/** Android 13 (API 33) and later ask for notification permission at runtime. */
+fun needsNotificationPermission(): Boolean = Build.VERSION.SDK_INT >= 33
+
 fun notificationsAllowed(context: Context): Boolean =
     Build.VERSION.SDK_INT < 33 ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED

@@ -1,4 +1,4 @@
-# Madhva Dvija design system
+﻿# Madhva Dvija design system
 
 Status: implemented on branch `fresh-spec` (21 Nov 2026). Owner direction: a separate design system for this app only,
 with every visual value taken from tokens.
@@ -61,6 +61,19 @@ The theme's Material shapes (`extraSmall` to `extraLarge`) are also 8 dp, so com
 value.
 
 ### 3.4 Border (`Border`, dp)
+
+XML equivalents (`designsystem/src/main/res/values/tokens_dimens.xml`): `icon_inline`, `icon_action`, `touch_target`, `radius_corner`, `border_hairline`, `border_emphasis`, `brand_mark`. Colour equivalents (`tokens_colors.xml`): the brand colours and `icon_fill`.
+
+### 3.4a Grid and lines (`Grid`, `Lines`)
+
+| Token | Value | Used for |
+| --- | --- | --- |
+| `Grid.Equal` | 1 (weight) | Equal share of a row in a card or a row of cells |
+| `Lines.Single` | 1 | Single-line labels (`maxLines`) |
+
+### 3.4b Domain values used by the UI
+
+The amounts on the Japa and minute cards (`PracticeRules.COUNT_AMOUNTS`, `MINUTE_AMOUNTS`) and the progress fraction (`OnboardingRules.progressFraction`) are logic, kept outside the UI. The notification permission check is in `reminders`.
 
 | Token | Value | Used for |
 | --- | --- | --- |
@@ -237,9 +250,9 @@ labels. The bottom bar and top bar use Material defaults for their shapes (secti
 
 ## 6. Exceptions (Material defaults kept)
 
-- Top bar settings button: circular ripple (`IconButton`).
+- Top bar and bottom bar: the bar heights and the indicator shape are Material component defaults. The icons and the settings touch target are set from `Size`.
 - Bottom bar active indicator: pill (Material 3 fixes this shape).
-- Switches and radio buttons: circular by design.
+- Switches, radio buttons and checkboxes: Material component sizes and circular shapes (no size or shape parameter used).
 - Onboarding progress bar: Material linear indicator.
 
 ## 7. Changes in this pass (21 Nov 2026)
@@ -254,8 +267,12 @@ labels. The bottom bar and top bar use Material defaults for their shapes (secti
 
 ## 8. Checks
 
-- `:dvija:assembleDebug`, `:dvija:testDebugUnitTest` (48 pass, including `NoRawValuesTest` and `ColorContractTest`).
-- Device (portrait): dashboard and Settings render as before the move.
+- `:dvija:assembleDebug`, `:dvija:testDebugUnitTest`: 48 pass, including `NoRawValuesTest` (strict rule) and `ColorContractTest`.
+- Audit passes (21 Nov 2026):
+  - Pass 1: strict scan of UI and design system code. 24 violations found (weights, line limits, numbers in UI logic, and a border expression). All fixed.
+  - Pass 2: manual review. XML drawables had raw sizes and colours (104 hits, of which 91 were tokenized and 13 are artwork path data). Top and bottom bar icons and buttons used Material defaults; now set from `Size`. Brand colours moved from the app to the design system.
+  - Pass 3: full rerun. Scanner reports 0; build and 48 unit tests pass; a planted violation is caught; device dashboard and Progress render correctly.
+- Not rerun: instrumented tests (no data code changed in this pass; they were 7 passing on 21 Nov).
 
 ## 9. Open items
 

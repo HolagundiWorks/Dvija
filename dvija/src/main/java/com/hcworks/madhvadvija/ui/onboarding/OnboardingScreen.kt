@@ -1,5 +1,7 @@
 ﻿package com.hcworks.madhvadvija.ui.onboarding
 
+import com.hcworks.madhvadvija.designsystem.Grid
+
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.designsystem.Radius
@@ -68,13 +70,13 @@ fun OnboardingScreen(viewModel: OnboardingViewModel, onFinished: () -> Unit) {
             .padding(horizontal = Space.S16, vertical = Space.S12),
     ) {
         LinearProgressIndicator(
-            progress = { (state.step.ordinal + 1f) / total },
+            progress = { OnboardingRules.progressFraction(state.step, total) },
             modifier = Modifier.fillMaxWidth().testTag("onboarding_progress"),
         )
         Spacer(Modifier.height(Space.S16))
         Column(
             modifier = Modifier
-                .weight(1f)
+                .weight(Grid.Equal)
                 .verticalScroll(rememberScrollState())
                 .widthIn(max = Size.ContentMaxWidth),
         ) {
@@ -357,7 +359,7 @@ private fun SwitchRow(label: Int, description: Int?, checked: Boolean, onChange:
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column(Modifier.weight(1f).padding(end = Space.S12)) {
+        Column(Modifier.weight(Grid.Equal).padding(end = Space.S12)) {
             DvijaText(stringResource(label), style = MaterialTheme.typography.titleSmall)
             if (description != null) {
                 DvijaText(stringResource(description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -373,7 +375,7 @@ private fun ReviewRow(label: Int, valueRes: Int?, step: OnboardingStep, vm: Onbo
         modifier = Modifier.fillMaxWidth().padding(vertical = Space.S6),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(Grid.Equal)) {
             DvijaText(stringResource(label), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             val value = text ?: valueRes?.let { stringResource(it) } ?: stringResource(R.string.review_none)
             DvijaText(value, style = MaterialTheme.typography.bodyLarge)

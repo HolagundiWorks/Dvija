@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija.domain
+﻿package com.hcworks.madhvadvija.domain
 
 /**
  * Practice rules (spec section 10). Pure Kotlin, unit tested.
@@ -7,6 +7,12 @@ package com.hcworks.madhvadvija.domain
  * (spec section 10), so no UI wording claims correctness.
  */
 object PracticeRules {
+
+    /** Count amounts offered on the Japa cards. */
+    val COUNT_AMOUNTS: List<Long> = listOf(1L, 10L, 108L)
+
+    /** Minute amounts offered on the Svadhyaya and Stotra cards. */
+    val MINUTE_AMOUNTS: List<Long> = listOf(5L, 10L, 15L)
 
     /** Marking a period done or undoing it. Undo returns the row to PENDING, and the change is still audited. */
     fun toggled(state: ActivityState): ActivityState = when (state) {

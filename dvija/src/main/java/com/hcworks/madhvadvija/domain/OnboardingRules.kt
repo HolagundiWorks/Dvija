@@ -1,4 +1,4 @@
-package com.hcworks.madhvadvija.domain
+﻿package com.hcworks.madhvadvija.domain
 
 /**
  * Onboarding validation (spec section 5). Pure Kotlin, so it is unit tested without Android.
@@ -9,6 +9,10 @@ package com.hcworks.madhvadvija.domain
  * - An empty routine is allowed only after the user confirms it explicitly.
  */
 object OnboardingRules {
+
+    /** Share of the onboarding steps reached, from 0 to 1, for the progress bar. Steps are counted from the first. */
+    fun progressFraction(step: OnboardingStep, total: Int): Float = (step.ordinal + 1f) / total
+
 
     fun validate(state: OnboardingState): List<ValidationIssue> {
         val issues = mutableListOf<ValidationIssue>()
