@@ -5,7 +5,7 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 | Decision | Choice |
 | --- | --- |
 | Stack | Jetpack Compose and Material 3 (the spec's requirement; Views dropped) |
-| Orientation | Landscape-first (`sensorLandscape` in the manifest) |
+| Orientation | Portrait main shell; landscape only for content readers (owner decision, 21 Nov 2026). Supersedes the 20 Nov landscape-first choice. Spec section 2 still says landscape-first: update it when confirmed. |
 | Palette | Brand board: Burnt Orange #8C2F06 (light primary), Amber #F59E0B (dark primary), Ivory #FFF8E8, Ink #211713 |
 | Repo | Fresh start in MadhvaDvija; MadhvaNidhi/dvija untouched |
 | Existing practice data | Dropped on the test phone (no migration) |
@@ -121,6 +121,15 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Font scale 1.3:** dashboard fits (week grid and streak readable); onboarding ashrama step reads without clipping; paddhati step scrolls.
 - **Checks:** `:dvija:testDebugUnitTest` 47 pass; `:dvija:connectedDebugAndroidTest` 7 pass.
 - **Not done:** a migration test needs a second schema version; Kannada strings; spoken TalkBack; timezone and device-clock tests; ritual guides and Resources content (owner).
+
+## Portrait shell (owner decision, 21 Nov 2026)
+
+- **Main shell:** portrait (`android:screenOrientation="portrait"`), with a bottom `NavigationBar` (Dashboard, Nitya, Japa, Progress, Resources). Settings stays in the top bar. The navigation rail is removed.
+- **Dashboard:** stacked: today's Sandhya periods; streak, Gayatri and Nama Japa side by side; the week as a list; today's items; shortcuts in pairs.
+- **Progress:** each day is a card, with its three Sandhya periods below the date.
+- **Readers:** `LandscapeReader` (`ui/components/ReaderOrientation.kt`) allows landscape only while a reader screen is open, then returns to portrait. No reader screen exists yet; stotra, mantra and ritual text readers wait for verified content (owner).
+- **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device (portrait): onboarding ashrama step, dashboard, lower dashboard and Progress render; bottom bar labels read whole (short labels "Nitya" and "Japa").
+- **Not checked:** Nityanushthana, Pathana, Settings and onboarding paddhati and review steps in portrait; the reader orientation switch (no reader exists yet).
 
 ## Not done
 

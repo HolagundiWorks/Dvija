@@ -3,7 +3,7 @@
 Android app for a daily practice routine: Nityanushthana (Sandhyavandana, Deva Puja), Pathana and Japa, Stotra, Svadhyaya, Progress and a private streak.
 
 - Offline and local only. No login, no internet permission. Records stay on the device.
-- Jetpack Compose and Material 3, landscape-first, with a navigation rail. Room for records, DataStore for the onboarding draft, WorkManager for reminders.
+- Jetpack Compose and Material 3. Portrait main screens with a bottom navigation bar; landscape only for content readers. Room for records, DataStore for the onboarding draft, WorkManager for reminders.
 - Brand palette (burnt orange and amber, ivory and ink), Baloo 2 type with Noto Sans for Kannada and Devanagari.
 - Ritual procedures are not shown until a verified source is available (see `docs/spec`).
 

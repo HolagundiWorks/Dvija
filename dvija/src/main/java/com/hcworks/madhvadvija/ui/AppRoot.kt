@@ -2,15 +2,14 @@ package com.hcworks.madhvadvija.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,7 +39,7 @@ import com.hcworks.madhvadvija.ui.settings.SettingsScreen
 import com.hcworks.madhvadvija.ui.settings.SettingsViewModel
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
-/** Typed destinations (spec section 4). Settings sits in the top app bar, not in the rail. */
+/** Typed destinations (spec section 4). Settings sits in the top app bar, not in the bottom bar. */
 enum class Destination(val route: String, val label: Int, val icon: Int) {
     DASHBOARD("dashboard", R.string.nav_dashboard, R.drawable.ic_dashboard),
     NITYANUSHTHANA("nityanushthana", R.string.nav_nityanushthana, R.drawable.ic_sun),
@@ -50,7 +49,7 @@ enum class Destination(val route: String, val label: Int, val icon: Int) {
     SETTINGS("settings", R.string.nav_settings, R.drawable.ic_nav_settings),
 }
 
-private val RailDestinations = listOf(
+private val BarDestinations = listOf(
     Destination.DASHBOARD,
     Destination.NITYANUSHTHANA,
     Destination.PATHANA,
@@ -58,9 +57,17 @@ private val RailDestinations = listOf(
     Destination.RESOURCES,
 )
 
+/** Short labels for the bottom bar, so the names do not break mid-word on a phone. The screens keep full names. */
+private fun barLabel(d: Destination): Int = when (d) {
+    Destination.NITYANUSHTHANA -> R.string.nav_bar_nityanushthana
+    Destination.PATHANA -> R.string.nav_bar_pathana
+    else -> d.label
+}
+
 /**
- * Root: onboarding until the profile is complete, then the landscape shell with a navigation rail.
+ * Root: onboarding until the profile is complete, then the portrait shell with a bottom navigation bar.
  * Room decides which one shows, so a relaunch after Finish goes straight to the dashboard.
+ * Only content readers (stotra, mantra and ritual text) may switch to landscape; see ReaderOrientation.
  */
 @Composable
 fun AppRoot(container: AppContainer) {
@@ -82,10 +89,47 @@ private fun MainShell(container: AppContainer) {
     val entry by navController.currentBackStackEntryAsState()
     val current = Destination.entries.firstOrNull { it.route == entry?.destination?.route } ?: Destination.DASHBOARD
 
-    Row(Modifier.fillMaxSize()) {
-        NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-            RailDestinations.forEach { destination ->
-                NavigationRailItem(
+    Column(Modifier.fillMaxSize()) {
+        TopAppBar(
+            title = { DvijaText(stringResource(current.label), style = MaterialTheme.typography.titleLarge) },
+            actions = {
+                IconButton(onClick = { navController.navigate(Destination.SETTINGS.route) }) {
+                    Icon(painterResource(Destination.SETTINGS.icon), contentDescription = stringResource(R.string.nav_settings))
+                }
+            },
+        )
+        NavHost(
+            navController = navController,
+            startDestination = Destination.DASHBOARD.route,
+            modifier = Modifier.weight(1f).padding(horizontal = 16.dp),
+        ) {
+            composable(Destination.DASHBOARD.route) {
+                val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }
+                DashboardScreen(viewModel = dashboard, onNavigate = { navController.navigate(it.route) })
+            }
+            composable(Destination.NITYANUSHTHANA.route) {
+                val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
+                NityanushthanaScreen(practice)
+            }
+            composable(Destination.PATHANA.route) {
+                val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
+                PathanaScreen(practice)
+            }
+            composable(Destination.SETTINGS.route) {
+                val settings: SettingsViewModel = viewModel { SettingsViewModel(container) }
+                SettingsScreen(settings)
+            }
+            composable(Destination.PROGRESS.route) {
+                val progress: ProgressViewModel = viewModel { ProgressViewModel(container) }
+                ProgressScreen(progress)
+            }
+            composable(Destination.RESOURCES.route) {
+                ResourcesScreen()
+            }
+        }
+        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+            BarDestinations.forEach { destination ->
+                NavigationBarItem(
                     selected = current == destination,
                     onClick = {
                         navController.navigate(destination.route) {
@@ -94,47 +138,8 @@ private fun MainShell(container: AppContainer) {
                         }
                     },
                     icon = { Icon(painterResource(destination.icon), contentDescription = null) },
-                    label = { DvijaText(stringResource(destination.label), style = MaterialTheme.typography.labelMedium) },
+                    label = { DvijaText(stringResource(barLabel(destination)), style = MaterialTheme.typography.labelSmall, maxLines = 1) },
                 )
-            }
-        }
-        Column(Modifier.fillMaxSize()) {
-            TopAppBar(
-                title = { DvijaText(stringResource(current.label), style = MaterialTheme.typography.titleLarge) },
-                actions = {
-                    IconButton(onClick = { navController.navigate(Destination.SETTINGS.route) }) {
-                        Icon(painterResource(Destination.SETTINGS.icon), contentDescription = stringResource(R.string.nav_settings))
-                    }
-                },
-            )
-            NavHost(
-                navController = navController,
-                startDestination = Destination.DASHBOARD.route,
-                modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
-            ) {
-                composable(Destination.DASHBOARD.route) {
-                    val dashboard: DashboardViewModel = viewModel { DashboardViewModel(container) }
-                    DashboardScreen(viewModel = dashboard, onNavigate = { navController.navigate(it.route) })
-                }
-                composable(Destination.NITYANUSHTHANA.route) {
-                    val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
-                    NityanushthanaScreen(practice)
-                }
-                composable(Destination.PATHANA.route) {
-                    val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
-                    PathanaScreen(practice)
-                }
-                composable(Destination.SETTINGS.route) {
-                    val settings: SettingsViewModel = viewModel { SettingsViewModel(container) }
-                    SettingsScreen(settings)
-                }
-                composable(Destination.PROGRESS.route) {
-                    val progress: ProgressViewModel = viewModel { ProgressViewModel(container) }
-                    ProgressScreen(progress)
-                }
-                composable(Destination.RESOURCES.route) {
-                    ResourcesScreen()
-                }
             }
         }
     }

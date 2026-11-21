@@ -70,15 +70,15 @@ private fun DayRow(
     onToggle: (RitualPeriod) -> Unit,
     onExcuse: (RitualPeriod, Boolean) -> Unit,
 ) {
-    Row(
+    Column(
         Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.small)
             .padding(12.dp)
             .testTag("day_${day.date}"),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Column(Modifier.width(150.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             DvijaText(formatDate(day.date), style = MaterialTheme.typography.titleSmall)
             DvijaText(
                 stringResource(stateRes(day.dayState)),
@@ -86,6 +86,7 @@ private fun DayRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        Row(Modifier.fillMaxWidth()) {
         DashboardLogic.SANDHYA_PERIODS.forEach { period ->
             val periodState = day.periods[period]
             val editable = ProgressRules.isEditable(day.date, today, periodState)
@@ -98,6 +99,7 @@ private fun DayRow(
                 onExcuse = { excused -> onExcuse(period, excused) },
                 modifier = Modifier.weight(1f),
             )
+        }
         }
     }
 }

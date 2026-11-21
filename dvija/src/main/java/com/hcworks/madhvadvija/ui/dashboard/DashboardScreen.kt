@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -37,10 +38,9 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Dashboard (spec section 9): a five-column landscape grid.
- * Row 1: Sandhyavandana week across four columns, and the streak in one column.
- * Row 2: Gayatri progress, Nama Japa progress, and today's remaining activities across three columns.
- * Row 3: quick shortcuts. Scrolls vertically on short landscape heights; text is never shrunk.
+ * Dashboard (spec section 9), portrait. Top to bottom: today's Sandhya periods; streak and the two Japa cards side
+ * by side; the week as a list; today's remaining activities; shortcuts in pairs. Scrolls vertically; text is never
+ * shrunk.
  */
 @Composable
 fun DashboardScreen(viewModel: DashboardViewModel, onNavigate: (Destination) -> Unit) {
@@ -53,15 +53,14 @@ fun DashboardScreen(viewModel: DashboardViewModel, onNavigate: (Destination) -> 
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Header(state)
+        TodayPeriods(state)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SandhyaWeek(state, Modifier.weight(4f))
             Streak(state, Modifier.weight(1f))
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             GayatriCard(state, Modifier.weight(1f))
             NamaJapaCard(state, Modifier.weight(1f))
-            TodayCard(state, Modifier.weight(3f))
         }
+        Week(state)
+        TodayCard(state)
         Shortcuts(onNavigate)
         Spacer(Modifier.height(8.dp))
     }
@@ -69,16 +68,14 @@ fun DashboardScreen(viewModel: DashboardViewModel, onNavigate: (Destination) -> 
 
 @Composable
 private fun Header(state: DashboardState) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        Column(Modifier.weight(1f)) {
-            DvijaText(formatToday(state.today), style = MaterialTheme.typography.titleMedium)
-            DvijaText(
-                stringResource(ashramaRes(state.ashrama)),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+    Column(Modifier.fillMaxWidth()) {
+        DvijaText(formatToday(state.today), style = MaterialTheme.typography.titleMedium)
+        DvijaText(
+            stringResource(ashramaRes(state.ashrama)),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             DvijaText(stringResource(R.string.dashboard_current_period), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             DvijaText(stringResource(periodRes(state.currentPeriod)), style = MaterialTheme.typography.titleSmall)
         }
@@ -86,31 +83,40 @@ private fun Header(state: DashboardState) {
 }
 
 @Composable
-private fun SandhyaWeek(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.dashboard_sandhya_week) {
+private fun TodayPeriods(state: DashboardState) {
+    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_today) {
         if (!state.sandhyaEnabled) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             return@DashCard
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            state.week.forEach { day ->
-                val spokenState = stringResource(stateRes(day.state))
-                val spoken = "${formatDay(day.date)}: $spokenState"
-                Column(
-                    modifier = Modifier.weight(1f).semantics { contentDescription = spoken },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    DvijaText(formatDay(day.date), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Spacer(Modifier.height(6.dp))
-                    StateChip(day.state, Modifier.testTag("week_${day.date}"))
-                }
-            }
-        }
-        Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PeriodChip(RitualPeriod.PRATAH, state.sandhyaPeriods[RitualPeriod.PRATAH], Modifier.weight(1f))
             PeriodChip(RitualPeriod.MADHYAHNA, state.sandhyaPeriods[RitualPeriod.MADHYAHNA], Modifier.weight(1f))
             PeriodChip(RitualPeriod.SAYAM, state.sandhyaPeriods[RitualPeriod.SAYAM], Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun Week(state: DashboardState) {
+    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_week) {
+        if (!state.sandhyaEnabled) {
+            DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
+            return@DashCard
+        }
+        state.week.forEach { day ->
+            val spokenState = stringResource(stateRes(day.state))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 3.dp)
+                    .semantics { contentDescription = "${formatDay(day.date)}: $spokenState" },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                DvijaText(formatDay(day.date), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                StateChip(day.state, Modifier.width(128.dp).testTag("week_${day.date}"))
+            }
         }
     }
 }
@@ -154,8 +160,8 @@ private fun NamaJapaCard(state: DashboardState, modifier: Modifier) {
 }
 
 @Composable
-private fun TodayCard(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.dashboard_today) {
+private fun TodayCard(state: DashboardState) {
+    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_today) {
         val next = state.nextItem
         if (next == null) {
             DvijaText(stringResource(R.string.dashboard_nothing_left), style = MaterialTheme.typography.bodyLarge)
@@ -175,7 +181,7 @@ private fun TodayCard(state: DashboardState, modifier: Modifier) {
                 } else {
                     stringResource(activityRes(item.activityId))
                 }
-                DvijaText(rowName, style = MaterialTheme.typography.bodySmall)
+                DvijaText(rowName, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
                 DvijaText(stringResource(stateRes(item.state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -184,17 +190,24 @@ private fun TodayCard(state: DashboardState, modifier: Modifier) {
 
 @Composable
 private fun Shortcuts(onNavigate: (Destination) -> Unit) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        listOf(
-            R.string.shortcut_sandhya to Destination.NITYANUSHTHANA,
-            R.string.shortcut_puja to Destination.NITYANUSHTHANA,
-            R.string.shortcut_stotra to Destination.PATHANA,
-            R.string.shortcut_svadhyaya to Destination.PATHANA,
-            R.string.shortcut_resources to Destination.RESOURCES,
-        ).forEach { (label, destination) ->
-            OutlinedButton(onClick = { onNavigate(destination) }, modifier = Modifier.weight(1f).height(48.dp)) {
-                DvijaText(stringResource(label), style = MaterialTheme.typography.labelLarge)
+    val shortcuts = listOf(
+        R.string.shortcut_sandhya to Destination.NITYANUSHTHANA,
+        R.string.shortcut_puja to Destination.NITYANUSHTHANA,
+        R.string.shortcut_stotra to Destination.PATHANA,
+        R.string.shortcut_svadhyaya to Destination.PATHANA,
+        R.string.shortcut_resources to Destination.RESOURCES,
+    )
+    shortcuts.chunked(2).forEach { pair ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            pair.forEach { (label, destination) ->
+                OutlinedButton(
+                    onClick = { onNavigate(destination) },
+                    modifier = Modifier.weight(1f).height(48.dp),
+                ) {
+                    DvijaText(stringResource(label), style = MaterialTheme.typography.labelLarge)
+                }
             }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
     }
 }
@@ -256,7 +269,7 @@ private fun formatToday(date: String): String {
 
 private fun formatDay(date: String): String {
     val parsed = runCatching { SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(date) }.getOrNull() ?: return date
-    return SimpleDateFormat("EEE", Locale.getDefault()).format(parsed)
+    return SimpleDateFormat("EEEE", Locale.getDefault()).format(parsed)
 }
 
 private fun ashramaRes(a: Ashrama?): Int = when (a) {

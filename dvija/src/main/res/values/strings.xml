@@ -7,6 +7,8 @@
     <string name="nav_progress">Progress</string>
     <string name="nav_resources">Resources</string>
     <string name="nav_settings">Settings</string>
+    <string name="nav_bar_nityanushthana">Nitya</string>
+    <string name="nav_bar_pathana">Japa</string>
     <string name="action_continue">Continue</string>
     <string name="action_back">Back</string>
     <string name="action_skip">Skip</string>
@@ -78,6 +80,7 @@
     <string name="paddhati_guru_family_desc">Records your tradition as a label. No procedure is shown from this choice.</string>
     <string name="dashboard_current_period">Current period (by device clock)</string>
     <string name="dashboard_sandhya_week">Sandhyavandana this week</string>
+    <string name="dashboard_sandhya_today">Sandhyavandana today</string>
     <string name="dashboard_streak">Streak</string>
     <string name="dashboard_streak_note">Your private consistency count. Not a ranking.</string>
     <string name="dashboard_days">days</string>
