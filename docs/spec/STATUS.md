@@ -80,6 +80,14 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Test-phone state:** reminders are on, as the test left them. They were off before the run.
 - **Ashrama dialog:** not yet checked on the device.
 
+## Repository audit (removals and rebuild)
+
+- **Removed:** `NOTICE.txt` from the old MadhvaNidhi app (it held a personal contact number and described content this app does not bundle), `haridasa-wikisource.txt`, `OFL-NotoSerif.txt`, `material-icons.txt`, `material-symbols-icons.txt`, the unused `NotoSerif-Regular.ttf`, and eight unused drawables (`ic_check`, `ic_chevron_right`, `ic_evening`, `ic_morning`, `ic_nav_puja`, `ic_noon`, `ic_today`, `ic_user`).
+- **Rewritten:** `dvija/src/main/assets/licenses/NOTICE.txt` now covers only the bundled fonts and icons. `README.md` describes the current app.
+- **Kept:** `shared/core` (not used by app code; kept for the planned M7 export; its ProGuard keep rule stays with it), `baloo2-OFL.txt`, `material-symbols-license.txt`.
+- **Open:** the OFL text for Noto Sans Kannada and Devanagari is not bundled yet. Decide whether `shared/core` stays until M7.
+- **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` pass (46 tests). Device: dashboard renders with Baloo 2 and the icons after the removals; no crash in logcat.
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text or duration logs remain.

@@ -1,14 +1,20 @@
 ﻿# Madhva Dvija
 
-Android practice app for daily Nityanushthana: Dashboard, Sandhyavandana, Japa, Nitya Puja, Settings and the onboarding routine.
+Android app for a daily practice routine: Nityanushthana (Sandhyavandana, Deva Puja), Pathana and Japa, Stotra, Svadhyaya, Progress and a private streak.
 
-- Offline and local only. No login, no internet permission.
-- Views and XML, portrait shell, Material 3 tokens (`dvija/src/main/res/values/*`), brand palette in `palette_tokens.xml`.
-- Modules: `dvija` (app), `shared/core` (catalogue and practice codec), `designsystem` (shared tokens copied from the DesignSystem repo).
+- Offline and local only. No login, no internet permission. Records stay on the device.
+- Jetpack Compose and Material 3, landscape-first, with a navigation rail. Room for records, DataStore for the onboarding draft, WorkManager for reminders.
+- Brand palette (burnt orange and amber, ivory and ink), Baloo 2 type with Noto Sans for Kannada and Devanagari.
+- Ritual procedures are not shown until a verified source is available (see `docs/spec`).
 
-## Build
+## Modules
 
-Open in Android Studio, or from a shell:
+- `dvija`: the app.
+- `shared/core`: catalogue, codec and text models from the earlier MadhvaNidhi app. Not used by the app yet; kept for the planned encrypted export (see `docs/spec/STATUS.md`).
+
+## Build and test
+
+From a PowerShell prompt at the repository root:
 
     .\gradlew.bat :dvija:assembleDebug
     .\gradlew.bat :dvija:testDebugUnitTest
@@ -17,4 +23,7 @@ Release signing is optional: place `keystore.properties` at the root (see `dvija
 
 ## Docs
 
-`docs/split/`: design tokens, information architecture, onboarding gap analysis, Nityanushthana brief, audit log, brand assets.
+- `docs/spec/FINAL_DEVELOPER_SPEC.md`: the developer specification (v1.0).
+- `docs/spec/STATUS.md`: what is built, what was checked on a device, and what is open.
+- `docs/spec/GAP_AND_REMOVAL.md`: gap analysis and the removal list.
+- `docs/split/brand/`: brand icon source and generator.
