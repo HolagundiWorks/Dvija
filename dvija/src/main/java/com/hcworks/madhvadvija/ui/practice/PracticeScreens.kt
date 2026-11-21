@@ -26,7 +26,10 @@ import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.components.FilledItemIcon
 import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
+import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.components.SectionTitle
+import com.hcworks.madhvadvija.ui.components.periodPictogram
+import androidx.compose.foundation.layout.width
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
 /**
@@ -51,6 +54,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
                         state = row.state,
                         onToggle = { viewModel.toggle("sandhya", period) },
                         testTag = "sandhya_${period.name.lowercase()}",
+                        icon = periodPictogram(period),
                     )
                 }
             }
@@ -161,16 +165,22 @@ private fun DashCard(title: Int, icon: Int? = null, content: @Composable () -> U
 
 /** A row that shows the state as text, with a single toggle button. Completion is never shown by colour alone. */
 @Composable
-private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit, testTag: String) {
+private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit, testTag: String, icon: Int? = null) {
     val done = state == ActivityState.COMPLETED
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag(testTag),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column(Modifier.weight(1f).padding(end = 8.dp)) {
-            DvijaText(label, style = MaterialTheme.typography.titleSmall)
-            DvijaText(stringResource(stateRes(state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(Modifier.weight(1f).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (icon != null) {
+                Pictogram(icon, size = 28.dp, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(12.dp))
+            }
+            Column {
+                DvijaText(label, style = MaterialTheme.typography.titleSmall)
+                DvijaText(stringResource(stateRes(state)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
         if (done) {
             OutlinedItemIcon(

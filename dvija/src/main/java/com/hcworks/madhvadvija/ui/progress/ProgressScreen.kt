@@ -26,6 +26,7 @@ import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.components.FilledItemIcon
 import com.hcworks.madhvadvija.ui.components.OutlinedItemIcon
 import com.hcworks.madhvadvija.ui.components.Pictogram
+import com.hcworks.madhvadvija.ui.components.periodPictogram
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -118,6 +119,7 @@ private fun PeriodCell(
     modifier: Modifier,
 ) {
     Column(modifier.padding(horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Pictogram(periodPictogram(period), size = 22.dp, tint = MaterialTheme.colorScheme.primary)
         DvijaText(stringResource(periodRes(period)), style = MaterialTheme.typography.labelLarge)
         DvijaText(stringResource(stateLabelRes(state)), style = MaterialTheme.typography.bodySmall)
         if (editable) {

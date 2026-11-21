@@ -34,6 +34,7 @@ import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.Destination
 import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.components.SectionTitle
+import com.hcworks.madhvadvija.ui.components.periodPictogram
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -280,13 +281,7 @@ private fun PeriodChip(period: RitualPeriod, state: ActivityState?, modifier: Mo
     }
 }
 
-private fun periodIcon(p: RitualPeriod): Int = when (p) {
-    RitualPeriod.PRATAH -> R.drawable.ic_wb_sunny
-    RitualPeriod.MADHYAHNA -> R.drawable.ic_wb_sunny
-    RitualPeriod.SAYAM -> R.drawable.ic_wb_twilight
-    RitualPeriod.RATRI -> R.drawable.ic_nightlight
-    RitualPeriod.ANYTIME -> R.drawable.ic_schedule
-}
+private fun periodIcon(p: RitualPeriod): Int = periodPictogram(p)
 
 private fun formatToday(date: String): String {
     if (date.isBlank()) return ""

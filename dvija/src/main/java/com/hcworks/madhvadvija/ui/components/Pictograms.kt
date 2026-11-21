@@ -14,6 +14,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.hcworks.madhvadvija.R
+import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
 /**
@@ -30,6 +32,15 @@ fun SectionTitle(icon: Int, title: Int, modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.primary,
         )
     }
+}
+
+/** The pictogram for a ritual period: sunrise for Pratah, sun for Madhyahna, evening for Sayam. */
+fun periodPictogram(period: RitualPeriod): Int = when (period) {
+    RitualPeriod.PRATAH -> R.drawable.ic_wb_twilight
+    RitualPeriod.MADHYAHNA -> R.drawable.ic_wb_sunny
+    RitualPeriod.SAYAM -> R.drawable.ic_nights_stay
+    RitualPeriod.RATRI -> R.drawable.ic_nightlight
+    RitualPeriod.ANYTIME -> R.drawable.ic_schedule
 }
 
 /** A single pictogram. Pass a description only when the icon alone carries the meaning. */
