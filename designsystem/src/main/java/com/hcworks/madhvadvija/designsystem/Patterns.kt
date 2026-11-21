@@ -7,31 +7,40 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import kotlin.math.cos
-import kotlin.math.sin
+import androidx.compose.ui.graphics.drawscope.clipPath
 
 // Surface patterns: the only place where clip, shadow, translucency and arcs are drawn. Components use these.
 
 /**
- * A circle in equal parts, one per colour in [segments], clockwise from the top. [track] is a hairline around it.
- * Used for one day's Sandhya periods: the first part is Pratah, then Madhyahna, then Sayam.
+ * A circle split into equal horizontal bands, one per colour in [segments], top to bottom. Hairlines separate the
+ * bands and [track] outlines the circle. Used for one day's Sandhya periods: the top band is Pratah, then Madhyahna,
+ * then Sayam.
  */
 @Composable
 fun SegmentedRing(segments: List<Color>, track: Color, modifier: Modifier = Modifier) {
     Canvas(modifier) {
-        val sweep = 360f / segments.size
-        segments.forEachIndexed { index, colour ->
-            drawArc(color = colour, startAngle = -90f + index * sweep, sweepAngle = sweep, useCenter = true)
+        val band = size.height / segments.size
+        val disc = Path().apply { addOval(androidx.compose.ui.geometry.Rect(Offset.Zero, size)) }
+        clipPath(disc) {
+            segments.forEachIndexed { index, colour ->
+                drawRect(
+                    color = colour,
+                    topLeft = Offset(0f, index * band),
+                    size = androidx.compose.ui.geometry.Size(size.width, band),
+                )
+            }
         }
-        // A hairline from the centre to the edge at each boundary, so equal parts read as parts.
-        val radius = size.minDimension / 2f
-        segments.indices.forEach { index ->
-            val angle = Math.toRadians((-90.0 + index * sweep).toDouble())
-            val edge = Offset(center.x + radius * cos(angle).toFloat(), center.y + radius * sin(angle).toFloat())
-            drawLine(color = track, start = center, end = edge, strokeWidth = Border.Hairline.toPx())
+        for (index in 1 until segments.size) {
+            drawLine(
+                color = track,
+                start = Offset(0f, index * band),
+                end = Offset(size.width, index * band),
+                strokeWidth = Border.Hairline.toPx(),
+            )
         }
         drawCircle(color = track, style = Stroke(width = Border.Hairline.toPx()))
     }

@@ -188,7 +188,7 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | `ic_today` | calendar day | Week list; Settings: activities |
 | `ic_schedule` | clock | Pending state; Today card |
 | `ic_check` | check | Done and Mark complete buttons |
-| `ic_check_circle` | check in circle | Completed state |
+| `ic_check_circle` | check in circle | Not used since 22 Nov 2026 (Completed has no icon). Kept in the project, not referenced. |
 | `ic_block` | block | N/A state |
 | `ic_undo` | undo | Undo buttons |
 | `ic_close` | close (outlined) | Missed and Skipped state icon. Path entered from the symbol's standard geometry; check it against `symbols/web/close` in google/material-design-icons. |
@@ -215,7 +215,7 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | `AlertKind`, `solid()`, `container()`, `onContainer()` | `Alert.kt` | Status colours from `CarbonAlert`. |
 | `glassSurface`, `selectedFill` | `Patterns.kt` | The only place clip, shadow and alpha are written. |
 | `Color.kt`, `Theme.kt` | `MadhvaDvijaTheme(content)`, `CarbonLight`, `DvijaShapes` | Single light theme entry point. |
-| `SegmentedRing(segments, track, modifier)` | `Patterns.kt` | A circle in equal parts, one colour per part, clockwise from the top, with hairline dividers. Draws arcs, so it lives in the exempt pattern file. Used by the weekly rings. |
+| `SegmentedRing(segments, track, modifier)` | `Patterns.kt` | A circle split into equal horizontal bands, one colour per band, top to bottom, with hairline dividers, clipped to the circle. Draws shapes, so it lives in the exempt pattern file. Used by the weekly rings. |
 | `Type.kt` | `ScriptFonts`, `dvijaTypography(family)` | Fonts and type scale. |
 | `Tokens.kt` | `Space`, `Size`, `Radius`, `Border` | See section 3. |
 
@@ -224,11 +224,11 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | Function | Maps | Notes |
 | --- | --- | --- |
 | `periodPictogram(period)` | Ritual period to icon | Pratah sunrise, Madhyahna sun, Sayam crescent, Ratri night, Anytime clock. |
-| `stateIcon(state)` | Activity state to icon | Every state has an icon: Completed check circle, Pending clock, N/A block, Missed close, Excused event busy, Upcoming calendar day. |
+| `stateIcon(state)` | Activity state to icon, or null | N/A block, Missed close, Excused event busy, Upcoming calendar day. Completed, Pending and Skipped have no icon (owner decision, 22 Nov 2026): they show by colour only, and `StateGlyph` keeps an empty space with the state name as its accessible name. |
 | `stateAlert(state)` | Activity state to alert kind (chip containers) | Completed success, Pending and Excused warning; Missed, Skipped, N/A and Upcoming have no alert (grey). |
 | `stateTint(state, neutral)` | State to icon colour | Completed green, Pending yellow, Excused amber, otherwise `neutral` (grey). Used by period pictograms, activity icons and state icons. |
 | `stateLabelRes(state)` | Activity state to word | The accessible name of the state icon. |
-| `StateGlyph(state, tint, modifier)` | Icon | Icon at `Size.IconInline` in the colour passed in. The word is the description. |
+| `StateGlyph(state, tint, modifier)` | Icon, or an empty space | Icon at `Size.IconInline` in the colour passed in. Where a state has no icon, an empty space of the same size with the state name as its accessible name. |
 
 ### 4.3 Screen-level components (private to their screens)
 
@@ -251,7 +251,7 @@ These are implemented in the screens and use tokens. They are candidates to move
 
 ### 5.1 Dashboard (portrait)
 Order: header (date, ashrama, current period); a streak card with current and best side by side ("Sandhyavandana streak");
-"Sandhyavandana today" with three period chips; "Sandhyavandana this week" (seven day rings, each in three parts: Pratah, Madhyahna, Sayam, clockwise from the top; the legend text says so); "Japa goal" (Gayatri and Nama Japa side by side, showing the goal when one is set); "Today" (next item and the day's rows).
+"Sandhyavandana today" with three period chips; "Sandhyavandana this week" (seven day rings, each in three horizontal bands: Pratah top, Madhyahna middle, Sayam bottom; the legend text says so); "Japa goal" (Gayatri and Nama Japa side by side, showing the goal when one is set); "Today" (next item and the day's rows).
 Streak: current is the run up to today; best is the longest run since the routine started (`DashboardLogic.longestStreak`, over the full history from the routine start, not just the week).
 Pictograms: section titles, period chips, streak flame. Shortcut buttons were removed on 21 Nov.
 
@@ -311,6 +311,7 @@ Carbon redesign (latest):
 ## 8. Checks
 
 - `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- Weekly rings and icons (22 Nov 2026 session): the ring is split into three horizontal bands (Pratah top, Madhyahna middle, Sayam bottom) instead of wedges. Completed, Pending and Skipped have no state icon. `:dvija:testDebugUnitTest`: 57 pass, 0 failures; token scan 0 violations. Device: bands and colours seen on the dashboard; the Today chips show colour only for Completed and Pending.
 - State colours (22 Nov 2026 session): Completed green, Pending yellow, Missed and Skipped grey (were red). `StateColourTest` covers the mapping. The visible state word under state icons was removed from the Progress period cells (the "Not tracked" line); the period names stay. `:dvija:testDebugUnitTest`: 57 pass, 0 failures; token scan 0 violations. Device: pending yellow and completed green seen on the dashboard.
 - Dashboard order and cards (22 Nov 2026 session): streak card (current and best), today, weekly rings, Japa goal card, remaining today. Best streak uses the full history. The Japa goal card shows the profile's goal when set. `:dvija:testDebugUnitTest`: 53 pass, 0 failures; token scan 0 violations. Device: layout checked; the streak values are 0 because the routine started today, so a non-zero streak was not seen on the device.
 - Weekly rings (22 Nov 2026 session): each day is a ring of three parts (Pratah, Madhyahna, Sayam), coloured by the period state through `stateTint`. Missing periods are shown by `DashboardLogic.periodDisplayState`: before the routine NOT_APPLICABLE, future NOT_DUE, today PENDING, past MISSED. `DashboardLogicTest` covers the rule. `:dvija:testDebugUnitTest`: 51 pass, 0 failures; token scan 0 violations. Device (test profile): today's Pratah marked done shows green, the other two parts blue; empty days grey. Past red and amber parts were not seen on the device (the routine started today).

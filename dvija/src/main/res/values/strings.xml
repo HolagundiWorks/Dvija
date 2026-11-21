@@ -78,7 +78,7 @@
     <string name="paddhati_guru_family_desc">Records your tradition as a label. No procedure is shown from this choice.</string>
     <string name="dashboard_current_period">Current period (by device clock)</string>
     <string name="dashboard_sandhya_week">Sandhyavandana this week</string>
-    <string name="dashboard_week_legend">One circle per day. Its three parts are Pratah, Madhyahna and Sayam, clockwise from the top.</string>
+    <string name="dashboard_week_legend">One circle per day. Its three bands are Pratah (top), Madhyahna (middle) and Sayam (bottom).</string>
     <string name="dashboard_sandhya_today">Sandhyavandana today</string>
     <string name="dashboard_japa_nama_short">Nama Japa</string>
     <string name="dashboard_streak">Sandhyavandana streak</string>

@@ -133,7 +133,7 @@ private fun Week(state: DashboardState) {
     }
 }
 
-/** One day as a circle in three equal parts (Pratah, Madhyahna, Sayam), coloured by each period's state. */
+/** One day as a circle in three equal horizontal bands (Pratah top, Madhyahna middle, Sayam bottom), coloured by each period's state. */
 @Composable
 private fun DayRing(day: WeekDay, modifier: Modifier) {
     val scheme = MaterialTheme.colorScheme
