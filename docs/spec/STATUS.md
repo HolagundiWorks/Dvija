@@ -147,6 +147,15 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Not changed:** the launcher and notification artwork (`ic_brand_foreground`, `palette_tokens.xml`) still use the board colours. Decide whether to recolour the launcher icon to match.
 - **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device: dashboard renders in light and dark mode with the new palette.
 
+## Size and corner standard (owner request, 21 Nov 2026)
+
+- **Scale** (`ui/theme/Dimens.kt`): icons beside text 20 dp; icons in buttons, bars and item actions 24 dp; touch target 48 dp; corner 8 dp.
+- **Corners 8 dp:** text buttons (Button, OutlinedButton, TextButton), item icon buttons, cards, dashboard chips, text fields and dialogs. The theme shapes are 8 dp.
+- **Removed icons:** the dashboard current-period icon, the Progress days-complete icon, and the Resources empty-state icon.
+- **Left as the Material defaults:** the top bar settings button and the bottom bar indicator (Material 3 fixes their shapes), switches and radio buttons (circular by design), and the onboarding progress bar.
+- **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device: dashboard and Settings show 8 dp corners on buttons and fields.
+- **Not checked:** the item icon buttons' new 24 dp icon on the device; the dialogs' corners.
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text logs remain.

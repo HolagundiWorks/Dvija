@@ -10,7 +10,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.R
-import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
 /**
@@ -23,7 +22,6 @@ fun ResourcesScreen() {
         Modifier.fillMaxWidth().testTag("resources"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Pictogram(R.drawable.ic_library_books, size = 56.dp, tint = MaterialTheme.colorScheme.primary)
         DvijaText(stringResource(R.string.resources_empty_title), style = MaterialTheme.typography.titleMedium)
         DvijaText(
             stringResource(R.string.resources_empty_body),

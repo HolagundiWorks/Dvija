@@ -76,7 +76,7 @@ fun StateGlyph(state: ActivityState, tint: Color, textStyle: TextStyle = Materia
         Icon(
             painter = painterResource(icon),
             contentDescription = label,
-            modifier = modifier.size(22.dp),
+            modifier = modifier.size(20.dp),
             tint = tint,
         )
     } else {

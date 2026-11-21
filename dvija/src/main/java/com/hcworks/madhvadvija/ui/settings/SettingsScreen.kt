@@ -40,6 +40,7 @@ import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.HouseholdObservance
 import com.hcworks.madhvadvija.ui.components.SectionTitle
+import com.hcworks.madhvadvija.ui.theme.Dimens
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
@@ -97,6 +98,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                 listOf(Ashrama.BRAHMACHARI, Ashrama.GRIHASTHA).forEach { option ->
                     OutlinedButton(
                         onClick = { if (option != state.ashrama) pendingAshrama = option },
+                        shape = Dimens.CornerShape,
                         modifier = Modifier.weight(1f).height(48.dp),
                     ) { DvijaText(stringResource(ashramaRes(option))) }
                 }
@@ -162,10 +164,12 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = { exportLauncher.launch("madhva-dvija-backup.json") },
+                    shape = Dimens.CornerShape,
                     modifier = Modifier.weight(1f).height(48.dp).testTag("backup_export"),
                 ) { DvijaText(stringResource(R.string.backup_export)) }
                 OutlinedButton(
                     onClick = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
+                    shape = Dimens.CornerShape,
                     modifier = Modifier.weight(1f).height(48.dp).testTag("backup_import"),
                 ) { DvijaText(stringResource(R.string.backup_import)) }
             }
@@ -183,6 +187,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
     pendingImport?.let { text ->
         AlertDialog(
             onDismissRequest = { pendingImport = null },
+            shape = Dimens.CornerShape,
             title = { DvijaText(stringResource(R.string.backup_import_confirm_title)) },
             text = { DvijaText(stringResource(R.string.backup_import_confirm_body)) },
             confirmButton = {
@@ -191,10 +196,10 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                     scope.launch {
                         message = if (viewModel.importBackup(text)) R.string.backup_import_done else R.string.backup_import_failed
                     }
-                }, modifier = Modifier.testTag("confirm_import")) { DvijaText(stringResource(R.string.backup_import_confirm_action)) }
+                }, shape = Dimens.CornerShape, modifier = Modifier.testTag("confirm_import")) { DvijaText(stringResource(R.string.backup_import_confirm_action)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingImport = null }) { DvijaText(stringResource(R.string.action_cancel)) }
+                TextButton(onClick = { pendingImport = null }, shape = Dimens.CornerShape) { DvijaText(stringResource(R.string.action_cancel)) }
             },
         )
     }
@@ -202,16 +207,17 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
     pendingAshrama?.let { target ->
         AlertDialog(
             onDismissRequest = { pendingAshrama = null },
+            shape = Dimens.CornerShape,
             title = { DvijaText(stringResource(R.string.settings_ashrama_change_title)) },
             text = { DvijaText(stringResource(R.string.settings_ashrama_change_body)) },
             confirmButton = {
                 Button(onClick = {
                     viewModel.changeAshrama(target)
                     pendingAshrama = null
-                }, modifier = Modifier.testTag("confirm_ashrama")) { DvijaText(stringResource(R.string.action_confirm)) }
+                }, shape = Dimens.CornerShape, modifier = Modifier.testTag("confirm_ashrama")) { DvijaText(stringResource(R.string.action_confirm)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingAshrama = null }) { DvijaText(stringResource(R.string.action_cancel)) }
+                TextButton(onClick = { pendingAshrama = null }, shape = Dimens.CornerShape) { DvijaText(stringResource(R.string.action_cancel)) }
             },
         )
     }
@@ -256,6 +262,7 @@ private fun GoalField(label: Int, goal: Long?, activityId: String, viewModel: Se
         label = { DvijaText(stringResource(label)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         singleLine = true,
+        shape = Dimens.CornerShape,
         modifier = Modifier.fillMaxWidth().testTag("goal_$activityId"),
     )
 }

@@ -30,6 +30,7 @@ import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.components.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.periodPictogram
+import com.hcworks.madhvadvija.ui.theme.Dimens
 import androidx.compose.foundation.layout.width
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
@@ -149,6 +150,7 @@ private fun Notice(text: Int) {
 private fun DashCard(title: Int, icon: Int? = null, content: @Composable () -> Unit) {
     Card(
         modifier = Modifier.fillMaxWidth(),
+        shape = Dimens.CornerShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
@@ -175,7 +177,7 @@ private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit,
     ) {
         Row(Modifier.weight(1f).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) {
-                Pictogram(icon, size = 28.dp, tint = MaterialTheme.colorScheme.primary)
+                Pictogram(icon, size = 20.dp, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(12.dp))
             }
             Column {

@@ -49,6 +49,7 @@ import com.hcworks.madhvadvija.domain.OnboardingStep
 import com.hcworks.madhvadvija.domain.PaddhatiStatus
 import com.hcworks.madhvadvija.onboarding.OnboardingViewModel
 import com.hcworks.madhvadvija.ui.components.Pictogram
+import com.hcworks.madhvadvija.ui.theme.Dimens
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 
 /** The seven-step onboarding in landscape (spec sections 3 and 5). Content is capped in width for large screens. */
@@ -138,6 +139,7 @@ private fun AshramaCard(title: Int, icon: Int, description: Int, isSelected: Boo
     val scheme = MaterialTheme.colorScheme
     Card(
         onClick = onClick,
+        shape = Dimens.CornerShape,
         modifier = Modifier
             .fillMaxWidth()
             .semantics { this.selected = isSelected; role = Role.RadioButton }
@@ -151,7 +153,7 @@ private fun AshramaCard(title: Int, icon: Int, description: Int, isSelected: Boo
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Pictogram(
                     icon,
-                    size = 28.dp,
+                    size = 20.dp,
                     tint = if (isSelected) scheme.onPrimaryContainer else scheme.primary,
                 )
                 DvijaText(
@@ -206,6 +208,7 @@ private fun PreferencesStep(state: OnboardingState, vm: OnboardingViewModel) {
         supportingText = { DvijaText(stringResource(R.string.japa_goal_help)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         singleLine = true,
+        shape = Dimens.CornerShape,
         modifier = Modifier.fillMaxWidth(),
     )
 }
@@ -276,7 +279,7 @@ private fun StepActions(state: OnboardingState, vm: OnboardingViewModel, onFinis
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (step != OnboardingStep.WELCOME) {
-            OutlinedButton(onClick = vm::back, modifier = Modifier.heightMin()) {
+            OutlinedButton(onClick = vm::back, shape = Dimens.CornerShape, modifier = Modifier.heightMin()) {
                 DvijaText(stringResource(R.string.action_back))
             }
         }
@@ -291,6 +294,7 @@ private fun StepActions(state: OnboardingState, vm: OnboardingViewModel, onFinis
                     vm.next()
                 },
                 modifier = Modifier.heightMin(),
+                shape = Dimens.CornerShape,
             ) {
                 DvijaText(stringResource(R.string.action_skip))
             }
@@ -300,13 +304,14 @@ private fun StepActions(state: OnboardingState, vm: OnboardingViewModel, onFinis
             Button(
                 onClick = { vm.finish(onFinished) },
                 enabled = enabled,
+                shape = Dimens.CornerShape,
                 modifier = Modifier.heightMin().testTag("onboarding_finish"),
             ) {
                 DvijaText(stringResource(R.string.action_finish))
             }
         } else {
             val enabled = OnboardingRules.canContinue(step, state)
-            Button(onClick = { vm.next() }, enabled = enabled, modifier = Modifier.heightMin().testTag("onboarding_continue")) {
+            Button(onClick = { vm.next() }, enabled = enabled, shape = Dimens.CornerShape, modifier = Modifier.heightMin().testTag("onboarding_continue")) {
                 DvijaText(stringResource(R.string.action_continue))
             }
         }
@@ -369,7 +374,7 @@ private fun ReviewRow(label: Int, valueRes: Int?, step: OnboardingStep, vm: Onbo
             val value = text ?: valueRes?.let { stringResource(it) } ?: stringResource(R.string.review_none)
             DvijaText(value, style = MaterialTheme.typography.bodyLarge)
         }
-        TextButton(onClick = { vm.goTo(step) }, modifier = Modifier.heightMin()) {
+        TextButton(onClick = { vm.goTo(step) }, shape = Dimens.CornerShape, modifier = Modifier.heightMin()) {
             DvijaText(stringResource(R.string.action_edit))
         }
     }

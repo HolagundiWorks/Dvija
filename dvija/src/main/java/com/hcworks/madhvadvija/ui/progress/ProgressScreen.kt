@@ -47,13 +47,11 @@ fun ProgressScreen(viewModel: ProgressViewModel) {
         if (!state.sandhyaEnabled) {
             DvijaText(stringResource(R.string.progress_not_tracked), style = MaterialTheme.typography.bodyLarge)
         } else {
-            Row(Modifier.testTag("progress_summary"), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Pictogram(R.drawable.ic_nav_calendar, size = 22.dp, tint = MaterialTheme.colorScheme.primary)
-                DvijaText(
-                    stringResource(R.string.progress_completed_days, state.completedDays, ProgressRules.WINDOW_DAYS),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-            }
+            DvijaText(
+                stringResource(R.string.progress_completed_days, state.completedDays, ProgressRules.WINDOW_DAYS),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.testTag("progress_summary"),
+            )
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(state.days, key = { it.date }) { day ->
                     DayRow(
@@ -116,7 +114,7 @@ private fun PeriodCell(
     modifier: Modifier,
 ) {
     Column(modifier.padding(horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Pictogram(periodPictogram(period), size = 22.dp, tint = MaterialTheme.colorScheme.primary)
+        Pictogram(periodPictogram(period), size = 20.dp, tint = MaterialTheme.colorScheme.primary)
         DvijaText(stringResource(periodRes(period)), style = MaterialTheme.typography.labelLarge)
         if (state == null) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodySmall)

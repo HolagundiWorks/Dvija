@@ -34,6 +34,7 @@ import com.hcworks.madhvadvija.ui.components.Pictogram
 import com.hcworks.madhvadvija.ui.components.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.periodPictogram
+import com.hcworks.madhvadvija.ui.theme.Dimens
 import androidx.compose.foundation.layout.Box
 import com.hcworks.madhvadvija.ui.theme.DvijaText
 import java.text.SimpleDateFormat
@@ -82,10 +83,7 @@ private fun Header(state: DashboardState) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Pictogram(periodIcon(state.currentPeriod), size = 18.dp, tint = MaterialTheme.colorScheme.primary)
-                DvijaText(stringResource(R.string.dashboard_current_period), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            DvijaText(stringResource(R.string.dashboard_current_period), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             DvijaText(stringResource(periodRes(state.currentPeriod)), style = MaterialTheme.typography.titleSmall)
         }
     }
@@ -134,7 +132,7 @@ private fun Week(state: DashboardState) {
 private fun Streak(state: DashboardState, modifier: Modifier) {
     DashCard(modifier, title = R.string.dashboard_streak) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Pictogram(R.drawable.ic_local_fire_department, size = 24.dp, tint = MaterialTheme.colorScheme.primary)
+            Pictogram(R.drawable.ic_local_fire_department, size = 20.dp, tint = MaterialTheme.colorScheme.primary)
             DvijaText(state.streak.toString(), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
         }
         DvijaText(stringResource(R.string.dashboard_days), style = MaterialTheme.typography.bodySmall)
@@ -204,6 +202,7 @@ private fun TodayCard(state: DashboardState) {
 private fun DashCard(modifier: Modifier, title: Int, icon: Int? = null, content: @Composable () -> Unit) {
     Card(
         modifier = modifier,
+        shape = Dimens.CornerShape,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
@@ -231,6 +230,7 @@ private fun StateChip(state: ActivityState, modifier: Modifier = Modifier) {
     }
     Card(
         modifier = modifier.fillMaxWidth(),
+        shape = Dimens.CornerShape,
         colors = CardDefaults.cardColors(containerColor = container),
     ) {
         Box(Modifier.padding(horizontal = 4.dp, vertical = 6.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
