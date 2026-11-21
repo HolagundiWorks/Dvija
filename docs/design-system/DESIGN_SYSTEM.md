@@ -341,5 +341,5 @@ Open (needs a decision or a source from the owner):
 3. Decide whether the navigation indicator and top bar button should be pills or 8 dp rounded rectangles.
 4. Ritual guides and Resources content, which need verified references.
 5. Spec section 2 still says landscape-first; update it and `AGENTS.md` when confirmed.
-6. Spec section 2 and `NOTICE.txt` / About text now differ: the app is no longer offline-only, because of the Panchanga card (INTERNET permission). The spec needs the same change before release.
+6. Done: the spec's offline wording (section 2) and the README now name the Panchanga card as the one network use. `dvija/src/main/assets/licenses/NOTICE.txt` has no offline claim, so it needs no change.
 7. Other mutts' Panchanga: Udupi and other mutt sources have no verified live feed. Shown only when a source is verified.
