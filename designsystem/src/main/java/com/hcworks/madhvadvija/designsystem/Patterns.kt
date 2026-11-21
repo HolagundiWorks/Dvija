@@ -16,12 +16,13 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 // Surface patterns: the only place where clip, shadow, translucency and arcs are drawn. Components use these.
 
 /**
- * A circle split into equal horizontal bands, one per colour in [segments], top to bottom. Hairlines separate the
- * bands and [track] outlines the circle. Used for one day's Sandhya periods: the top band is Pratah, then Madhyahna,
- * then Sayam.
+ * A circle split into equal horizontal bands, one per colour in [segments], top to bottom. The bands are separated by
+ * a gap in [gap] (the colour of the card behind the ring), and a hairline in [track] outlines the circle. The gap and
+ * the bands are clipped to the circle, so nothing sticks out at the sides. Used for one day's Sandhya periods: the top
+ * band is Pratah, then Madhyahna, then Sayam.
  */
 @Composable
-fun SegmentedRing(segments: List<Color>, track: Color, modifier: Modifier = Modifier) {
+fun SegmentedRing(segments: List<Color>, track: Color, gap: Color, modifier: Modifier = Modifier) {
     Canvas(modifier) {
         val band = size.height / segments.size
         val disc = Path().apply { addOval(androidx.compose.ui.geometry.Rect(Offset.Zero, size)) }
@@ -33,14 +34,14 @@ fun SegmentedRing(segments: List<Color>, track: Color, modifier: Modifier = Modi
                     size = androidx.compose.ui.geometry.Size(size.width, band),
                 )
             }
-        }
-        for (index in 1 until segments.size) {
-            drawLine(
-                color = track,
-                start = Offset(0f, index * band),
-                end = Offset(size.width, index * band),
-                strokeWidth = Border.Hairline.toPx(),
-            )
+            for (index in 1 until segments.size) {
+                drawLine(
+                    color = gap,
+                    start = Offset(0f, index * band),
+                    end = Offset(size.width, index * band),
+                    strokeWidth = Border.Emphasis.toPx(),
+                )
+            }
         }
         drawCircle(color = track, style = Stroke(width = Border.Hairline.toPx()))
     }

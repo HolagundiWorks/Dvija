@@ -215,7 +215,7 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | `AlertKind`, `solid()`, `container()`, `onContainer()` | `Alert.kt` | Status colours from `CarbonAlert`. |
 | `glassSurface`, `selectedFill` | `Patterns.kt` | The only place clip, shadow and alpha are written. |
 | `Color.kt`, `Theme.kt` | `MadhvaDvijaTheme(content)`, `CarbonLight`, `DvijaShapes` | Single light theme entry point. |
-| `SegmentedRing(segments, track, modifier)` | `Patterns.kt` | A circle split into equal horizontal bands, one colour per band, top to bottom, with hairline dividers, clipped to the circle. Draws shapes, so it lives in the exempt pattern file. Used by the weekly rings. |
+| `SegmentedRing(segments, track, modifier)` | `Patterns.kt` | A circle split into equal horizontal bands, one colour per band, top to bottom. The bands are separated by a `Border.Emphasis` gap in the card colour (`gap`), clipped to the circle, with a hairline `track` edge. Draws shapes, so it lives in the exempt pattern file. Used by the weekly rings (empty bands `surfaceContainerHigh`, edge `outlineVariant`, gap `surfaceContainer`). |
 | `Type.kt` | `ScriptFonts`, `dvijaTypography(family)` | Fonts and type scale. |
 | `Tokens.kt` | `Space`, `Size`, `Radius`, `Border` | See section 3. |
 
@@ -311,6 +311,7 @@ Carbon redesign (latest):
 ## 8. Checks
 
 - `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- Ring finish (22 Nov 2026 session): gaps between bands are 2 dp in the card colour instead of grey hairlines; empty bands are lighter; the edge is a lighter outline. `:dvija:testDebugUnitTest`: 57 pass; token scan 0 violations. Device: checked on the dashboard.
 - Weekly rings and icons (22 Nov 2026 session): the ring is split into three horizontal bands (Pratah top, Madhyahna middle, Sayam bottom) instead of wedges. Completed, Pending and Skipped have no state icon. `:dvija:testDebugUnitTest`: 57 pass, 0 failures; token scan 0 violations. Device: bands and colours seen on the dashboard; the Today chips show colour only for Completed and Pending.
 - State colours (22 Nov 2026 session): Completed green, Pending yellow, Missed and Skipped grey (were red). `StateColourTest` covers the mapping. The visible state word under state icons was removed from the Progress period cells (the "Not tracked" line); the period names stay. `:dvija:testDebugUnitTest`: 57 pass, 0 failures; token scan 0 violations. Device: pending yellow and completed green seen on the dashboard.
 - Dashboard order and cards (22 Nov 2026 session): streak card (current and best), today, weekly rings, Japa goal card, remaining today. Best streak uses the full history. The Japa goal card shows the profile's goal when set. `:dvija:testDebugUnitTest`: 53 pass, 0 failures; token scan 0 violations. Device: layout checked; the streak values are 0 because the routine started today, so a non-zero streak was not seen on the device.

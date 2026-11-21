@@ -149,8 +149,9 @@ private fun DayRing(day: WeekDay, modifier: Modifier) {
         verticalArrangement = Arrangement.spacedBy(Space.S4),
     ) {
         SegmentedRing(
-            segments = periods.map { stateTint(day.periods[it], scheme.outlineVariant) },
-            track = scheme.outline,
+            segments = periods.map { stateTint(day.periods[it], scheme.surfaceContainerHigh) },
+            track = scheme.outlineVariant,
+            gap = scheme.surfaceContainer,
             modifier = Modifier.size(Size.WeekRing),
         )
         DvijaText(formatWeekday(day.date), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
