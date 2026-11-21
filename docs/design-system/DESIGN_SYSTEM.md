@@ -237,8 +237,8 @@ These are implemented in the screens and use tokens. They are candidates to move
 | Component | Screen | Structure |
 | --- | --- | --- |
 | `SectionCard(title, icon, modifier, content)` | Design system; used by Dashboard, Nityanushthana, Pathana | Card, `surfaceContainer`, 8 dp corner, 1 dp outline, `Space.S16` padding, `SectionTitle`. Replaces the earlier duplicate `DashCard`. |
-| `StateChip(state)` | Dashboard | Card in the state's alert container colour (neutral when there is no alert), with `StateGlyph` centred. |
-| `PeriodChip(period, state)` | Dashboard | Period pictogram, label and state chip. |
+| `StateChip(state)` | Removed (22 Nov 2026) | Was the coloured bar under each period on the dashboard. Removed on owner request; the period icon carries the state colour and the state is spoken through the chip's description. |
+| `PeriodChip(period, state)` | Dashboard | Period pictogram in the state colour, and the period name. No bar. The description reads the period and its state. |
 | `TodayCard`, `Streak`, `GayatriCard`, `NamaJapaCard`, `Week`, `TodayPeriods` | Dashboard | Dashboard cards (sections 5.1). |
 | `ToggleRow(label, state, onToggle, testTag, icon)` | Nityanushthana, Pathana | Row: pictogram (optional), label and state glyph, then a filled check or outlined undo button. |
 | `CountIcon(amount)`, `MinuteIcon(minutes)` | Pathana | Outlined add icon with the amount beneath. |
@@ -311,6 +311,7 @@ Carbon redesign (latest):
 ## 8. Checks
 
 - `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- Bar removed (22 Nov 2026 session): the coloured bar under each period on the dashboard's today card is gone (`StateChip` deleted). `:dvija:testDebugUnitTest`: 57 pass; token scan 0 violations. Device: bars gone, icons and rings keep their colours.
 - Ring finish (22 Nov 2026 session): gaps between bands are 2 dp in the card colour instead of grey hairlines; empty bands are lighter; the edge is a lighter outline. `:dvija:testDebugUnitTest`: 57 pass; token scan 0 violations. Device: checked on the dashboard.
 - Weekly rings and icons (22 Nov 2026 session): the ring is split into three horizontal bands (Pratah top, Madhyahna middle, Sayam bottom) instead of wedges. Completed, Pending and Skipped have no state icon. `:dvija:testDebugUnitTest`: 57 pass, 0 failures; token scan 0 violations. Device: bands and colours seen on the dashboard; the Today chips show colour only for Completed and Pending.
 - State colours (22 Nov 2026 session): Completed green, Pending yellow, Missed and Skipped grey (were red). `StateColourTest` covers the mapping. The visible state word under state icons was removed from the Progress period cells (the "Not tracked" line); the period names stay. `:dvija:testDebugUnitTest`: 57 pass, 0 failures; token scan 0 violations. Device: pending yellow and completed green seen on the dashboard.

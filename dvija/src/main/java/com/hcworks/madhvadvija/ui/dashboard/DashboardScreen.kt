@@ -239,32 +239,21 @@ private fun TodayCard(state: DashboardState) {
 }
 
 
-/** A state shown by text and shape, never by colour alone (spec section 16). */
-@Composable
-private fun StateChip(state: ActivityState, modifier: Modifier = Modifier) {
-    val scheme = MaterialTheme.colorScheme
-    val alert = stateAlert(state)
-    val container = alert?.container() ?: scheme.surfaceContainerHighest
-    val content = alert?.onContainer() ?: scheme.onSurfaceVariant
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = Radius.Shape,
-        colors = CardDefaults.cardColors(containerColor = container),
-    ) {
-        Box(Modifier.padding(horizontal = Space.S4, vertical = Space.S6).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            StateGlyph(state, content)
-        }
-    }
-}
-
+/** A period: its pictogram, coloured by the state, and its name. The state is spoken, not drawn as a bar. */
 @Composable
 private fun PeriodChip(period: RitualPeriod, state: ActivityState?, modifier: Modifier) {
     val label = stringResource(periodRes(period))
     val status = state ?: ActivityState.NOT_DUE
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.S6)) {
+    val spoken = stringResource(stateRes(status))
+    Column(
+        modifier
+            .semantics { contentDescription = "$label: $spoken" }
+            .testTag("period_${period.name.lowercase()}"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Space.S6),
+    ) {
         Pictogram(periodIcon(period), size = Size.IconInline, tint = stateTint(status, MaterialTheme.colorScheme.onSurfaceVariant))
         DvijaText(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        StateChip(status, Modifier.testTag("period_${period.name.lowercase()}"))
     }
 }
 
