@@ -1,6 +1,7 @@
 package com.hcworks.madhvadvija.domain
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -48,5 +49,26 @@ class PanchangaParserTest {
         val day = PanchangaParser.parseSrs(html, "2026-08-01")
         assertEquals("SHRAVANA", day?.masa)
         assertEquals("SHRAVANA", day?.nakshatra)
+    }
+
+    /** Text lines captured from the live Mantralaya daily page on different dates (one per date). */
+    @Test
+    fun liveDaysAllParseTithiAndMasa() {
+        val lines = listOf(
+            "Sri Parabhavasamvatsare , Dakshinayaana SharadRutu, AshwejaMase, KrishnaPakshe, Saptami Shubha Tithou Sunday, Punarvasu Nakshatre Saadhya Yoge, Bhadra Karana",
+            "Sri Parabhavasamvatsare , Dakshinayaana SharadRutu, KarteekaMase, ShuklaPakshe, Pratipada Shubha Tithou Tuesday, Vishaaka Nakshatre Shobhana Yoge, Bava Karana",
+            "Sri Parabhavasamvatsare , Dakshinayaana SharadRutu, KarteekaMase, ShuklaPakshe, Shashti Shubha Tithou Sunday, Uttaraashadha Nakshatre Ganda Yoge, Kaulava Karana",
+            "Sri Parabhavasamvatsare , Dakshinayaana SharadRutu, KarteekaMase, KrishnaPakshe, Ashtami Shubha Tithou Tuesday, Magha Nakshatre Vaidhruti Yoge, Balava Karana",
+            "Sri Parabhavasamvatsare , Dakshinayaana HemantaRutu, MargashiraMase, ShuklaPakshe, Shashti Shubha Tithou Tuesday, Dhanishtha Nakshatre Harshana Yoge, Taitila Karana",
+            "Sri Parabhavasamvatsare , Dakshinayaana HemantaRutu, MargashiraMase, KrishnaPakshe, Trayodashi Shubha Tithou Tuesday, Jyeshtha Nakshatre Ganda Yoge, Garaja Karana",
+            "Sri Parabhavasamvatsare , Uttarayana ShishiraRutu, PhalgunaMase, ShuklaPakshe, Trayodashi Shubha Tithou Saturday, Magha Nakshatre Dhruti Yoge, Kaulava Karana",
+        )
+        lines.forEach { line ->
+            val day = PanchangaParser.parseSrs("<div><p>$line</p></div>", "2026-11-14")
+            assertNotNull(line, day)
+            assertNotNull(line, day?.tithi)
+            assertNotNull(line, day?.masa)
+            assertNotNull(line, day?.paksha)
+        }
     }
 }
