@@ -44,6 +44,8 @@ object CarbonAlert {
     val SuccessContainer = Color(0xFFDEFBE6)
     val SuccessOnContainer = Color(0xFF0E6027)
     val WarningSolid = Color(0xFFF1C21B)
+    /** Warning as an icon on white (3:1 for graphics; the solid yellow is too light for an icon). */
+    val WarningIcon = Color(0xFF8E6A00)
     val WarningContainer = Color(0xFFFCF4D6)
     val WarningOnContainer = Color(0xFF161616)
     val InfoSolid = Color(0xFF0043CE)

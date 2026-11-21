@@ -39,6 +39,7 @@ import com.hcworks.madhvadvija.designsystem.OutlinedItemIcon
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
+import com.hcworks.madhvadvija.ui.components.stateTint
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import androidx.compose.foundation.layout.width
 import com.hcworks.madhvadvija.designsystem.DvijaText
@@ -167,12 +168,12 @@ private fun ToggleRow(label: String, state: ActivityState, onToggle: () -> Unit,
     ) {
         Row(Modifier.weight(Grid.Equal).padding(end = Space.S8), verticalAlignment = Alignment.CenterVertically) {
             if (icon != null) {
-                Pictogram(icon, size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
+                Pictogram(icon, size = Size.IconInline, tint = stateTint(state, MaterialTheme.colorScheme.onSurfaceVariant))
                 Spacer(Modifier.width(Space.S12))
             }
             Column {
                 DvijaText(label, style = MaterialTheme.typography.titleSmall)
-                StateGlyph(state, MaterialTheme.colorScheme.onSurfaceVariant)
+                StateGlyph(state, stateTint(state, MaterialTheme.colorScheme.onSurfaceVariant))
             }
         }
         if (done) {

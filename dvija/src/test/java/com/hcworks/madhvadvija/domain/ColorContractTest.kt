@@ -5,7 +5,7 @@ import com.hcworks.madhvadvija.designsystem.AlertKind
 import com.hcworks.madhvadvija.designsystem.CarbonLight
 import com.hcworks.madhvadvija.designsystem.container
 import com.hcworks.madhvadvija.designsystem.onContainer
-import com.hcworks.madhvadvija.designsystem.solid
+import com.hcworks.madhvadvija.designsystem.icon
 import kotlin.math.pow
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -61,9 +61,9 @@ class ColorContractTest {
 
     @Test
     fun alertSolid_meetsGraphicContrastOnWhite() {
-        // Icons need 3:1. Warning is shown as text on its container, so only the others are icons.
-        listOf(AlertKind.SUCCESS, AlertKind.INFO, AlertKind.ERROR).forEach { kind ->
-            val ratio = contrast(kind.solid(), CarbonLight.surface)
+        // State icons use icon(): every kind, including Warning, must reach 3:1 on white.
+        AlertKind.entries.forEach { kind ->
+            val ratio = contrast(kind.icon(), CarbonLight.surface)
             assertTrue("$kind icon is ${"%.2f".format(ratio)}:1 (needs 3)", ratio >= 3.0)
         }
     }

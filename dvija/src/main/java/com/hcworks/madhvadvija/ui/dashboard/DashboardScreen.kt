@@ -41,6 +41,7 @@ import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
+import com.hcworks.madhvadvija.ui.components.stateTint
 import com.hcworks.madhvadvija.ui.components.stateAlert
 import com.hcworks.madhvadvija.designsystem.container
 import com.hcworks.madhvadvija.designsystem.onContainer
@@ -202,7 +203,7 @@ private fun TodayCard(state: DashboardState) {
                     stringResource(activityRes(item.activityId))
                 }
                 DvijaText(rowName, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(Grid.Equal))
-                StateGlyph(item.state, MaterialTheme.colorScheme.onSurfaceVariant)
+                StateGlyph(item.state, stateTint(item.state, MaterialTheme.colorScheme.onSurfaceVariant))
             }
         }
     }
@@ -222,7 +223,7 @@ private fun StateChip(state: ActivityState, modifier: Modifier = Modifier) {
         colors = CardDefaults.cardColors(containerColor = container),
     ) {
         Box(Modifier.padding(horizontal = Space.S4, vertical = Space.S6).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            StateGlyph(state, content, textStyle = MaterialTheme.typography.labelSmall)
+            StateGlyph(state, content)
         }
     }
 }
@@ -232,7 +233,7 @@ private fun PeriodChip(period: RitualPeriod, state: ActivityState?, modifier: Mo
     val label = stringResource(periodRes(period))
     val status = state ?: ActivityState.NOT_DUE
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Space.S6)) {
-        Pictogram(periodIcon(period), size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
+        Pictogram(periodIcon(period), size = Size.IconInline, tint = stateTint(status, MaterialTheme.colorScheme.onSurfaceVariant))
         DvijaText(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         StateChip(status, Modifier.testTag("period_${period.name.lowercase()}"))
     }

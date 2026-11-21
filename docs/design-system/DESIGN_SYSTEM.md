@@ -113,6 +113,11 @@ colour (for icons), a container colour and an on-container colour:
 App code maps activity states to alert kinds in `stateAlert(state)` (Completed to Success, Missed and Skipped to Error,
 Pending to Info, Excused to Warning). Missing or not-applicable states use the neutral roles.
 
+Icon colours (`AlertKind.icon()`): Success, Info and Error use their solid tone; Warning uses `CarbonAlert.WarningIcon`
+(`#8E6A00`, about 5:1 on white), because the solid yellow is too light for an icon. Period pictograms, activity icons
+and state icons take the state's icon colour through `stateTint`. Inside an alert chip, the icon uses the on-container
+colour, which keeps the text contrast in the chip.
+
 App code uses the roles only, for example `MaterialTheme.colorScheme.primary`, `surfaceContainer`, `onSurfaceVariant`.
 
 Contrast: `ColorContractTest` checks WCAG AA for the text pairs of the Carbon scheme (4.5:1), alert text on its
@@ -183,6 +188,9 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | `ic_check_circle` | check in circle | Completed state |
 | `ic_block` | block | N/A state |
 | `ic_undo` | undo | Undo buttons |
+| `ic_close` | close (outlined) | Missed and Skipped state icon. Path entered from the symbol's standard geometry; check it against `symbols/web/close` in google/material-design-icons. |
+| `ic_event_busy` | event busy | Excused state icon, and the Excuse button |
+| `ic_today` | calendar day | Upcoming state icon, Week list, Settings: activities |
 | `ic_event_busy` | event busy | Excuse button |
 | `ic_add` | add | Count and minute buttons |
 | `ic_done_all`, `ic_exposure_plus_1` | | Not used yet |
@@ -212,9 +220,11 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | Function | Maps | Notes |
 | --- | --- | --- |
 | `periodPictogram(period)` | Ritual period to icon | Pratah sunrise, Madhyahna sun, Sayam crescent, Ratri night, Anytime clock. |
-| `stateIcon(state)` | Activity state to icon | Completed, Pending, N/A only. Missed, Excused and Upcoming stay as text. |
-| `stateLabelRes(state)` | Activity state to word | Used as the accessible name and as the text where there is no icon. |
-| `StateGlyph(state, tint, textStyle, modifier)` | Icon or word | Icon at `Size.IconInline` with the word as its description. |
+| `stateIcon(state)` | Activity state to icon | Every state has an icon: Completed check circle, Pending clock, N/A block, Missed close, Excused event busy, Upcoming calendar day. |
+| `stateAlert(state)` | Activity state to alert kind | Completed success, Missed and Skipped error, Pending info, Excused warning; none for N/A and Upcoming. |
+| `stateTint(state, neutral)` | State to icon colour | The alert's icon colour (`AlertKind.icon()`), or `neutral` when there is no alert. Used by period pictograms, activity icons and state icons. |
+| `stateLabelRes(state)` | Activity state to word | The accessible name of the state icon. |
+| `StateGlyph(state, tint, modifier)` | Icon | Icon at `Size.IconInline` in the colour passed in. The word is the description. |
 
 ### 4.3 Screen-level components (private to their screens)
 
@@ -296,6 +306,7 @@ Carbon redesign (latest):
 ## 8. Checks
 
 - `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- State icon pass (22 Nov 2026 session): `:dvija:testDebugUnitTest` 49 pass, 0 failures; `ColorContractTest` now checks the icon colour of all four alerts, Warning included, at 3:1 on white. Device: Dashboard, Progress and Nityanushthana show the state colours (Pending blue, N/A neutral); no fatal exceptions. Missed, Excused and Upcoming icons not seen on the device.
 - Strict scan of the Kotlin UI and design system sources (scratch script `scan.ps1`, same exemptions as `NoRawValuesTest`): 0 violations.
 - Device (portrait, one connected phone): dashboard renders with the Carbon light theme, the IBM Blue accent and the floating dock; no fatal exceptions in logcat. Dark mode and the theme switch no longer exist.
 - Audit passes (21 Nov 2026):

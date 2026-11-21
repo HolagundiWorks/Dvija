@@ -2,19 +2,15 @@
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextAlign
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.designsystem.AlertKind
-import com.hcworks.madhvadvija.designsystem.DvijaText
-import com.hcworks.madhvadvija.designsystem.solid
 import com.hcworks.madhvadvija.designsystem.Size
+import com.hcworks.madhvadvija.designsystem.icon
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
 
@@ -27,12 +23,14 @@ fun periodPictogram(period: RitualPeriod): Int = when (period) {
     RitualPeriod.ANYTIME -> R.drawable.ic_schedule
 }
 
-/** The pictogram for a state that is shown as an icon, or null for states still shown as text. */
-fun stateIcon(state: ActivityState): Int? = when (state) {
+/** The pictogram for each state. Every state has an icon; its word is the accessible name. */
+fun stateIcon(state: ActivityState): Int = when (state) {
     ActivityState.COMPLETED -> R.drawable.ic_check_circle
     ActivityState.PENDING -> R.drawable.ic_schedule
     ActivityState.NOT_APPLICABLE -> R.drawable.ic_block
-    else -> null
+    ActivityState.MISSED, ActivityState.SKIPPED -> R.drawable.ic_close
+    ActivityState.EXCUSED -> R.drawable.ic_event_busy
+    ActivityState.NOT_DUE -> R.drawable.ic_today
 }
 
 /** The alert kind of a state: completed is success, missed is error, pending is info, excused is warning. */
@@ -44,7 +42,14 @@ fun stateAlert(state: ActivityState): AlertKind? = when (state) {
     else -> null
 }
 
-/** The word for a state. It is the text for states without an icon, and the description for those with one. */
+/**
+ * The icon colour for a state: its alert colour, or [neutral] for a state without one (Upcoming, or no state yet).
+ * Pictograms that show a state (period icons, state icons, activity icons) use this, so status reads by colour and shape.
+ */
+fun stateTint(state: ActivityState?, neutral: Color): Color =
+    state?.let { stateAlert(it)?.icon() } ?: neutral
+
+/** The word for a state. It is the accessible name of the state icon. */
 fun stateLabelRes(state: ActivityState): Int = when (state) {
     ActivityState.COMPLETED -> R.string.state_completed
     ActivityState.MISSED, ActivityState.SKIPPED -> R.string.state_missed
@@ -54,22 +59,13 @@ fun stateLabelRes(state: ActivityState): Int = when (state) {
     ActivityState.EXCUSED -> R.string.state_excused
 }
 
-/**
- * A state as a pictogram (Completed, Pending, N/A) or as its word (Missed, Excused, Upcoming). The word is always the
- * accessible name, so screen readers say the state either way.
- */
+/** A state as its pictogram, drawn in [tint]. The word is the accessible name, so screen readers say the state. */
 @Composable
-fun StateGlyph(state: ActivityState, tint: Color, textStyle: TextStyle = MaterialTheme.typography.bodySmall, modifier: Modifier = Modifier) {
-    val label = stringResource(stateLabelRes(state))
-    val icon = stateIcon(state)
-    if (icon != null) {
-        Icon(
-            painter = painterResource(icon),
-            contentDescription = label,
-            modifier = modifier.size(Size.IconInline),
-            tint = stateAlert(state)?.solid() ?: tint,
-        )
-    } else {
-        DvijaText(label, style = textStyle, color = tint, modifier = modifier, textAlign = TextAlign.Center)
-    }
+fun StateGlyph(state: ActivityState, tint: Color, modifier: Modifier = Modifier) {
+    Icon(
+        painter = painterResource(stateIcon(state)),
+        contentDescription = stringResource(stateLabelRes(state)),
+        modifier = modifier.size(Size.IconInline),
+        tint = tint,
+    )
 }

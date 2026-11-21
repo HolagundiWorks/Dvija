@@ -13,6 +13,12 @@ fun AlertKind.solid(): Color = when (this) {
     AlertKind.ERROR -> CarbonAlert.ErrorSolid
 }
 
+/** The colour of an alert icon on a plain surface. Warning uses a darker amber so it reaches 3:1 on white. */
+fun AlertKind.icon(): Color = when (this) {
+    AlertKind.WARNING -> CarbonAlert.WarningIcon
+    else -> solid()
+}
+
 /** The background of an alert: chips and banners. */
 fun AlertKind.container(): Color = when (this) {
     AlertKind.SUCCESS -> CarbonAlert.SuccessContainer
