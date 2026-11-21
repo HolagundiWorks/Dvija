@@ -56,8 +56,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Dashboard (spec section 9), portrait. Top to bottom: today's Sandhya periods; streak and the two Japa cards side
- * by side; the week as seven day rings (three parts each); today's remaining items.
+ * Dashboard (spec section 9), portrait. Top to bottom: the header; the Sandhya streak (current and best); today's
+ * Sandhya periods; the week as seven day rings (three parts each); the Japa goals; today's remaining items.
  * Scrolls vertically; text is never shrunk.
  */
 @Composable
@@ -71,13 +71,10 @@ fun DashboardScreen(viewModel: DashboardViewModel) {
         verticalArrangement = Arrangement.spacedBy(Space.S12),
     ) {
         Header(state)
+        StreakCard(state)
         TodayPeriods(state)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S12)) {
-            Streak(state, Modifier.weight(Grid.Equal))
-            GayatriCard(state, Modifier.weight(Grid.Equal))
-            NamaJapaCard(state, Modifier.weight(Grid.Equal))
-        }
         Week(state)
+        JapaGoalCard(state)
         TodayCard(state)
         Spacer(Modifier.height(Space.S8))
     }
@@ -160,15 +157,14 @@ private fun DayRing(day: WeekDay, modifier: Modifier) {
     }
 }
 
+/** Current and best Sandhyavandana streak, side by side, in one card. */
 @Composable
-private fun Streak(state: DashboardState, modifier: Modifier) {
-    SectionCard(modifier = modifier, title = R.string.dashboard_streak) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.S6)) {
-            Pictogram(R.drawable.ic_local_fire_department, size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
-            DvijaText(state.streak.toString(), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+private fun StreakCard(state: DashboardState) {
+    SectionCard(modifier = Modifier.fillMaxWidth(), title = R.string.dashboard_streak, icon = R.drawable.ic_local_fire_department) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S12)) {
+            StreakFigure(state.streak, R.string.dashboard_streak_current, Modifier.weight(Grid.Equal))
+            StreakFigure(state.bestStreak, R.string.dashboard_streak_best, Modifier.weight(Grid.Equal))
         }
-        DvijaText(stringResource(R.string.dashboard_days), style = MaterialTheme.typography.bodySmall)
-        Spacer(Modifier.height(Space.S6))
         DvijaText(
             stringResource(R.string.dashboard_streak_note),
             style = MaterialTheme.typography.bodySmall,
@@ -178,26 +174,37 @@ private fun Streak(state: DashboardState, modifier: Modifier) {
 }
 
 @Composable
-private fun GayatriCard(state: DashboardState, modifier: Modifier) {
-    SectionCard(modifier = modifier, title = R.string.activity_japa_gayatri, icon = R.drawable.ic_self_improvement) {
-        val tracked = "japa_gayatri" in state.trackedIds
-        DvijaText(
-            stringResource(if (tracked) R.string.dashboard_target_not_set else R.string.dashboard_not_tracked),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+private fun StreakFigure(days: Int, label: Int, modifier: Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.S4)) {
+        DvijaText(stringResource(label), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.S6)) {
+            DvijaText(days.toString(), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+            DvijaText(stringResource(R.string.dashboard_days), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+/** The two Japa goals side by side: Gayatri and Nama Japa. A goal is shown only when it is set. */
+@Composable
+private fun JapaGoalCard(state: DashboardState) {
+    SectionCard(modifier = Modifier.fillMaxWidth(), title = R.string.dashboard_japa_goal, icon = R.drawable.ic_self_improvement) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S12)) {
+            JapaGoalLine(R.string.activity_japa_gayatri, "japa_gayatri" in state.trackedIds, state.gayatriGoal, Modifier.weight(Grid.Equal))
+            JapaGoalLine(R.string.dashboard_japa_nama_short, "japa_nama" in state.trackedIds, state.namaGoal, Modifier.weight(Grid.Equal))
+        }
     }
 }
 
 @Composable
-private fun NamaJapaCard(state: DashboardState, modifier: Modifier) {
-    SectionCard(modifier = modifier, title = R.string.dashboard_japa_nama_short, icon = R.drawable.ic_spa) {
-        val tracked = "japa_nama" in state.trackedIds
-        DvijaText(
-            stringResource(if (tracked) R.string.dashboard_target_not_set else R.string.dashboard_not_tracked),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+private fun JapaGoalLine(name: Int, tracked: Boolean, goal: Long?, modifier: Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Space.S4)) {
+        DvijaText(stringResource(name), style = MaterialTheme.typography.titleSmall)
+        val text = when {
+            goal != null -> stringResource(R.string.practice_goal, goal.toInt())
+            tracked -> stringResource(R.string.dashboard_target_not_set)
+            else -> stringResource(R.string.dashboard_not_tracked)
+        }
+        DvijaText(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

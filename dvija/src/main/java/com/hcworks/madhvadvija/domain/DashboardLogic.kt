@@ -73,6 +73,38 @@ object DashboardLogic {
     }
 
     /**
+     * Longest run on the same rule as [streak], over all days given oldest first. Used for the best streak.
+     */
+    fun longestStreak(oldestFirst: List<Pair<String, ActivityState>>, today: String): Int {
+        var best = 0
+        var run = 0
+        for ((date, state) in oldestFirst) {
+            when {
+                state == ActivityState.COMPLETED -> {
+                    run++
+                    best = maxOf(best, run)
+                }
+                state == ActivityState.EXCUSED -> continue
+                date == today && state == ActivityState.PENDING -> continue
+                state == ActivityState.NOT_DUE -> continue
+                else -> run = 0
+            }
+        }
+        return best
+    }
+
+    /** Every date from [from] to [to], inclusive, oldest first. Empty if [from] is after [to]. */
+    fun datesBetween(from: String, to: String): List<String> {
+        val dates = ArrayList<String>()
+        var date = from
+        while (date <= to) {
+            dates.add(date)
+            date = shiftDate(date, 1)
+        }
+        return dates
+    }
+
+    /**
      * The local date [days] after [date] ("yyyy-MM-dd"). Uses java.util.Calendar, which works on API 25
      * (java.time needs API 26 without desugaring).
      */

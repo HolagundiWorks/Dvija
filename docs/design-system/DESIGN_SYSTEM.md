@@ -247,8 +247,9 @@ These are implemented in the screens and use tokens. They are candidates to move
 ## 5. Current implementation by screen
 
 ### 5.1 Dashboard (portrait)
-Order: header (date, ashrama, current period); "Sandhyavandana today" with three period chips; a row of streak, Gayatri
-and Nama Japa cards; "Sandhyavandana this week" (seven day rings, each in three parts: Pratah, Madhyahna, Sayam, clockwise from the top; the legend text says so); "Today" (next item and the day's rows).
+Order: header (date, ashrama, current period); a streak card with current and best side by side ("Sandhyavandana streak");
+"Sandhyavandana today" with three period chips; "Sandhyavandana this week" (seven day rings, each in three parts: Pratah, Madhyahna, Sayam, clockwise from the top; the legend text says so); "Japa goal" (Gayatri and Nama Japa side by side, showing the goal when one is set); "Today" (next item and the day's rows).
+Streak: current is the run up to today; best is the longest run since the routine started (`DashboardLogic.longestStreak`, over the full history from the routine start, not just the week).
 Pictograms: section titles, period chips, streak flame. Shortcut buttons were removed on 21 Nov.
 
 ### 5.2 Nityanushthana
@@ -307,6 +308,7 @@ Carbon redesign (latest):
 ## 8. Checks
 
 - `:dvija:testDebugUnitTest` (21 Nov 2026, Carbon pass): 49 tests in 9 suites, 0 failures, including `NoRawValuesTest` (strict rule) and `ColorContractTest`. The first Carbon build failed on an experimental-API opt-in in `AppRoot.kt`; fixed with `@OptIn(ExperimentalMaterial3Api::class)`.
+- Dashboard order and cards (22 Nov 2026 session): streak card (current and best), today, weekly rings, Japa goal card, remaining today. Best streak uses the full history. The Japa goal card shows the profile's goal when set. `:dvija:testDebugUnitTest`: 53 pass, 0 failures; token scan 0 violations. Device: layout checked; the streak values are 0 because the routine started today, so a non-zero streak was not seen on the device.
 - Weekly rings (22 Nov 2026 session): each day is a ring of three parts (Pratah, Madhyahna, Sayam), coloured by the period state through `stateTint`. Missing periods are shown by `DashboardLogic.periodDisplayState`: before the routine NOT_APPLICABLE, future NOT_DUE, today PENDING, past MISSED. `DashboardLogicTest` covers the rule. `:dvija:testDebugUnitTest`: 51 pass, 0 failures; token scan 0 violations. Device (test profile): today's Pratah marked done shows green, the other two parts blue; empty days grey. Past red and amber parts were not seen on the device (the routine started today).
 - State icon pass (22 Nov 2026 session): `:dvija:testDebugUnitTest` 49 pass, 0 failures; `ColorContractTest` now checks the icon colour of all four alerts, Warning included, at 3:1 on white. Device: Dashboard, Progress and Nityanushthana show the state colours (Pending blue, N/A neutral); no fatal exceptions. Missed, Excused and Upcoming icons not seen on the device.
 - Strict scan of the Kotlin UI and design system sources (scratch script `scan.ps1`, same exemptions as `NoRawValuesTest`): 0 violations.

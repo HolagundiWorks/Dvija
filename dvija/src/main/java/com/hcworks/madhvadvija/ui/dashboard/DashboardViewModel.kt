@@ -38,6 +38,9 @@ data class DashboardState(
     val sandhyaPeriods: Map<RitualPeriod, ActivityState> = emptyMap(),
     val week: List<WeekDay> = emptyList(),
     val streak: Int = 0,
+    val bestStreak: Int = 0,
+    val gayatriGoal: Long? = null,
+    val namaGoal: Long? = null,
     val todayItems: List<TodayItem> = emptyList(),
     val nextItem: TodayItem? = null,
     val trackedIds: Set<String> = emptySet(),
@@ -69,11 +72,17 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
                         val ashrama = profile?.currentAshrama?.let { runCatching { Ashrama.valueOf(it) }.getOrNull() }
                         val tracked = container.profiles.enabledActivityIds()
                         val start = container.profiles.routineStartDate { DateKeys.of(it) }
-                        val from = DashboardLogic.shiftDate(today, -6)
+                        // History back to the routine start feeds the best streak; the week is the last seven days.
+                        val from = minOf(DashboardLogic.shiftDate(today, -6), start ?: today)
+                        val goals = container.database.profiles()
+                        val gayatriGoal = goals.profileActivity(PracticeDatabase.PROFILE_ID, "japa_gayatri")?.goal
+                        val namaGoal = goals.profileActivity(PracticeDatabase.PROFILE_ID, "japa_nama")?.goal
                         emitAll(
                             container.database.dailyActivities()
                                 .observeRange(PracticeDatabase.PROFILE_ID, from, today)
-                                .map { rows -> build(rows, today, from, ashrama, period, tracked, start) },
+                                .map { rows ->
+                                    build(rows, today, ashrama, period, tracked, start, gayatriGoal, namaGoal)
+                                },
                         )
                     }
                 }
@@ -84,11 +93,12 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
     private fun build(
         rows: List<DailyActivityEntity>,
         today: String,
-        from: String,
         ashrama: Ashrama?,
         period: RitualPeriod,
         tracked: Set<String>,
         start: String?,
+        gayatriGoal: Long?,
+        namaGoal: Long?,
     ): DashboardState {
         val sandhyaOn = "sandhya" in tracked
         val byDate = rows.groupBy { it.localDate }
@@ -97,14 +107,15 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
                 .filter { it.activityDefinitionId == "sandhya" }
                 .associate { RitualPeriod.valueOf(it.period) to ActivityState.valueOf(it.state) }
 
-        val days = (0..6).map { DashboardLogic.shiftDate(from, it) }
+        fun stateOf(date: String): ActivityState =
+            if (sandhyaOn) DashboardLogic.sandhyaDayState(date, today, start, periodStates(date)) else ActivityState.NOT_APPLICABLE
+        val history = DashboardLogic.datesBetween(start ?: today, today).map { it to stateOf(it) }
+
+        val weekFrom = DashboardLogic.shiftDate(today, -6)
+        val days = (0..6).map { DashboardLogic.shiftDate(weekFrom, it) }
         val week = days.map { date ->
             val recorded = periodStates(date)
-            val state = if (sandhyaOn) {
-                DashboardLogic.sandhyaDayState(date, today, start, recorded)
-            } else {
-                ActivityState.NOT_APPLICABLE
-            }
+            val state = stateOf(date)
             val periods = DashboardLogic.SANDHYA_PERIODS.associateWith { period ->
                 if (sandhyaOn) {
                     DashboardLogic.periodDisplayState(date, today, start, recorded[period])
@@ -114,7 +125,6 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
             }
             WeekDay(date, state, periods)
         }
-        val newestFirst = week.reversed().map { it.date to it.state }
         val todayRows = byDate[today].orEmpty()
         val items = todayRows
             .map { TodayItem(it.activityDefinitionId, RitualPeriod.valueOf(it.period), ActivityState.valueOf(it.state)) }
@@ -129,7 +139,10 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
             sandhyaEnabled = sandhyaOn,
             sandhyaPeriods = periodStates(today),
             week = week,
-            streak = if (sandhyaOn) DashboardLogic.streak(newestFirst, today) else 0,
+            streak = DashboardLogic.streak(history.reversed(), today),
+            bestStreak = DashboardLogic.longestStreak(history, today),
+            gayatriGoal = gayatriGoal,
+            namaGoal = namaGoal,
             todayItems = items,
             nextItem = remaining.firstOrNull(),
             trackedIds = tracked,

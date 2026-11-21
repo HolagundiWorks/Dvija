@@ -93,6 +93,27 @@ class DashboardLogicTest {
     }
 
     @Test
+    fun longestStreak_findsTheBestRunAcrossHistory() {
+        val oldestFirst = listOf(
+            "2026-11-14" to ActivityState.COMPLETED,
+            "2026-11-15" to ActivityState.COMPLETED,
+            "2026-11-16" to ActivityState.COMPLETED,
+            "2026-11-17" to ActivityState.MISSED,
+            "2026-11-18" to ActivityState.COMPLETED,
+            "2026-11-19" to ActivityState.EXCUSED,
+            "2026-11-20" to ActivityState.PENDING,
+        )
+        assertEquals(3, DashboardLogic.longestStreak(oldestFirst, today))
+        assertEquals(0, DashboardLogic.longestStreak(listOf("2026-11-19" to ActivityState.MISSED), today))
+    }
+
+    @Test
+    fun datesBetween_isInclusiveAndOldestFirst() {
+        assertEquals(listOf("2026-11-30", "2026-12-01", "2026-12-02"), DashboardLogic.datesBetween("2026-11-30", "2026-12-02"))
+        assertEquals(emptyList<String>(), DashboardLogic.datesBetween("2026-11-21", "2026-11-20"))
+    }
+
+    @Test
     fun periodDisplay_recordedStateWins() {
         assertEquals(
             ActivityState.COMPLETED,
