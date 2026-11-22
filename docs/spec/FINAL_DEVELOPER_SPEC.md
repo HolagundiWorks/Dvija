@@ -16,7 +16,7 @@ Madhva Dvija is a daily Nityanushthana companion for eligible Madhva Sampradaya 
 - Material Symbols Outlined; no arbitrary third-party icon mixture.
 - Light, dark, system themes. Flat surfaces and restrained elevation.
 - All primary flows work offline, without telemetry or account registration.
-- The one network use is the Panchanga card (section 9 dashboard). It fetches the Mantralaya daily page once per local day, sends only the date, and needs the INTERNET permission. Nothing else is sent. If the fetch fails, the card says so; the rest of the app is unaffected.
+- The one network use is the Panchanga card (section 9 dashboard). It fetches the Mantralaya daily page once per local day, sends only the date, and needs the INTERNET permission. Nothing else is sent. If the fetch fails, the card shows a local estimate for the day, labelled as an estimate; the rest of the app is unaffected.
 
 ## 3. Brand and semantic tokens
 Brand: burnt orange `#A93408`, light orange `#FF9B17`, ivory `#FFF8E8`, ink `#211713`. Do not use light orange behind small white text.

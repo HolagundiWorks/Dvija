@@ -12,6 +12,7 @@ import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.DashboardLogic
 import com.hcworks.madhvadvija.domain.DateKeys
 import com.hcworks.madhvadvija.domain.PanchangaDay
+import com.hcworks.madhvadvija.domain.PanchangaEstimate
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
@@ -103,7 +104,7 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
                 .map { DateKeys.of(it) }
                 .distinctUntilChanged()
                 .collect { today ->
-                    val day = withContext(Dispatchers.IO) { PanchangaSource.fetch(today) }
+                    val day = withContext(Dispatchers.IO) { PanchangaSource.fetch(today) ?: PanchangaEstimate.forDate(today) }
                     _state.value = _state.value.copy(panchanga = day, panchangaChecked = true)
                 }
         }

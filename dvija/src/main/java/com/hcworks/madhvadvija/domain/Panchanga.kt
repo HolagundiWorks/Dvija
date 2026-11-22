@@ -3,9 +3,9 @@ package com.hcworks.madhvadvija.domain
 import java.util.Locale
 
 /**
- * One day of Panchanga from the Sri Raghavendra Swami Matha (Mantralaya) daily page. Names are as the source gives
- * them, in upper case. This is the only Panchanga source the app uses (owner decision, 22 Nov 2026); the other mutts
- * have no verified live source yet.
+ * One day of Panchanga. Usually from the Sri Raghavendra Swami Matha (Mantralaya) daily page, with names as the source
+ * gives them, in upper case. When the page cannot be read, the day comes from [PanchangaEstimate] and [isEstimate] is
+ * true. The other mutts have no verified live source yet.
  */
 data class PanchangaDay(
     val date: String,
@@ -18,6 +18,7 @@ data class PanchangaDay(
     val vara: String,
     val nakshatra: String,
     val yoga: String,
+    val isEstimate: Boolean = false,
 )
 
 object PanchangaParser {

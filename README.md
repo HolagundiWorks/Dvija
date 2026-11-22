@@ -2,7 +2,7 @@
 
 Android app for a daily practice routine: Nityanushthana (Sandhyavandana, Deva Puja), Pathana and Japa, Stotra, Svadhyaya, Progress and a private streak.
 
-- Offline and local. No login, no analytics. Records stay on the device. The one network use is the Panchanga card, which reads the Mantralaya daily page once a day and sends only the date.
+- Offline and local. No login, no analytics. Records stay on the device. The one network use is the Panchanga card, which reads the Mantralaya daily page once a day and sends only the date. If that page cannot be read, the card shows a local estimate, labelled as one.
 - Jetpack Compose and Material 3. Portrait main screens with a bottom navigation bar; landscape only for content readers. Room for records, DataStore for the onboarding draft, WorkManager for reminders.
 - Brand palette (burnt orange and amber, ivory and ink), Baloo 2 type with Noto Sans for Kannada and Devanagari.
 - Ritual procedures are not shown until a verified source is available (see `docs/spec`).

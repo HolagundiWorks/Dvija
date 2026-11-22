@@ -156,6 +156,18 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device: dashboard and Settings show 8 dp corners on buttons and fields.
 - **Not checked:** the item icon buttons' new 24 dp icon on the device; the dialogs' corners.
 
+## Panchanga local estimate fallback (built 22 Nov 2026, owner decision)
+
+- **What:** when the Mantralaya page does not answer, the Panchanga card shows a local estimate for the day, marked as an estimate. Ported from the Madhva Nidhi calculator (`PanchangaStore.compute`).
+- **Why not 10 mutt names:** the calculator does not depend on the tradition. Labelling it for ten mutts would show the same numbers under ten names. Only Mantralaya has a verified live source.
+- **Areas touched:** `domain/PanchangaEstimate.kt` (new, pure function of the date); `domain/Panchanga.kt` (an `isEstimate` flag); `ui/dashboard/DashboardViewModel.kt` (fallback when the fetch returns null); `ui/dashboard/DashboardScreen.kt` (estimate label and source line); `res/values/strings.xml`; tests in `dvija/src/test`.
+- **Acceptance:** estimate fields are filled for any valid date; the card says "estimate" and names its limits; the estimate uses no network; unit tests pass; the scanner reports 0 violations; the card is checked on the phone.
+- **Out of scope:** a tradition picker; other mutts' live sources; any change to the Mantralaya parser.
+- **Built:** `domain/PanchangaEstimate.kt`, with an `isEstimate` flag on `PanchangaDay`. The dashboard falls back to the estimate when `PanchangaSource.fetch` returns null. The card shows the estimate source line.
+- **Checked:** `:dvija:testDebugUnitTest` passes (67 tests, 0 failures). This includes the estimate tests and the token scan (`NoRawValuesTest`). Estimate vs Mantralaya on four days (1, 10, 15 Nov and 1 Dec 2026): paksha, tithi and weekday agree on all four. Nakshatra agrees on three; 1 Nov is pinned as a known mismatch (estimate Pushya, Mantralaya Punarvasu, near the boundary).
+- **Checked on the phone:** `installDebug`; the dashboard launches; the live Mantralaya card shows (Trayodashi Shukla, Ashwini, Sunday, Karteeka for 22 Nov 2026).
+- **Not checked on the phone:** the estimate path itself. It needs the Mantralaya page to fail, and forcing that means changing the phone's network, so it was left to the unit tests.
+
 ## Not done
 
 - **M4 Practice:** the core is built (see above). Ritual detail and text logs remain.

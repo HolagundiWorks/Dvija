@@ -211,8 +211,8 @@ private fun JapaGoalLine(name: Int, tracked: Boolean, goal: Long?, modifier: Mod
 }
 
 /**
- * Today's Panchanga from the Mantralaya daily page. Shown only for the current day. While the fetch is pending nothing
- * is shown; if it found nothing, a plain note says so. Values are the source's names.
+ * Today's Panchanga: the Mantralaya daily page, or a local estimate when that page cannot be read. Shown only for the
+ * current day. While the fetch is pending nothing is shown. An estimate is labelled as one. Values are the source's names.
  */
 @Composable
 private fun PanchangaCard(state: DashboardState) {
@@ -225,7 +225,7 @@ private fun PanchangaCard(state: DashboardState) {
                 PanchangaLine(R.string.panchanga_vara, day.vara)
                 PanchangaLine(R.string.panchanga_masa, day.masa)
                 DvijaText(
-                    stringResource(R.string.panchanga_source),
+                    stringResource(if (day.isEstimate) R.string.panchanga_estimate_source else R.string.panchanga_source),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

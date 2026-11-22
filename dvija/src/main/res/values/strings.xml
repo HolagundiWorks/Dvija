@@ -140,6 +140,7 @@
     <string name="panchanga_vara">Vara</string>
     <string name="panchanga_masa">Masa</string>
     <string name="panchanga_source">Source: Sri Raghavendra Swami Matha, Mantralaya (daily page). Today only.</string>
+    <string name="panchanga_estimate_source">Local estimate, not an official almanac. Used because the Mantralaya page could not be read. It can differ by a day near a boundary.</string>
     <string name="panchanga_unavailable">Not available. This card needs an internet connection, and the source must answer.</string>
     <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded.</string>
     <string name="settings_privacy_paddhati">The app tracks what you do. It does not prescribe procedure. Your Guru and tradition decide that.</string>
