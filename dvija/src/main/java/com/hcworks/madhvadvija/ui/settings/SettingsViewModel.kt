@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hcworks.madhvadvija.container.AppContainer
 import com.hcworks.madhvadvija.data.BackupCodec
+import com.hcworks.madhvadvija.data.PanchangaMutt
 import com.hcworks.madhvadvija.data.PracticeDatabase
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
 import com.hcworks.madhvadvija.domain.ActivityCategory
@@ -24,6 +25,7 @@ data class SettingsState(
     val gayatriGoal: Long? = null,
     val namaGoal: Long? = null,
     val reminders: Boolean = false,
+    val panchangaMutt: PanchangaMutt = PanchangaMutt.MANTRALAYA,
 )
 
 /** Settings (spec section 4). Each change goes through SettingsRepository, so history is kept. */
@@ -37,7 +39,8 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
             combine(
                 container.database.profiles().observeProfile(PracticeDatabase.PROFILE_ID),
                 container.database.profiles().observeProfileActivities(PracticeDatabase.PROFILE_ID),
-            ) { profile, activities ->
+                container.panchangaPrefs.flow,
+            ) { profile, activities, mutt ->
                 val byId = activities.associateBy { it.activityDefinitionId }
                 fun on(id: String) = byId[id]?.enabled == true
                 SettingsState(
@@ -54,6 +57,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                     gayatriGoal = byId["japa_gayatri"]?.goal,
                     namaGoal = byId["japa_nama"]?.goal,
                     reminders = byId["sandhya"]?.reminderConfig != null,
+                    panchangaMutt = mutt,
                 )
             }.collect { _state.value = it }
         }
@@ -75,6 +79,11 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun setGoal(activityId: String, goal: Long?) {
         viewModelScope.launch { container.settings.setGoal(activityId, goal?.takeIf { it > 0 }) }
+    }
+
+    /** The mutt whose daily page the Panchanga card reads. Stored on this device only. */
+    fun setPanchangaMutt(mutt: PanchangaMutt) {
+        viewModelScope.launch { container.panchangaPrefs.set(mutt) }
     }
 
     fun setReminders(on: Boolean) {

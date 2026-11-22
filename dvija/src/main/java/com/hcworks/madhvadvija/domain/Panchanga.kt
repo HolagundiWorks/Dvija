@@ -3,9 +3,8 @@ package com.hcworks.madhvadvija.domain
 import java.util.Locale
 
 /**
- * One day of Panchanga. Usually from the Sri Raghavendra Swami Matha (Mantralaya) daily page, with names as the source
- * gives them, in upper case. When the page cannot be read, the day comes from [PanchangaEstimate] and [isEstimate] is
- * true. The other mutts have no verified live source yet.
+ * One day of Panchanga, with names as the source gives them, in upper case. [origin] says where it came from: a mutt's
+ * daily page, or [PanchangaEstimate] when no page could be read.
  */
 data class PanchangaDay(
     val date: String,
@@ -18,8 +17,10 @@ data class PanchangaDay(
     val vara: String,
     val nakshatra: String,
     val yoga: String,
-    val isEstimate: Boolean = false,
+    val origin: PanchangaOrigin = PanchangaOrigin.MANTRALAYA,
 )
+
+enum class PanchangaOrigin { MANTRALAYA, VYASARAJA, ESTIMATE }
 
 object PanchangaParser {
 
@@ -52,6 +53,41 @@ object PanchangaParser {
             yoga = neat(find(text, "(\\S+)\\s+Yoge")),
         )
     }
+
+    /**
+     * Reads one day from the Vyasaraja Matha daily page, whose text is a run of "Label: value" pairs. The page shows
+     * today only and ignores any date in the request, so the caller uses it for the current day. Returns null when the
+     * tithi or masa is missing.
+     */
+    fun parseVyasaraja(html: String, date: String): PanchangaDay? {
+        val text = html.replace(Regex("<[^>]+>"), " ").replace("&nbsp;", " ").replace(Regex("\\s+"), " ").trim()
+        fun field(label: String, next: String): String? =
+            Regex("$label:\\s*(.+?)\\s+$next:", RegexOption.IGNORE_CASE).find(text)?.groupValues?.get(1)
+        val tithi = field("Tithi", "Vasara")
+        val masa = field("Masa", "Paksha")
+        if (tithi.isNullOrBlank() || masa.isNullOrBlank()) return null
+        val samvatsara = field("Samvatsara", "Ayana")?.replace(Regex("(?i)^shri\\s+"), "")?.replace(Regex("(?i)\\s*samvatsara$"), "")
+        val vara = field("Vasara", "Nakshatra")?.lowercase(Locale.US)
+        return PanchangaDay(
+            date = date,
+            samvatsara = neat(samvatsara),
+            ayana = neat(field("Ayana", "Rutu")),
+            ritu = neat(field("Rutu", "Masa")),
+            masa = neat(masa),
+            paksha = neat(field("Paksha", "Tithi")),
+            tithi = neat(tithi),
+            vara = VYASARAJA_VARA[vara] ?: neat(vara),
+            nakshatra = neat(field("Nakshatra", "Yoga")),
+            yoga = neat(field("Yoga", "Karana")),
+            origin = PanchangaOrigin.VYASARAJA,
+        )
+    }
+
+    /** The Sanskrit weekday names on the Vyasaraja page, mapped to the names the app uses. */
+    private val VYASARAJA_VARA = mapOf(
+        "ravivara" to "SUNDAY", "somavara" to "MONDAY", "mangalavara" to "TUESDAY", "budhavara" to "WEDNESDAY",
+        "guruvara" to "THURSDAY", "shukravara" to "FRIDAY", "shanivara" to "SATURDAY",
+    )
 
     private fun find(text: String, pattern: String): String? =
         Regex(pattern, RegexOption.IGNORE_CASE).find(text)?.groupValues?.get(1)

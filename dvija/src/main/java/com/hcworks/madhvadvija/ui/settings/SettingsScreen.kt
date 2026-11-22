@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.BuildConfig
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityCategory
+import com.hcworks.madhvadvija.data.PanchangaMutt
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.HouseholdObservance
 import com.hcworks.madhvadvija.designsystem.SectionTitle
@@ -153,6 +154,23 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             DvijaText(stringResource(R.string.settings_reminders_notice), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
+
+        Section(R.string.settings_section_panchanga) {
+            DvijaText(stringResource(R.string.settings_panchanga_help), style = MaterialTheme.typography.bodyMedium)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S8)) {
+                listOf(PanchangaMutt.MANTRALAYA, PanchangaMutt.VYASARAJA).forEach { option ->
+                    val label = stringResource(panchangaMuttRes(option))
+                    val modifier = Modifier.weight(Grid.Equal).height(Size.TouchTarget).testTag("panchanga_${option.name.lowercase()}")
+                    if (option == state.panchangaMutt) {
+                        Button(onClick = {}, shape = Radius.Shape, modifier = modifier) { DvijaText(label) }
+                    } else {
+                        OutlinedButton(onClick = { viewModel.setPanchangaMutt(option) }, shape = Radius.Shape, modifier = modifier) {
+                            DvijaText(label)
+                        }
+                    }
+                }
+            }
+        }
 
         Section(R.string.settings_section_data) {
             DvijaText(
@@ -263,6 +281,11 @@ private fun GoalField(label: Int, goal: Long?, activityId: String, viewModel: Se
         shape = Radius.Shape,
         modifier = Modifier.fillMaxWidth().testTag("goal_$activityId"),
     )
+}
+
+private fun panchangaMuttRes(m: PanchangaMutt): Int = when (m) {
+    PanchangaMutt.MANTRALAYA -> R.string.panchanga_mutt_mantralaya
+    PanchangaMutt.VYASARAJA -> R.string.panchanga_mutt_vyasaraja
 }
 
 private fun ashramaRes(a: Ashrama?): Int = when (a) {

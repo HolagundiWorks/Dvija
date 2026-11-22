@@ -40,6 +40,7 @@ import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.DashboardLogic
+import com.hcworks.madhvadvija.domain.PanchangaOrigin
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.SectionTitle
@@ -225,7 +226,13 @@ private fun PanchangaCard(state: DashboardState) {
                 PanchangaLine(R.string.panchanga_vara, day.vara)
                 PanchangaLine(R.string.panchanga_masa, day.masa)
                 DvijaText(
-                    stringResource(if (day.isEstimate) R.string.panchanga_estimate_source else R.string.panchanga_source),
+                    stringResource(
+                        when (day.origin) {
+                            PanchangaOrigin.MANTRALAYA -> R.string.panchanga_source
+                            PanchangaOrigin.VYASARAJA -> R.string.panchanga_vyasaraja_source
+                            PanchangaOrigin.ESTIMATE -> R.string.panchanga_estimate_source
+                        },
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

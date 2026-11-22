@@ -19,7 +19,7 @@ class PanchangaEstimateTest {
     fun everyFieldIsFilled_andMarkedAsEstimate() {
         val day = estimate("2026-11-21")
         assertEquals("2026-11-21", day.date)
-        assertTrue(day.isEstimate)
+        assertEquals(PanchangaOrigin.ESTIMATE, day.origin)
         listOf(day.samvatsara, day.ayana, day.ritu, day.masa, day.paksha, day.tithi, day.vara, day.nakshatra, day.yoga)
             .forEach { assertTrue(it.isNotBlank()) }
     }

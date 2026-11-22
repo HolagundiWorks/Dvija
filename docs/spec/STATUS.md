@@ -166,7 +166,16 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Built:** `domain/PanchangaEstimate.kt`, with an `isEstimate` flag on `PanchangaDay`. The dashboard falls back to the estimate when `PanchangaSource.fetch` returns null. The card shows the estimate source line.
 - **Checked:** `:dvija:testDebugUnitTest` passes (67 tests, 0 failures). This includes the estimate tests and the token scan (`NoRawValuesTest`). Estimate vs Mantralaya on four days (1, 10, 15 Nov and 1 Dec 2026): paksha, tithi and weekday agree on all four. Nakshatra agrees on three; 1 Nov is pinned as a known mismatch (estimate Pushya, Mantralaya Punarvasu, near the boundary).
 - **Checked on the phone:** `installDebug`; the dashboard launches; the live Mantralaya card shows (Trayodashi Shukla, Ashwini, Sunday, Karteeka for 22 Nov 2026).
-- **Not checked on the phone:** the estimate path itself. It needs the Mantralaya page to fail, and forcing that means changing the phone's network, so it was left to the unit tests.
+- **Not checked on the phone (estimate):** the estimate path itself. It needs the Mantralaya page to fail, and forcing that means changing the phone's network, so it was left to the unit tests.
+
+## Panchanga mutt sources: Vyasaraja picker (built 22 Nov 2026, owner decision)
+
+- **Sources:** Mantralaya (`srsmatha.org/panchanga.php?pdate=`, takes the date) and Vyasaraja Matha (`vyasarajamatha.org/panchanga.php`, no parameters, shows today only). Settings chooses one; the choice is stored on the device (`data/PanchangaPrefs.kt`, DataStore), not in records or backups. Fallback is always the labelled estimate.
+- **Vyasaraja is a page, not an API.** Its text is labelled pairs, parsed by `PanchangaParser.parseVyasaraja`. The fetch only runs for the current day, because the page ignores any date.
+- **Uttaradi: not integrated.** `uttaradimath.org/panchanga` lists per-language PDF downloads, and the downloads need a login. There is no open daily data to parse. Integrating it would mean logging in or scraping gated files, so it is left out until the Math provides an open feed or agrees to one.
+- **Origin shown on the card:** Mantralaya, Vyasaraja, or estimate, each with its own source line (`PanchangaOrigin`).
+- **Checked:** unit tests pass (71), including `PanchangaVyasarajaTest` on the captured page text. On the phone: the Mantralaya card (default) shows; switching to Vyasaraja in Settings shows "Source: Sri Vyasaraja Matha (daily page). Today only." with the same tithi, nakshatra and weekday as Mantralaya. The phone was set back to Mantralaya afterwards.
+- **Note:** names differ by spelling between the two sources (Karteeka / Kartika, Ashwini / Ashvini). Each card names its source.
 
 ## Not done
 

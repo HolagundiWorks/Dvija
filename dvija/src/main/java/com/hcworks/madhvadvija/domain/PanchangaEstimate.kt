@@ -42,7 +42,7 @@ object PanchangaEstimate {
             vara = vara,
             nakshatra = nakshatra,
             yoga = yoga,
-            isEstimate = true,
+            origin = PanchangaOrigin.ESTIMATE,
         )
     }
 

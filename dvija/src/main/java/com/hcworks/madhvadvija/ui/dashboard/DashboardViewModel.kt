@@ -21,6 +21,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapLatest
@@ -97,14 +98,17 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
                 }
                 .collect { _state.value = it.copy(panchanga = _state.value.panchanga, panchangaChecked = _state.value.panchangaChecked) }
         }
-        // The Panchanga is fetched once per local day, apart from the practice data, so a slow or missing connection
-        // never holds the dashboard back. If it fails, the card says so; there is no retry until the next day.
+        // The Panchanga is fetched once per local day and again when the chosen mutt changes, apart from the practice
+        // data, so a slow or missing connection never holds the dashboard back. If the page fails, the local estimate
+        // is shown and labelled; there is no retry until the next day or the next change of mutt.
         viewModelScope.launch {
-            DateKeys.minuteTicks()
-                .map { DateKeys.of(it) }
+            combine(
+                DateKeys.minuteTicks().map { DateKeys.of(it) }.distinctUntilChanged(),
+                container.panchangaPrefs.flow,
+            ) { today, mutt -> today to mutt }
                 .distinctUntilChanged()
-                .collect { today ->
-                    val day = withContext(Dispatchers.IO) { PanchangaSource.fetch(today) ?: PanchangaEstimate.forDate(today) }
+                .collect { (today, mutt) ->
+                    val day = withContext(Dispatchers.IO) { PanchangaSource.fetch(today, mutt) ?: PanchangaEstimate.forDate(today) }
                     _state.value = _state.value.copy(panchanga = day, panchangaChecked = true)
                 }
         }
