@@ -1,6 +1,6 @@
 # Gap audit: spec, code and acceptance tests
 
-Date: 21 Nov 2026. Scope: `FINAL_DEVELOPER_SPEC.md` v1.0 against the `fresh-spec` branch. Status key:
+Date: 21 Nov 2026. Scope: `FINAL_DEVELOPER_SPEC.md` v1.0 against the snapshot taken on branch `claude/lucid-allen-8wj1cz` (called `fresh-spec` at the time). Status key:
 **Done** = built and verified (device or automated test). **Partial** = built, not fully verified. **Open** = not built.
 **Owner** = needs a source or decision from the owner before it can be built correctly.
 
@@ -19,7 +19,7 @@ No ritual procedure, mantra or prescription is added by this audit. Those need r
 | 10 Ritual and practice | Partial | Japa counters separate (instrumented). Svadhyaya and Stotra duration logs added (instrumented + device). Completion toggles. Progress corrections. | Ritual guides (detail, steps, sources, reviewer): **Owner**. Text or resource logs for Svadhyaya and Stotra: Open. |
 | 11 Data model (Room) | Done | Version 1; `ContentReference` and `ReminderEntity` tables exist. | `ContentReference` has no content (see Owner). `ReminderEntity` is not written by the reminder setting, which uses the profile's Sandhya config. |
 | 12 Domain types | Done | Model.kt, rules and tests. | None. |
-| 13 Module structure | Open | Single `dvija` app module plus `shared/core`. The spec lists `core/` and `feature/` modules. | Decision recorded: keep the single module until M7; confirm with the owner before any split. |
+| 13 Module structure | Open | App module `dvija`, plus `designsystem` (Compose tokens and components, created 21 Nov) and `shared/core`. The spec lists `core/` and `feature/` modules. | Decision recorded: keep the single module until M7; confirm with the owner before any split. |
 | 14 Material 3 inventory | Partial | Compose M3 components used; item actions use icon buttons. | Full inventory not reviewed. |
 | 15 Asset usage | Partial | Baloo 2, Noto Sans Kannada and Devanagari, Material Symbols bundled. | OFL text for Noto Sans not bundled. |
 | 16 Accessibility, privacy, localisation | Partial | Icon buttons have content descriptions; no internet permission; backup is user-initiated. | TalkBack not tested; font scaling not tested; Kannada strings missing; DST and device-clock changes not tested. |
@@ -45,7 +45,7 @@ No ritual procedure, mantra or prescription is added by this audit. Those need r
 
 ## 3. Milestones (section 18)
 
-- **M1 Foundation:** done, except the shared design-system module (decided against; see section 1, row 13).
+- **M1 Foundation:** done, including the `designsystem` module (created 21 Nov; see `DESIGN_SYSTEM.md`).
 - **M2 Onboarding:** done; draft restore not verified (acceptance 3).
 - **M3 Dashboard:** done; midnight change not verified on device.
 - **M4 Practice:** Japa, Svadhyaya and Stotra logs done (duration added); text logs and ritual detail open.
@@ -63,8 +63,8 @@ No ritual procedure, mantra or prescription is added by this audit. Those need r
 
 ## 5. Recommended next steps (no owner input needed)
 
-1. Automated test for draft restore after process death (acceptance 3).
+1. Process-death test for the draft (acceptance 3). A same-process restore test exists (`OnboardingDraftRestoreTest`).
 2. Migration test scaffold for the next schema version (acceptance 12).
 3. TalkBack labels check and font-scale check on the device (acceptance 9).
 4. Airplane-mode run of the core flows (acceptance 10).
-5. Record the single-module decision in STATUS.md (section 13).
+5. Done: the module decision is recorded in STATUS.md ("Single module").

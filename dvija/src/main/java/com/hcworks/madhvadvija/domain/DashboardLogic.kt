@@ -48,7 +48,26 @@ object DashboardLogic {
      * completed. Today does not break the streak while it is open. Anything that is not COMPLETED on a past day
      * ends the count. NOT_APPLICABLE days before the routine also end it.
      */
-    fun streak(newestFirst: List<Pair<String, ActivityState>>, today: String): Int {
+    fun streak(newestFirst: List<Pair<String, ActivityState>>, today: String): Int =
+        streakOf(newestFirst.asSequence(), today)
+
+    /** Days [streakFromHistory] looks back at most. Ten years; the walk stops earlier at the first day that breaks it. */
+    const val MAX_LOOKBACK_DAYS = 3650
+
+    /**
+     * The same streak over the whole history, not just the week on screen. Walks back from [today] one day at a time
+     * and stops at the first day that ends the count. [stateOn] gives the Sandhya state of a local date.
+     */
+    fun streakFromHistory(today: String, stateOn: (String) -> ActivityState): Int =
+        streakOf(
+            generateSequence(today) { shiftDate(it, -1) }
+                .take(MAX_LOOKBACK_DAYS)
+                .map { date -> date to stateOn(date) },
+            today,
+        )
+
+    /** Counts from the newest day backwards; stops at the first day that breaks the streak. */
+    fun streakOf(newestFirst: Sequence<Pair<String, ActivityState>>, today: String): Int {
         var count = 0
         for ((date, state) in newestFirst) {
             when {

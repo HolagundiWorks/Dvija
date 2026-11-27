@@ -49,7 +49,7 @@ import java.util.Locale
 
 /**
  * Dashboard (spec section 9), portrait. Top to bottom: today's Sandhya periods; streak and the two Japa cards side
- * by side; the week as a list; today's remaining items; shortcuts in pairs, each with its pictogram.
+ * by side; the week as a list; today's remaining items.
  * Scrolls vertically; text is never shrunk.
  */
 @Composable

@@ -97,6 +97,13 @@ interface DailyActivityDao {
     @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND localDate BETWEEN :from AND :to ORDER BY localDate")
     fun observeRange(profileId: Long, from: String, to: String): Flow<List<DailyActivityEntity>>
 
+    /** Every Sandhya row, for the whole history. The streak is counted from these, not from one week. */
+    @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND activityDefinitionId = 'sandhya'")
+    fun observeSandhya(profileId: Long): Flow<List<DailyActivityEntity>>
+
+    @Query("SELECT * FROM daily_activity WHERE profileId = :profileId AND activityDefinitionId = 'sandhya'")
+    suspend fun sandhyaRows(profileId: Long): List<DailyActivityEntity>
+
     /** Past days end at local midnight: any day before [today] that is still PENDING is now MISSED. */
     /** Removes today's pending rows for activities that were switched off or hidden. Completed rows are kept. */
     @Query("DELETE FROM daily_activity WHERE profileId = :profileId AND localDate = :date AND state = 'PENDING' AND activityDefinitionId IN (:activityIds)")

@@ -163,5 +163,15 @@
     <string name="backup_import_confirm_action">Replace</string>
     <string name="backup_import_done">Backup restored.</string>
     <string name="backup_import_failed">That file is not a valid Madhva Dvija backup for this profile. Nothing was changed.</string>
+    <string name="widget_compact_label">Sandhyavandana streak</string>
+    <string name="widget_wide_label">Sandhyavandana streak and today</string>
+    <string name="widget_compact_description">Consecutive days with all three Sandhya sessions done. Private, not a ranking.</string>
+    <string name="widget_wide_description">Your Sandhyavandana streak, with today\'s three sessions.</string>
+    <string name="widget_streak_caption">Sandhyavandana streak</string>
+    <string name="widget_no_value">–</string>
+    <string name="widget_open_app">Open the app to finish setup</string>
+    <string name="widget_not_tracked">Sandhyavandana is not tracked</string>
+    <string name="widget_unavailable">Could not read the streak. Open the app.</string>
+    <string name="widget_period_status">%1$s: %2$s</string>
 
 </resources>

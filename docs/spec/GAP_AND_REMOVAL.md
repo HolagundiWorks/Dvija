@@ -1,6 +1,6 @@
 # Madhva Dvija: gap against the Final Developer Specification, and removal list
 
-Status: proposal. Nothing is deleted yet. Approve the decisions in section 1 first, because they decide what is removed and what is rebuilt.
+Status: superseded. The decisions in section 1 were taken and the removal was done (commit 83e6c9b; see `STATUS.md`). Kept as history.
 
 Spec: `docs/spec/FINAL_DEVELOPER_SPEC.md` (Version 1.0).
 
