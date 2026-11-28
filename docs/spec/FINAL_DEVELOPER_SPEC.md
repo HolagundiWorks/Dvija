@@ -17,7 +17,7 @@ Dwija (formerly Madhva Dvija) is a daily Nityanushthana companion for practition
 - 4dp base spacing; 8dp preferred increment. Minimum touch targets 48dp.
 - Material Symbols Outlined; no arbitrary third-party icon mixture.
 - Light, dark, system themes. Flat surfaces and restrained elevation.
-- All primary flows work offline, without telemetry or account registration. The one online feature is the calculated panchanga from the Panchanga API: it sends only a date and a chosen place, and the app works without it.
+- All primary flows work offline, without telemetry or account registration. The one online feature is the calculated panchanga, read as static monthly files from the Panchanga API Engine repository on GitHub (no server): a request names only a month and a chosen place, and the app works without it.
 
 ## 3. Brand and semantic tokens
 App UI: earth palette (moss, terracotta, clay and oat in light; sage, peach and sand in dark). Brand mark (launcher and notification artwork): burnt orange `#8C2F06`, amber `#F59E0B`, ivory `#FFF8E8`, ink `#211713`. Do not use amber behind small white text.

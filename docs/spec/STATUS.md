@@ -6,7 +6,7 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.1). This file says what is built,
 
 | Decision | Choice |
 | --- | --- |
-| Network | Records stay on the device. The only network use is the calculated panchanga: date and chosen place to the Panchanga API (owner decision, 28 Nov 2026). |
+| Network | Records stay on the device. The only network use is the calculated panchanga: monthly files for the chosen place, read from the Panchanga API Engine repository on GitHub; no server (owner decisions, 28 Nov 2026). |
 | Name | Dwija (formerly Madhva Dvija). Package, application id, database file and backup format tag unchanged, for compatibility. |
 | Stack | Jetpack Compose and Material 3 |
 | Orientation | Portrait main shell with a bottom navigation bar; landscape only for content readers (`LandscapeReader`) |
@@ -28,7 +28,7 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.1). This file says what is built,
 - **Reminders:** WorkManager every 6 hours while on; a notification only while a Sandhya period is current and pending (`ReminderRules`).
 - **Backup:** versioned JSON through the system save and open dialogs; import validates format, version, profile and references before replacing records in one transaction.
 - **Widgets:** compact (streak) and wide (streak plus today's sessions) home-screen widgets, refreshed after database writes and every 30 minutes.
-- **Calculated panchanga (Resources tab, online):** from the Panchanga API Engine (`GET /v1/panchanga`, Drigganita, Lahiri) for the place chosen in Settings (11 cities, default Sringeri; no location permission), shown in Kannada as its own card beside the Sringeri card: paksha, tithi, nakshatra, yoga and karana with end times and ghati, sunrise, sunset, and the API's festival label. The base URL is a build setting (`panchangaApiBaseUrl`); without it the card says it is not set up. Checked on the emulator against a local API: loading, place change, failure and retry.
+- **Calculated panchanga (Resources tab, online):** from the Panchanga API Engine's static files in its repository (`data/v1/panchanga/{place}/{yyyy-MM}.json`, fetched a month at a time; Drigganita, Lahiri; 2026 and 2027 published) for the place chosen in Settings (11 cities, default Sringeri; no location permission), shown in Kannada as its own card beside the Sringeri card: paksha, tithi, nakshatra, yoga and karana with end times and ghati, sunrise, sunset, and the API's festival label. The base URL defaults to the repository's raw GitHub address and can be overridden with `panchangaApiBaseUrl` (empty turns it off). Checked on the emulator against a local copy of the files: loading, place change, failure and retry.
 - **Panchanga (Resources tab):** the Sri Sringeri Sharada Peetham panchanga for Paraabhava samvatsara (19 Mar 2026 to 7 Apr 2027), shown one day at a time in Kannada: masa, paksha, tithi and nakshatra with end times (ಮರುದಿನ after midnight), yoga, karana, sunrise and sunset, with the source and a review notice. Shown by owner decision; the data is cross-checked but still marked not verified. Details: `docs/data/PANCHANGA_AUDIT_2026_27.md`.
 - **Resources:** ritual references stay empty until a verified source exists.
 
@@ -44,7 +44,7 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.1). This file says what is built,
 ## Open
 
 - **Device:** check the widgets and the japa presets on a device, and the Kannada panchanga on a physical device; run the instrumented tests on Android 13 or later.
-- **Panchanga API:** deploy the API at a public HTTPS address and set `panchangaApiBaseUrl` for release builds; the API's calculations and its festival list (imported from Madhva Nidhi) are not reviewed.
+- **Panchanga API:** the static files (`data/`, from `panchanga publish --start 2026-01 --end 2027-12`) must be committed to the Panchanga API Engine repository's main branch before the default address works; later years need a new publish. The calculations and the festival list (imported from Madhva Nidhi) are not reviewed.
 - **Panchanga data:** karana name for 25 Mar 2026; the 7 Apr 2027 row (not in the publisher's digital data); the meaning of `ವಿಷಂ` in the printed rows; 21 rows where the printed clock and sunrise plus ghati differ by more than 3 minutes; redistribution permission from the Peetham before release.
 - **Kannada:** the panchanga field labels and two short phrases written for the screen need a native review; app strings in Kannada (`values-kn`) are not started.
 - **Content (owner):** verified paddhati references for ritual guides; Gayatri target confirmation (presets are optional); a reviewer to confirm the obligation classes of the household observances (placeholders in `HouseholdObservance`).

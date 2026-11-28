@@ -33,9 +33,15 @@ class CalculatedPanchangaParserTest {
     }
 
     @Test
-    fun readsTheFestivalLabel() {
-        val day = CalculatedPanchangaParser.parse(fixture("day_sringeri_2026-03-27.json"), fixture("festival_2026-03-27.json"))
-        assertEquals("ಶ್ರೀ ರಾಮನವಮಿ", day.festivalKn)
-        assertEquals("imported_unreviewed", day.festivalStatus)
+    fun readsAMonthlyFileWithFestivalLabels() {
+        val festivals = CalculatedPanchangaParser.parseFestivals(fixture("festivals.json"))
+        val month = CalculatedPanchangaParser.parseMonth(fixture("month_sringeri_2026-03.json"), festivals)
+        assertEquals(31, month.size)
+        assertEquals("2026-03-01", month.keys.first())
+        val ramanavami = month.getValue("2026-03-27")
+        assertEquals("ಶ್ರೀ ರಾಮನವಮಿ", ramanavami.festivalKn)
+        assertEquals("imported_unreviewed", ramanavami.festivalStatus)
+        assertNull(month.getValue("2026-03-28").festivalKn)
+        assertNull(month.getValue("2026-03-28").festivalStatus)
     }
 }
