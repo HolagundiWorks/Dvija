@@ -44,6 +44,25 @@ Source: panchangam.sringeri.net, dataset `2026_2027.json` (Unicode Kannada, 384 
 - **22 Mar karana:** assigned Vanija by owner decision (printed as ವಜ್ರ; the standard order requires Vanija).
 - **Still open:** 2027-04-07 (not in the digital data), the karana name on 25 Mar, and the meaning of `ವಿಷಂ` in the printed rows.
 
+## Update: sequence check
+
+Every tithi, nakshatra and yoga name was checked against the one before it in its cycle. A name may repeat only after a 60-ghati row, and a yoga may skip one step, because each row lists a single yoga. Ten names broke the order. Each correction was also checked against an independent Drik calculation (Panchanga API Engine, Lahiri, Sringeri coordinates); the anga in effect before each printed end time agrees with the corrected name. Ghati values were not changed.
+
+| Date | Field | Was | Now |
+|---|---|---|---|
+| 2026-03-31 | tithi (2nd) | ಚತುರ್ಥೀ chaturthi | ಚತುರ್ದಶೀ chaturdashi |
+| 2026-05-15 | tithi (2nd) | ಚತುರ್ಥೀ chaturthi | ಚತುರ್ದಶೀ chaturdashi |
+| 2026-08-15 | tithi | ತ್ರಯೋದಶೀ trayodashi | ತೃತೀಯಾ tritiya |
+| 2026-08-16 | tithi | ಚತುರ್ದಶೀ chaturdashi | ಚತುರ್ಥೀ chaturthi |
+| 2026-09-11 | nakshatra | ಮಘಾ magha | ಪೂರ್ವಫಲ್ಗುನೀ purva_phalguni |
+| 2026-05-01 | yoga | ಸಿದ್ಧಃ siddha | ಸಿದ್ಧಿಃ siddhi |
+| 2026-11-21 | yoga | ಸಿದ್ಧಃ siddha | ಸಿದ್ಧಿಃ siddhi |
+| 2027-04-02 | yoga | ಸಿದ್ಧಿಃ siddhi | ಸಿದ್ಧಃ siddha |
+| 2026-09-25 | yoga | ಶುಭಃ shubha | ಶೂಲಃ shula |
+| 2026-12-10 | yoga | ಶುಭಃ shubha | ಶೂಲಃ shula |
+
+Corrected items carry `name_source: "sequence_check"` and a `review_note` with the old value. The 11 Sep nakshatra had been filled from the digital data, and the yoga names were earlier reported to agree with it, so some of these errors may be in the publisher's digital data as well as in the decoding. All ten rows stay `review_required` until they are read against the printed page.
+
 ## Where the data is shown
 
 The Resources tab shows the bundled file one day at a time, in Kannada (the publisher's spelling, `name_kn`, `masa_kn`, `paksha_kn`), with its source and a review notice (owner decision). The year stays marked as not verified until it is checked against the printed panchanga.
