@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Madhva Dvija</string>
+    <string name="app_name">Dwija</string>
     <string name="nav_dashboard">Dashboard</string>
     <string name="nav_nityanushthana">Nityanushthana</string>
     <string name="nav_pathana">Pathana &amp; Japa</string>
@@ -15,7 +15,7 @@
     <string name="action_finish">Finish</string>
     <string name="action_edit">Edit</string>
     <string name="welcome_title">Welcome</string>
-    <string name="welcome_body">Madhva Dvija helps you keep a daily practice routine. It works offline on this device, with no login and no account. It tracks what you do. It does not decide your ritual procedure or your eligibility. Your Guru and your family tradition decide those.</string>
+    <string name="welcome_body">Dwija helps you keep a daily practice routine. It works offline on this device, with no login and no account. It tracks what you do. It does not decide your ritual procedure or your eligibility. Your Guru and your family tradition decide those.</string>
     <string name="ashrama_title">Choose your ashrama</string>
     <string name="ashrama_help">Choose the ashrama that applies to you. It changes suggested activities, not your spiritual eligibility. You can change it later in Settings.</string>
     <string name="ashrama_brahmachari">Brahmachari</string>
@@ -140,7 +140,7 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="settings_section_about">About and privacy</string>
-    <string name="settings_about_body">Madhva Dvija %1$s. Offline. No account, no analytics, no network use.</string>
+    <string name="settings_about_body">Dwija %1$s. Offline. No account, no analytics, no network use.</string>
     <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded.</string>
     <string name="settings_privacy_paddhati">The app tracks what you do. It does not prescribe procedure. Your Guru and tradition decide that.</string>
     <string name="progress_title">Progress</string>
@@ -162,7 +162,7 @@
     <string name="backup_import_confirm_body">The records on this device will be replaced by the backup file. This cannot be undone.</string>
     <string name="backup_import_confirm_action">Replace</string>
     <string name="backup_import_done">Backup restored.</string>
-    <string name="backup_import_failed">That file is not a valid Madhva Dvija backup for this profile. Nothing was changed.</string>
+    <string name="backup_import_failed">That file is not a valid Dwija backup for this profile. Nothing was changed.</string>
     <string name="widget_compact_label">Sandhyavandana streak</string>
     <string name="widget_wide_label">Sandhyavandana streak and today</string>
     <string name="widget_compact_description">Consecutive days with all three Sandhya sessions done. Private, not a ranking.</string>

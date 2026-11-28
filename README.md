@@ -1,4 +1,6 @@
-﻿# Madhva Dvija
+﻿# Dwija
+
+Formerly "Madhva Dvija". The display name is Dwija; the Gradle namespace, package (`com.hcworks.madhvadvija`) and application id (`in.hcworks.madhvadvija`) are unchanged so installed copies and backups keep working.
 
 Android app for a daily practice routine: Nityanushthana (Sandhyavandana, Deva Puja), Pathana and Japa, Stotra, Svadhyaya, Progress and a private streak.
 
