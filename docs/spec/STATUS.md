@@ -35,12 +35,12 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.1). This file says what is built,
 - **Unit tests:** 72 in `dvija/src/test` (backup codec 3, design tokens 1, activity catalogue 6, colour contrast 2, dashboard logic 12, japa targets 5, onboarding rules 9, panchanga display 3, panchanga year 9, practice rules 5, progress rules 7, reminder rules 3, streak history 7).
 - **Instrumented tests:** 7 in `dvija/src/androidTest` (records integrity 4, onboarding draft restore 2, schema baseline 1).
 - **Build (28 Nov 2026):** `:dvija:assembleDebug` succeeds and `:dvija:testDebugUnitTest` passes all 72 unit tests (Gradle 8.14.3, JDK 21, Android SDK 36, build tools 35.0.0). The build found two errors in code that had not been compiled before, both fixed: an unescaped apostrophe in a string resource and an unclosed comment in `PanchangaReader`.
-- **Not run since the rebrand:** the 7 instrumented tests and the device checks (no device or emulator in the working environment). Last run on the test phone: 21 Nov 2026, 7 instrumented tests passed.
+- **Instrumented tests (28 Nov 2026):** all 7 pass on an Android 11 (API 30) x86_64 emulator without hardware acceleration (records integrity 4, onboarding draft restore 2, schema baseline 1). They were run with `adb shell am instrument`, because Gradle's `connectedDebugAndroidTest` skipped the slow emulator ("Unknown API Level"). The app launches to the onboarding welcome screen with no crash. Not yet run on a physical device or on Android 13 and later.
 - **Device checks done earlier:** onboarding (both ashramas), dashboard, Nityanushthana, Pathana, Progress, Settings, theme switching, reminder timing, backup round trip, airplane mode, font scale 1.3.
 
 ## Open
 
-- **Device:** run `:dvija:connectedDebugAndroidTest`, and check the widgets, the japa presets and milestones, and the Kannada panchanga on a device.
+- **Device:** check the widgets, the japa presets and milestones, and the Kannada panchanga on a physical device; run the instrumented tests on Android 13 or later.
 - **Panchanga data:** karana name for 25 Mar 2026; the 7 Apr 2027 row (not in the publisher's digital data); the meaning of `ವಿಷಂ` in the printed rows; 21 rows where the printed clock and sunrise plus ghati differ by more than 3 minutes; redistribution permission from the Peetham before release.
 - **Kannada:** the panchanga field labels and two short phrases written for the screen need a native review; app strings in Kannada (`values-kn`) are not started.
 - **Content (owner):** verified paddhati references for ritual guides; Gayatri target confirmation (presets are optional); a reviewer to confirm the obligation classes of the household observances (placeholders in `HouseholdObservance`).
