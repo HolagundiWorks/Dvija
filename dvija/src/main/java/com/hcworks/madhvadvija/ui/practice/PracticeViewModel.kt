@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hcworks.madhvadvija.container.AppContainer
 import com.hcworks.madhvadvija.data.DailyActivityEntity
+import com.hcworks.madhvadvija.data.PracticeDatabase
 import com.hcworks.madhvadvija.data.SessionTotal
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
 import com.hcworks.madhvadvija.domain.ActivityState
@@ -38,9 +39,17 @@ data class PracticeState(
     val loaded: Boolean = false,
     val rows: List<PracticeRow> = emptyList(),
     val tracked: Set<String> = emptySet(),
-)
+    /** Lifetime count per japa practice (Gayatri and Nama separately), for the milestones. */
+    val lifetime: Map<String, Long> = emptyMap(),
+) {
+    /** Lifetime count for one japa practice; zero before the first count. */
+    fun lifetimeOf(activityId: String): Long = lifetime[activityId] ?: 0L
+}
 
 /** Today's practice for the Nityanushthana and Pathana screens. Changes go through PracticeRepository. */
+/** The two japa practices, counted separately. */
+private val JAPA_IDS = listOf("japa_gayatri", "japa_nama")
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class PracticeViewModel(
     private val container: AppContainer,
@@ -63,14 +72,25 @@ class PracticeViewModel(
                         today = day
                         container.profiles.refreshDay(day)
                         val tracked = container.profiles.enabledActivityIds()
-                        val goals = mapOf("japa_nama" to container.practice.goalFor("japa_nama"))
+                        val profileId = PracticeDatabase.PROFILE_ID
+                        val sessions = container.database.sessions()
+                        // Both japa goals, observed live, so a goal set in Settings shows here at once.
+                        val goals = container.database.profiles().observeProfileActivities(profileId).map { activities ->
+                            JAPA_IDS.associateWith { id -> activities.firstOrNull { it.activityDefinitionId == id }?.goal }
+                        }
+                        val lifetime = combine(
+                            sessions.observeLifetimeCount(profileId, "japa_gayatri"),
+                            sessions.observeLifetimeCount(profileId, "japa_nama"),
+                        ) { gayatri, nama -> mapOf("japa_gayatri" to gayatri, "japa_nama" to nama) }
                         emitAll(
                             combine(
                                 container.practice.observeDay(day),
                                 container.practice.observeTotals(),
                                 container.practice.observeDurationTotals(),
-                            ) { rows, totals, minutes ->
-                                build(rows, totals, minutes, tracked, goals)
+                                goals,
+                                lifetime,
+                            ) { rows, totals, minutes, goalMap, lifetimeMap ->
+                                build(rows, totals, minutes, tracked, goalMap).copy(lifetime = lifetimeMap)
                             },
                         )
                     }

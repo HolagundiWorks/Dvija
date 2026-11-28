@@ -1,4 +1,4 @@
-# Madhva Dvija: fresh start status (branch fresh-spec)
+# Madhva Dvija: fresh start status (branch claude/lucid-allen-8wj1cz)
 
 Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 2026-11-20:
 
@@ -40,16 +40,16 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Audit:** every toggle and count is a PracticeSession row (a correction is a negative count). The day's state changes in the same transaction.
 - **Goal:** a personal Nama Japa goal completes the row when reached. Gayatri has no goal until its target is confirmed (spec: configure).
 - **Checked:** unit tests (30 pass, including 3 practice rules). Device: Pratah marked done (persisted, dashboard updated, next item moved); Gayatri +108 shows 108; database holds the sessions.
-- **Not yet:** ritual detail with guides and verified references (M6); past-day corrections (only today is editable); Gayatri target and progress display; Svadhyaya and Stotra text or duration logs.
+- **Not yet:** ritual detail with guides and verified references (M6); past-day corrections (Progress screen only; see below); Gayatri target and progress display; Svadhyaya and Stotra text or duration logs.
 
 ## Settings, reminders and fixes batch (built; partly checked on device)
 
 - **Settings screen:** ashrama (with a confirmation dialog), the five activity switches, household switches (Grihastha only), Gayatri and Nama Japa goal fields, a reminders switch (asks for notification permission on Android 13+ only when turned on), theme (System, Light, Dark), and about and privacy text. Content is shown only after the profile is loaded, so a default state cannot be saved by mistake.
 - **Theme:** `MainActivity` reads the stored theme, so Light, Dark and System take effect.
 - **Reminders:** `ReminderScheduler` (6-hour `PeriodicWorkRequest`) and `ReminderWorker` (notifies when Sandhya sessions are still open today). Not yet checked on the device.
-- **EXCUSED:** `PracticeRepository.setExcused` writes a session; the streak treats it as neutral. The EXCUSED state label is shown. There is no screen to set it yet.
+- **EXCUSED:** `PracticeRepository.setExcused` writes a session; the streak treats it as neutral. The EXCUSED state label is shown. It is set from the Progress screen (Excuse, Remove excuse).
 - **Fixes:** the Grihastha profile's Settings showed "Not selected" for a moment at cold start (fixed by holding the content until loaded). The `EXCUSED` state is handled in both `when` expressions.
-- **Removed:** the stale `designsystem/` module (Views-era styles, unused by the app).
+- **Removed:** the Views-era styles in the old `designsystem/` module. A Compose `designsystem` module was created on 21 Nov (see `DESIGN_SYSTEM.md`).
 - **Checked:** `:dvija:assembleDebug` passes; `:dvija:testDebugUnitTest` passes (32 tests: onboarding rules 9, activity catalogue 6, colour contrast 2, dashboard logic 12, practice rules 3). Device (landscape, Samsung, serial R9ZN608PGKD): dashboard and Settings load with the saved Grihastha profile and its switches.
 - **Not checked on the device:** the ashrama change dialog and its effect on today's rows; toggle writes; reminders; theme switching; the goal fields.
 
@@ -133,7 +133,7 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 
 ## Pictograms and visual polish (21 Nov 2026, owner request)
 
-- **Pictograms:** Material Symbols Outlined (Apache 2.0), converted to vector drawables. Section titles use `SectionTitle` (`ui/components/Pictograms.kt`): Sandhya (wb_twilight), Deva Puja (temple_hindu), Gayatri (self_improvement), Nama Japa (spa), Svadhyaya (menu_book), Stotra (music_note), household (home), streak (local_fire_department), Settings sections, shortcuts, and the Resources empty state (library_books).
+- **Pictograms:** Material Symbols Outlined (Apache 2.0), converted to vector drawables. Section titles use `SectionTitle` (`designsystem/.../Pictogram.kt`): Sandhya (wb_twilight), Deva Puja (temple_hindu), Gayatri (self_improvement), Nama Japa (spa), Svadhyaya (menu_book), Stotra (music_note), household (home), streak (local_fire_department), Settings sections.
 - **Dashboard:** card titles carry pictograms; the Nama Japa card uses the short title "Nama Japa" so it does not break mid-word.
 - **Onboarding:** ashrama cards carry a person (Brahmachari) or home (Grihastha) pictogram. Compiled; not checked on the device (needs a data reset).
 - **Progress:** the "Days complete" summary has a calendar pictogram.
@@ -144,16 +144,16 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 
 - **Change:** the app UI moved from the board palette (burnt orange and ivory, decided 20 Nov) to an earth palette: light uses moss and sage, terracotta, clay, oat cream and espresso; dark uses espresso, sage, peach and sand. Roles are set in `ui/theme/Color.kt`.
 - **Contrast:** `ColorContractTest` (WCAG AA for the text pairs) passes in both themes.
-- **Not changed:** the launcher and notification artwork (`ic_brand_foreground`, `palette_tokens.xml`) still use the board colours. Decide whether to recolour the launcher icon to match.
+- **Not changed:** the launcher and notification artwork (`ic_brand_foreground`, `tokens_colors.xml`) still use the board colours. Decide whether to recolour the launcher icon to match.
 - **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device: dashboard renders in light and dark mode with the new palette.
 
 ## Size and corner standard (owner request, 21 Nov 2026)
 
-- **Scale** (`ui/theme/Dimens.kt`): icons beside text 20 dp; icons in buttons, bars and item actions 24 dp; touch target 48 dp; corner 8 dp.
+- **Scale** (`designsystem/.../Tokens.kt`): icons beside text 20 dp; icons in buttons, bars and item actions 24 dp; touch target 48 dp; corner 8 dp.
 - **Corners 8 dp:** text buttons (Button, OutlinedButton, TextButton), item icon buttons, cards, dashboard chips, text fields and dialogs. The theme shapes are 8 dp.
 - **Removed icons:** the dashboard current-period icon, the Progress days-complete icon, and the Resources empty-state icon.
 - **Left as the Material defaults:** the top bar settings button and the bottom bar indicator (Material 3 fixes their shapes), switches and radio buttons (circular by design), and the onboarding progress bar.
-- **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (47 pass). Device: dashboard and Settings show 8 dp corners on buttons and fields.
+- **Checked:** `:dvija:assembleDebug` and `:dvija:testDebugUnitTest` (48 pass, see DESIGN_SYSTEM.md section 8). Device: dashboard and Settings show 8 dp corners on buttons and fields.
 - **Not checked:** the item icon buttons' new 24 dp icon on the device; the dialogs' corners.
 
 ## Not done
@@ -163,12 +163,40 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **M6 Content:** reviewed references only (`ContentReference`). No procedure is shown anywhere yet. The Views-era bundled texts were removed on purpose.
 - **M7 Quality:** accessibility and TalkBack checks, font-scale tests (1.3), Kannada strings (`values-kn`, awaiting native review), migration tests, timezone handling, a check of the midnight change on the device.
 - **Cold start** shows a blank ivory frame for a few seconds on the test phone before the dashboard appears. Not yet investigated.
-- **Repository idempotency** is covered by design, not by an instrumented test yet.
+- **Repository idempotency** is covered by the instrumented test `RecordsIntegrityTest.repeatedFinish_...` (see above).
 
 ## Open decisions and notes
 
-- `designsystem/` was removed (owner decision: stale Views-era module). Compose tokens live in `dvija/`.
+- `designsystem/` is the Compose design-system module, created 21 Nov (see `DESIGN_SYSTEM.md`). The Views-era styles were removed.
 - `shared/core` (codec and catalogue models) is kept for the encrypted export in M7. Its Views-era classes need review.
 - AGENTS.md (MadhvaNidhi) still sets the old accent and portrait rule. This branch follows the spec and the owner's decisions above; AGENTS.md needs updating when the owner confirms.
 - Household observance classes in `HouseholdObservance` are placeholders until a reviewer confirms them.
 - The spec's `householdActivities: Set<String>` is modelled as `Set<HouseholdObservance>` (type-safe; same meaning).
+
+## Sandhyavandana streak: full history and home-screen widgets
+
+- **Streak fix:** the dashboard counted the streak only over the 7 days on screen, so it could never exceed 7. It now counts over all stored Sandhya rows (`data/SandhyaStreak.kt`, `DashboardLogic.streakFromHistory`, capped at 3650 days). The rule itself is unchanged: an open today does not break it, an excused day keeps it alive without adding to it, and a missed day or a day before the routine ends it.
+- **Widgets:** two home-screen widgets, `SandhyaStreakCompactWidget` (the streak number) and `SandhyaStreakWideWidget` (the number plus today's three Sandhya sessions). Both use `StreakSnapshotLoader`, the same data as the dashboard. Tapping either opens the app. Code is in `dvija/src/main/java/.../widget/`, layouts in `res/layout/widget_streak_*.xml`.
+- **Refresh:** a Room invalidation observer in `DvijaApp` refreshes the widgets after any write to the profile, activity, daily or session tables. `updatePeriodMillis` is 30 minutes, which covers the day change when the app is not used. The refresh calls `refreshDay`, as opening the app does, so a past PENDING row cannot be shown.
+- **Checked here:** the streak logic compiles and runs on the JVM with the bundled Kotlin compiler. `StreakHistoryTest` (7 tests) and `DashboardLogicTest` (12) pass. `NoRawValuesTest` passes with the new widget files. The XML is well-formed, and every widget ID, dimension, colour and string the code uses is defined.
+- **Not checked:** no Android SDK is installed in this environment, so the app, the widget Kotlin and the instrumented tests have not been compiled or run. Not checked on a device: the widgets' appearance, the refresh after a write, the day change, and the dark theme.
+
+## Sringeri Sharada Peetham panchanga 2026-27 (imported as a draft, not shown)
+
+- **Source:** `sringeri_panchanga_2026_27.json` supplied by the owner. Publisher Sringeri Sharada Peetham; samvatsara Paraabhava; method Surya Siddhanta; 385 days, 19 Mar 2026 to 7 Apr 2027.
+- **Status in the file:** `draft_extraction_requires_review`. Every row has `review_required: true`. Yoga and karana are provisional (numbers only, no names).
+- **Bundled:** `dvija/src/main/assets/panchanga/sringeri_panchanga_2026_27.json`. Only the structured fields are kept. The garbled legacy Kannada text and clock strings were dropped; `source_page` is kept for tracing back to the printed page.
+- **Known gaps (kept as nulls, not filled):** 3 days without a tithi, 1 day without yoga, 6 days without karana, 4 nakshatra entries without a name.
+- **Code:** `domain/Panchanga.kt` (types and `PanchangaRules.problems`: consecutive dates, weekday against the calendar, ghati and vighati ranges), `data/PanchangaReader.kt` (JSON via `org.json`), `PanchangaYearTest`.
+- **Shared list:** `PanchangaTraditions` has a Sringeri entry (`sringeri_sharada`). Its Kannada name and the publisher URL are not in the source; the URL is empty until confirmed.
+- **Not shown in the app.** The data is displayed only after its status is `verified`, which needs a check against the printed panchanga (spec sections 6 and 16).
+- **Checked:** the data's dates, weekdays and ranges pass the rules in Python. `PanchangaRules` and `PanchangaTraditionsTest` pass when compiled with the bundled Kotlin compiler (3 and 2 tests). `PanchangaYearTest` needs `org.json` and the Android build, so it has not been run.
+
+## Japa presets and milestones (owner list)
+
+- **Daily presets (optional):** 10 Dashaka, 28 Traditional Gayatri count, 32 Alternative traditional count, 54 Half mala, 108 One mala (Ashtottara Shata), 216, 324, 540 (two, three and five malas), 1,008 Sahasra Ashtaka, 1,080 Ten malas, and a custom count as prescribed by one's Guru. In Settings, each of Gayatri and Nama Japa has a chip row; tapping a chip sets the daily goal, tapping it again clears it. No goal is set by default (spec section 10).
+- **Lifetime milestones:** 1,008; 10,000 Dasha Sahasra; 25,000 Quarter lakh; 50,000 Half lakh; 1,00,000 Laksha; 2,00,000 Dvi Laksha; 5,00,000 Pancha Laksha; 10,00,000 Dasha Laksha; 24,00,000 Purashcharana count; 1,00,00,000 Koti Japa. The dashboard Gayatri and Nama cards show the daily goal, the last milestone reached and the next one with a progress bar. Totals are separate per practice; corrections (negative entries) count. The running count stays on the Japa screen (spec section 9).
+- **Code:** `domain/JapaTargets.kt` (presets, milestones, progress, Indian digit grouping), `ui/components/JapaLabels.kt`, `PracticeSessionDao.observeLifetimeCount`, Settings `GoalField`, Dashboard `JapaCard`.
+- **Checked here:** `JapaTargetsTest` (5 tests) passes with the bundled Kotlin compiler; `NoRawValuesTest` passes; every new string resource exists.
+- **Not checked:** the Android build and the screens on a device (no Android SDK here).
+- **Japa screen (added):** each japa card also shows the lifetime count, the last milestone reached and the next one with a progress bar (shared `JapaMilestoneProgress`, also used on the dashboard). The daily goal shows its preset name. Fixed: the Japa screen read only the Nama goal, once per day; it now observes both goals live.

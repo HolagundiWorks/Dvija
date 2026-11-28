@@ -8,4 +8,15 @@
     <dimen name="border_hairline">1dp</dimen>
     <dimen name="border_emphasis">2dp</dimen>
     <dimen name="brand_mark">108dp</dimen>
+
+    <!-- Home-screen streak widgets (XML only; the widgets are RemoteViews, not Compose). -->
+    <dimen name="widget_padding">12dp</dimen>
+    <dimen name="widget_gap">12dp</dimen>
+    <dimen name="widget_compact_min_width">110dp</dimen>
+    <dimen name="widget_compact_min_height">110dp</dimen>
+    <dimen name="widget_wide_min_width">250dp</dimen>
+    <dimen name="widget_wide_min_height">110dp</dimen>
+    <dimen name="widget_text_value">36sp</dimen>
+    <dimen name="widget_text_label">12sp</dimen>
+    <dimen name="widget_text_period">14sp</dimen>
 </resources>

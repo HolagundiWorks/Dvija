@@ -7,12 +7,13 @@ import org.junit.Test
 
 class PanchangaTraditionsTest {
     @Test
-    fun includesTwoMajorMathasAndAllEightUdupiMathas() {
-        assertEquals(10, PanchangaTraditions.all.size)
-        assertEquals(10, PanchangaTraditions.all.map { it.id }.distinct().size)
+    fun includesTwoMajorMathasAllEightUdupiMathasAndSringeri() {
+        assertEquals(11, PanchangaTraditions.all.size)
+        assertEquals(11, PanchangaTraditions.all.map { it.id }.distinct().size)
         assertTrue(PanchangaTraditions.all.any { it.id == PanchangaTraditions.SRS })
         assertTrue(PanchangaTraditions.all.any { it.id == PanchangaTraditions.UTTARADI })
         assertEquals(8, PanchangaTraditions.all.count { it.id.startsWith("udupi_") })
+        assertEquals(1, PanchangaTraditions.all.count { it.id == PanchangaTraditions.SRINGERI })
     }
 
     @Test

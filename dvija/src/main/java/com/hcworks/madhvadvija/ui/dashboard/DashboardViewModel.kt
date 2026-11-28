@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.hcworks.madhvadvija.container.AppContainer
 import com.hcworks.madhvadvija.data.DailyActivityEntity
 import com.hcworks.madhvadvija.data.PracticeDatabase
+import com.hcworks.madhvadvija.data.SandhyaStreak
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
@@ -16,6 +17,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapLatest
@@ -41,6 +43,11 @@ data class DashboardState(
     val todayItems: List<TodayItem> = emptyList(),
     val nextItem: TodayItem? = null,
     val trackedIds: Set<String> = emptySet(),
+    /** The user's own daily goals (optional) and lifetime totals, for the japa cards. Gayatri and Nama are separate. */
+    val gayatriGoal: Long? = null,
+    val namaGoal: Long? = null,
+    val gayatriTotal: Long = 0L,
+    val namaTotal: Long = 0L,
 )
 
 /**
@@ -70,10 +77,24 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
                         val tracked = container.profiles.enabledActivityIds()
                         val start = container.profiles.routineStartDate { DateKeys.of(it) }
                         val from = DashboardLogic.shiftDate(today, -6)
+                        val dailyActivities = container.database.dailyActivities()
+                        val sessions = container.database.sessions()
+                        val profileId = PracticeDatabase.PROFILE_ID
                         emitAll(
-                            container.database.dailyActivities()
-                                .observeRange(PracticeDatabase.PROFILE_ID, from, today)
-                                .map { rows -> build(rows, today, from, ashrama, period, tracked, start) },
+                            combine(
+                                dailyActivities.observeRange(profileId, from, today),
+                                dailyActivities.observeSandhya(profileId),
+                                container.database.profiles().observeProfileActivities(profileId),
+                                sessions.observeLifetimeCount(profileId, "japa_gayatri"),
+                                sessions.observeLifetimeCount(profileId, "japa_nama"),
+                            ) { rows, history, activities, gayatriTotal, namaTotal ->
+                                build(rows, history, today, from, ashrama, period, tracked, start).copy(
+                                    gayatriGoal = activities.firstOrNull { it.activityDefinitionId == "japa_gayatri" }?.goal,
+                                    namaGoal = activities.firstOrNull { it.activityDefinitionId == "japa_nama" }?.goal,
+                                    gayatriTotal = gayatriTotal,
+                                    namaTotal = namaTotal,
+                                )
+                            },
                         )
                     }
                 }
@@ -83,6 +104,7 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
 
     private fun build(
         rows: List<DailyActivityEntity>,
+        history: List<DailyActivityEntity>,
         today: String,
         from: String,
         ashrama: Ashrama?,
@@ -106,7 +128,6 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
             }
             WeekDay(date, state)
         }
-        val newestFirst = week.reversed().map { it.date to it.state }
         val todayRows = byDate[today].orEmpty()
         val items = todayRows
             .map { TodayItem(it.activityDefinitionId, RitualPeriod.valueOf(it.period), ActivityState.valueOf(it.state)) }
@@ -121,7 +142,7 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
             sandhyaEnabled = sandhyaOn,
             sandhyaPeriods = periodStates(today),
             week = week,
-            streak = if (sandhyaOn) DashboardLogic.streak(newestFirst, today) else 0,
+            streak = if (sandhyaOn) SandhyaStreak.count(history, today, start) else 0,
             todayItems = items,
             nextItem = remaining.firstOrNull(),
             trackedIds = tracked,

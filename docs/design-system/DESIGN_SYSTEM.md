@@ -1,6 +1,6 @@
 ﻿# Madhva Dvija design system
 
-Status: implemented on branch `fresh-spec` (21 Nov 2026). Owner direction: a separate design system for this app only,
+Status: implemented on branch `claude/lucid-allen-8wj1cz` (21 Nov 2026; called `fresh-spec` at the time). Owner direction: a separate design system for this app only,
 with every visual value taken from tokens.
 
 ## 1. Rules
@@ -103,7 +103,7 @@ Contrast: `ColorContractTest` checks WCAG AA (4.5:1) for 11 text pairs in each t
 
 Theme choice: `ThemeMode` is SYSTEM, LIGHT or DARK, stored in the profile and set in Settings.
 
-The launcher and notification artwork (`ic_brand_foreground`, `palette_tokens.xml`) still use the earlier board colours.
+The launcher and notification artwork (`ic_brand_foreground`, `tokens_colors.xml`) still use the earlier board colours.
 This is open (see section 9).
 
 ### 3.6 Typography
@@ -166,9 +166,20 @@ Icon drawables in `dvija/src/main/res/drawable/` (names keep the `ic_` prefix):
 | `ic_undo` | undo | Undo buttons |
 | `ic_event_busy` | event busy | Excuse button |
 | `ic_add` | add | Count and minute buttons |
-| `ic_done_all`, `ic_exposure_plus_1` | | Not used yet |
+| `ic_done_all`, `ic_exposure_plus_1`, `ic_edit` | | Not used yet |
 | `ic_library_books` | books | Settings: backup |
-| `ic_wb_sunny`, `ic_brand_foreground`, `ic_stat_madhva_dvija` | | Brand and notification artwork |
+| `ic_brand_foreground`, `ic_stat_madhva_dvija` | | Brand and notification artwork |
+
+### 3.8 Home-screen widgets
+
+The streak widgets (`dvija/.../widget/`) are RemoteViews, not Compose, so their values are XML tokens:
+
+- Dimensions: `widget_*` entries in `designsystem/src/main/res/values/tokens_dimens.xml`. They have no Kotlin
+  counterpart, because they are only used by the widget layouts.
+- Colours: `widget_*` entries in `tokens_colors.xml` (light) and `values-night/tokens_colors.xml` (dark). They are the
+  same hex values as the theme roles in `Color.kt`: surfaceContainer, onSurface, onSurfaceVariant and primary.
+- Corner radius: `@dimen/radius_corner`. Text uses the system font, not Baloo 2 (RemoteViews cannot use a variable font
+  on API 25).
 
 ## 4. Components
 

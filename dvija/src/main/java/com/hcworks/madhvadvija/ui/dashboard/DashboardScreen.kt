@@ -40,6 +40,8 @@ import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
+import com.hcworks.madhvadvija.ui.components.JapaMilestoneProgress
+import com.hcworks.madhvadvija.ui.components.japaGoalText
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import androidx.compose.foundation.layout.Box
 import com.hcworks.madhvadvija.designsystem.DvijaText
@@ -49,7 +51,7 @@ import java.util.Locale
 
 /**
  * Dashboard (spec section 9), portrait. Top to bottom: today's Sandhya periods; streak and the two Japa cards side
- * by side; the week as a list; today's remaining items; shortcuts in pairs, each with its pictogram.
+ * by side; the week as a list; today's remaining items.
  * Scrolls vertically; text is never shrunk.
  */
 @Composable
@@ -153,25 +155,32 @@ private fun Streak(state: DashboardState, modifier: Modifier) {
 
 @Composable
 private fun GayatriCard(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.activity_japa_gayatri, icon = R.drawable.ic_self_improvement) {
-        val tracked = "japa_gayatri" in state.trackedIds
-        DvijaText(
-            stringResource(if (tracked) R.string.dashboard_target_not_set else R.string.dashboard_not_tracked),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
+    JapaCard(R.string.activity_japa_gayatri, R.drawable.ic_self_improvement, "japa_gayatri", state.gayatriGoal, state.gayatriTotal, state, modifier)
 }
 
 @Composable
 private fun NamaJapaCard(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.dashboard_japa_nama_short, icon = R.drawable.ic_spa) {
-        val tracked = "japa_nama" in state.trackedIds
-        DvijaText(
-            stringResource(if (tracked) R.string.dashboard_target_not_set else R.string.dashboard_not_tracked),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    JapaCard(R.string.dashboard_japa_nama_short, R.drawable.ic_spa, "japa_nama", state.namaGoal, state.namaTotal, state, modifier)
+}
+
+/**
+ * One japa practice: the user's daily goal (optional) and the next lifetime milestone with its progress. The running
+ * count is shown on the Japa screen, not here (spec section 9).
+ */
+@Composable
+private fun JapaCard(title: Int, icon: Int, activityId: String, goal: Long?, total: Long, state: DashboardState, modifier: Modifier) {
+    DashCard(modifier, title = title, icon = icon) {
+        if (activityId !in state.trackedIds) {
+            DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            val goalText = japaGoalText(goal)
+            DvijaText(
+                if (goalText != null) stringResource(R.string.dashboard_japa_goal, goalText) else stringResource(R.string.dashboard_japa_no_goal),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Spacer(Modifier.height(Space.S6))
+            JapaMilestoneProgress(total, testTag = "milestone_$activityId")
+        }
     }
 }
 

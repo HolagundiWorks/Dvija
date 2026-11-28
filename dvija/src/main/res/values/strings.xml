@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Madhva Dvija</string>
+    <string name="app_name">Dwija</string>
     <string name="nav_dashboard">Dashboard</string>
     <string name="nav_nityanushthana">Nityanushthana</string>
     <string name="nav_pathana">Pathana &amp; Japa</string>
@@ -15,7 +15,7 @@
     <string name="action_finish">Finish</string>
     <string name="action_edit">Edit</string>
     <string name="welcome_title">Welcome</string>
-    <string name="welcome_body">Madhva Dvija helps you keep a daily practice routine. It works offline on this device, with no login and no account. It tracks what you do. It does not decide your ritual procedure or your eligibility. Your Guru and your family tradition decide those.</string>
+    <string name="welcome_body">Dwija helps you keep a daily practice routine. It works offline on this device, with no login and no account. It tracks what you do. It does not decide your ritual procedure or your eligibility. Your Guru and your family tradition decide those.</string>
     <string name="ashrama_title">Choose your ashrama</string>
     <string name="ashrama_help">Choose the ashrama that applies to you. It changes suggested activities, not your spiritual eligibility. You can change it later in Settings.</string>
     <string name="ashrama_brahmachari">Brahmachari</string>
@@ -85,7 +85,6 @@
     <string name="dashboard_streak">Streak</string>
     <string name="dashboard_streak_note">Your private consistency count. Not a ranking.</string>
     <string name="dashboard_days">days</string>
-    <string name="dashboard_target_not_set">No target set yet.</string>
     <string name="dashboard_not_tracked">Not tracked</string>
     <string name="dashboard_today">Today</string>
     <string name="dashboard_nothing_left">Nothing left for today</string>
@@ -109,7 +108,8 @@
     <string name="practice_notice_nityanushthana">Record what you have done today. Ritual steps are not shown here: they appear only from verified references.</string>
     <string name="practice_notice_pathana">Counts are your own records. Gayatri and Nama Japa are counted separately and never added together.</string>
     <string name="practice_count_today">Count today: %1$d</string>
-    <string name="practice_goal">Your goal: %1$d</string>
+    <string name="practice_goal_text">Your goal: %1$s</string>
+    <string name="practice_lifetime">Lifetime count: %1$s</string>
     <string name="practice_no_goal">No personal goal set.</string>
     <string name="practice_add_count">+%1$d</string>
     <string name="action_add_count">Add %1$d</string>
@@ -140,7 +140,7 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="settings_section_about">About and privacy</string>
-    <string name="settings_about_body">Madhva Dvija %1$s. Offline. No account, no analytics, no network use.</string>
+    <string name="settings_about_body">Dwija %1$s. Offline. No account, no analytics, no network use.</string>
     <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded.</string>
     <string name="settings_privacy_paddhati">The app tracks what you do. It does not prescribe procedure. Your Guru and tradition decide that.</string>
     <string name="progress_title">Progress</string>
@@ -162,6 +162,44 @@
     <string name="backup_import_confirm_body">The records on this device will be replaced by the backup file. This cannot be undone.</string>
     <string name="backup_import_confirm_action">Replace</string>
     <string name="backup_import_done">Backup restored.</string>
-    <string name="backup_import_failed">That file is not a valid Madhva Dvija backup for this profile. Nothing was changed.</string>
+    <string name="backup_import_failed">That file is not a valid Dwija backup for this profile. Nothing was changed.</string>
+    <string name="japa_preset_help">Optional. Choose a count, or enter your own as prescribed by your Guru. Tap a chosen count again to clear it.</string>
+    <string name="japa_preset_label">%1$s · %2$s</string>
+    <string name="japa_custom_goal">Custom count</string>
+    <string name="japa_preset_dashaka">Dashaka</string>
+    <string name="japa_preset_traditional_gayatri">Traditional Gayatri count</string>
+    <string name="japa_preset_alternative_traditional">Alternative traditional count</string>
+    <string name="japa_preset_half_mala">Half mala</string>
+    <string name="japa_preset_one_mala">One mala (Ashtottara Shata)</string>
+    <string name="japa_preset_two_malas">Two malas</string>
+    <string name="japa_preset_three_malas">Three malas</string>
+    <string name="japa_preset_five_malas">Five malas</string>
+    <string name="japa_preset_sahasra_ashtaka">Sahasra Ashtaka</string>
+    <string name="japa_preset_ten_malas">Ten malas</string>
+    <string name="japa_milestone_first">First milestone</string>
+    <string name="japa_milestone_dasha_sahasra">Dasha Sahasra</string>
+    <string name="japa_milestone_quarter_lakh">Quarter lakh</string>
+    <string name="japa_milestone_half_lakh">Half lakh</string>
+    <string name="japa_milestone_laksha">Laksha Japa</string>
+    <string name="japa_milestone_dvi_laksha">Dvi Laksha</string>
+    <string name="japa_milestone_pancha_laksha">Pancha Laksha</string>
+    <string name="japa_milestone_dasha_laksha">Dasha Laksha</string>
+    <string name="japa_milestone_purashcharana">Purashcharana count</string>
+    <string name="japa_milestone_koti">Koti Japa</string>
+    <string name="dashboard_japa_goal">Daily goal: %1$s</string>
+    <string name="dashboard_japa_no_goal">No daily goal set</string>
+    <string name="dashboard_japa_next">Next: %1$s (%2$s)</string>
+    <string name="dashboard_japa_reached">Reached: %1$s</string>
+    <string name="dashboard_japa_all_reached">All milestones reached</string>
+    <string name="widget_compact_label">Sandhyavandana streak</string>
+    <string name="widget_wide_label">Sandhyavandana streak and today</string>
+    <string name="widget_compact_description">Consecutive days with all three Sandhya sessions done. Private, not a ranking.</string>
+    <string name="widget_wide_description">Your Sandhyavandana streak, with today\'s three sessions.</string>
+    <string name="widget_streak_caption">Sandhyavandana streak</string>
+    <string name="widget_no_value">–</string>
+    <string name="widget_open_app">Open the app to finish setup</string>
+    <string name="widget_not_tracked">Sandhyavandana is not tracked</string>
+    <string name="widget_unavailable">Could not read the streak. Open the app.</string>
+    <string name="widget_period_status">%1$s: %2$s</string>
 
 </resources>

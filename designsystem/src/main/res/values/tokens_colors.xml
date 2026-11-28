@@ -7,4 +7,10 @@
     <color name="brand_ink">#211713</color>
     <color name="brand_launcher_background">@color/brand_burnt_orange</color>
     <color name="icon_fill">#FF000000</color>
+
+    <!-- Home-screen widgets: the light roles from Color.kt (surfaceContainer, onSurface, onSurfaceVariant, primary). -->
+    <color name="widget_surface">#F5EEE4</color>
+    <color name="widget_on_surface">#2B2420</color>
+    <color name="widget_on_surface_variant">#5F5248</color>
+    <color name="widget_primary">#4E6B3E</color>
 </resources>
