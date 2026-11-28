@@ -63,6 +63,22 @@ class PanchangaYearTest {
     }
 
     @Test
+    fun kannadaNamesUseThePublisherSpelling() {
+        assertEquals("ಶ್ರೀ ಶೃಂಗೇರಿ ಶ್ರೀ ಮಠೀಯ ಪಂಚಾಂಗ", year.publisherKn)
+        assertEquals("ಪರಾಭವನಾಮ ಸಂವತ್ಸರ", year.samvatsaraKn)
+        val march21 = year.days.single { it.date == "2026-03-21" }
+        assertEquals("ಚೈತ್ರಃ", march21.masaKn)
+        assertEquals("ಶುಕ್ಲಃ", march21.pakshaKn)
+        assertEquals("ತೃತೀಯಾ", march21.tithis.single().nameKn)
+        assertEquals("ಅಶ್ವಿನೀ", march21.nakshatras.single().nameKn)
+        assertEquals("ಐಂದ್ರಃ", march21.yoga?.nameKn)
+        assertEquals("ತೈತಿಲಃ", march21.karana?.nameKn)
+        // Every named span has a Kannada name.
+        val spans = year.days.flatMap { it.tithis + it.nakshatras + listOfNotNull(it.yoga, it.karana) }
+        assertTrue(spans.filter { it.name != null }.all { it.nameKn != null })
+    }
+
+    @Test
     fun weekdayCheckCatchesAWrongWeekday() {
         val first = year.days.first()
         val wrong = year.copy(days = listOf(first.copy(weekday = "Monday")))

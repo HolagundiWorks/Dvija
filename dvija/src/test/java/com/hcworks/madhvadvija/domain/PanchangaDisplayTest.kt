@@ -23,6 +23,12 @@ class PanchangaDisplayTest {
     }
 
     @Test
+    fun kannadaNameIsThePublisherSpelling() {
+        assertEquals("ತೃತೀಯಾ", PanchangaDisplay.nameKn(PanchangaSpan("tritiya", 48, 55, nameKn = "ತೃತೀಯಾ")))
+        assertNull(PanchangaDisplay.nameKn(PanchangaSpan(null, 52, 20)))
+    }
+
+    @Test
     fun dayForFindsTheRow() {
         val day = PanchangaDay("2026-03-21", "Saturday", "chaitra", "shukla", 29, emptyList(), emptyList(), null, null, true)
         val year = PanchangaYear("p", "s", "m", "draft", listOf(day))
