@@ -30,3 +30,15 @@ Bundled data: `dvija/src/main/assets/panchanga/sringeri_panchanga_2026_27.json` 
 - **Yoga names: applied to 381 rows.** The source labels form one clean 27-step cycle. It is anchored on 19 Mar 2026 (Shukla, which matches the printed row) and checked on 21 Mar 2026 (Aindra, which matches the printed row). 10 transitions do not follow the cycle, and 4 rows have no core label, so those names need review. Each yoga item has `name` and the file notes the source (`yoga_name_source`).
 - **Karana names: not set.** The movable karanas also form a 7-step cycle, but the two verified rows disagree about which label is which karana (20 Mar: Balava; 21 Mar: Taitila). The fixed karanas (Shakuni, Chatushpada, Naga, Kimstughna) are rare and noisy in the labels. Names need a visual reading of the rows.
 - **Gap rows: not filled.** 19 Mar karana is Naga in the printed row (0 ghati 34 vighati, matching the amavasya end). The other gaps need page reading: 21 Apr yoga and karana, karana on 16 Jun, 27 Oct, 24 Jan and 16 Mar, tithi on 17 Nov, 23 Feb and 7 Apr, and nakshatra names on 30 Apr, 12 May, 9 Jul and 11 Sep.
+
+## Update: cross-checked against the publisher's digital panchanga
+
+Source: panchangam.sringeri.net, dataset `2026_2027.json` (Unicode Kannada, 384 days, 19 Mar 2026 to 6 Apr 2027).
+
+- **Karana order confirmed.** The printed rows advance two karanas per day in the standard order (20 to 23 Mar: Balava, Taitila, Vanija, Bava). The decoded PDF labels agree with the digital karana names on all 352 days where both exist (0 disagreements).
+- **Karana names:** set on 382 days. 21 karana values were corrected: the earlier extraction had taken a yoga time (about 52-57 ghati) from the wrong column. 22 Mar and 25 Mar are left unnamed, because both sources print a yoga name in the karana field (22 Mar: ವಜ್ರ; the order implies Vanija).
+- **Yoga names:** confirmed. All 381 decoded names agree with the digital data, and 1 Feb and 8 Mar 2027 were filled from it.
+- **Gap rows filled from the digital data:** 19 Mar karana (Naga), 21 Apr yoga (Shobhana) and karana (Vishti), the karana on 16 Jun, 27 Oct, 24 Jan and 16 Mar, the tithi on 17 Nov (Ashtami) and 23 Feb (Tritiya), and the nakshatra names on 30 Apr, 12 May, 9 Jul and 11 Sep.
+- **Day offset rule confirmed by arithmetic.** Ghati count from sunrise (1 ghati = 24 min). Sunrise plus ghati reproduces the printed clock time within 3 minutes for 747 of 768 entries; `day_offset` is now computed this way for every entry. The 21 rows where printed and computed times differ keep both values (`clock_check`).
+- **Not used:** the digital data's end-time timestamps, which are 24 hours off on some rows.
+- **Still open:** 2027-04-07 (not in the digital data), the karana names on 22 and 25 Mar, and the meaning of `ವಿಷಂ` in the printed rows.

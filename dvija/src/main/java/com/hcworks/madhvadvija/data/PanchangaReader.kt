@@ -32,6 +32,8 @@ object PanchangaReader {
         yoga = span(o.optJSONObject("yoga")),
         karana = span(o.optJSONObject("karana")),
         reviewRequired = o.getBoolean("review_required"),
+        sunrise = o.opt("sunrise") as? String,
+        sunset = o.opt("sunset") as? String,
     )
 
     private fun spans(array: JSONArray): List<PanchangaSpan> =
@@ -44,6 +46,8 @@ object PanchangaReader {
             name = o.opt("name") as? String,
             ghati = o.getInt("ghati"),
             vighati = o.getInt("vighati"),
+            endTime = o.opt("end_time") as? String,
+            dayOffset = if (o.has("day_offset")) o.getInt("day_offset") else null,
         )
     }
 }

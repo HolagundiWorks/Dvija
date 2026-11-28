@@ -8,8 +8,19 @@ package com.hcworks.madhvadvija.domain
  * no unverified content).
  */
 
-/** A tithi, nakshatra, yoga or karana with the ghati and vighati values printed for it. [name] is null when the extraction did not read it. */
-data class PanchangaSpan(val name: String?, val ghati: Int, val vighati: Int)
+/**
+ * A tithi, nakshatra, yoga or karana with the ghati and vighati values printed for it. [name] is null when it could not
+ * be confirmed. Ghati count from sunrise: 1 ghati = 24 minutes, 1 vighati = 24 seconds (60 ghati = 24 hours).
+ * [endTime] is the clock time ("HH:mm", 24-hour) for tithi and nakshatra; [dayOffset] is 1 when that time falls after
+ * midnight, on the next civil date.
+ */
+data class PanchangaSpan(
+    val name: String?,
+    val ghati: Int,
+    val vighati: Int,
+    val endTime: String? = null,
+    val dayOffset: Int? = null,
+)
 
 data class PanchangaDay(
     /** Local date, "yyyy-MM-dd". */
@@ -24,6 +35,9 @@ data class PanchangaDay(
     val yoga: PanchangaSpan?,
     val karana: PanchangaSpan?,
     val reviewRequired: Boolean,
+    /** Sunrise and sunset ("HH:mm", IST) from the publisher's digital data; null where it has no row. */
+    val sunrise: String? = null,
+    val sunset: String? = null,
 )
 
 data class PanchangaYear(
@@ -70,6 +84,9 @@ object PanchangaRules {
             spans.forEach { span ->
                 if (span.ghati !in 0..MAX_GHATI || span.vighati !in 0..MAX_VIGHATI) {
                     found += "${day.date}: ghati ${span.ghati} or vighati ${span.vighati} out of range"
+                }
+                if (span.dayOffset != null && span.dayOffset !in 0..1) {
+                    found += "${day.date}: day offset ${span.dayOffset} out of range"
                 }
             }
         }
