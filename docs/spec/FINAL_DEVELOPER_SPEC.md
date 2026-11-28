@@ -17,7 +17,7 @@ Dwija (formerly Madhva Dvija) is a daily Nityanushthana companion for practition
 - 4dp base spacing; 8dp preferred increment. Minimum touch targets 48dp.
 - Material Symbols Outlined; no arbitrary third-party icon mixture.
 - Light, dark, system themes. Flat surfaces and restrained elevation.
-- All primary flows work offline, without telemetry or account registration.
+- All primary flows work offline, without telemetry or account registration. The one online feature is the calculated panchanga from the Panchanga API: it sends only a date and a chosen place, and the app works without it.
 
 ## 3. Brand and semantic tokens
 App UI: earth palette (moss, terracotta, clay and oat in light; sage, peach and sand in dark). Brand mark (launcher and notification artwork): burnt orange `#8C2F06`, amber `#F59E0B`, ivory `#FFF8E8`, ink `#211713`. Do not use amber behind small white text.
@@ -48,7 +48,7 @@ Five primary destinations:
 2. **Nityanushthana**: Pratah, Madhyahna, Sayam, Ratri; Sandhyavandana; Deva Puja; Nitya Achara; profile-appropriate Grihastha observances; reviewed guides.
 3. **Pathana & Japa**: Gayatri tracking, additional Nama Japa, Stotra, Svadhyaya, Parayana, eligible mantra/sukta references. Separate counters by practice.
 4. **Progress**: day/week/month history, completed/missed/pending/not-applicable statuses, streaks, milestones, corrections.
-5. **Resources**: verified paddhati references, glossary, pronunciation/audio, saved resources, source citations, and the panchanga reference (Sri Sringeri Sharada Peetham, in Kannada, with its source and review status).
+5. **Resources**: verified paddhati references, glossary, pronunciation/audio, saved resources, source citations, and the panchanga reference: the Sri Sringeri Sharada Peetham panchanga (bundled, in Kannada, with its source and review status) and the calculated Drigganita panchanga from the Panchanga API for a place chosen in Settings, labelled separately and never mixed with the Sringeri values.
 
 Settings from top app bar: Ashrama, paddhati, activities, targets, reminders, language, font size, theme, backup/export/import, about, privacy. Use Material 3 NavigationBar or NavigationRail as layout warrants. Child categories use Material 3 TabRow with seamless indicator, not bordered individual tabs.
 
@@ -181,5 +181,5 @@ All acceptance tests pass; no cloud requirement; no invented ritual content; use
 - Dashboard: portrait stack; japa cards show goal and milestone; streak over the full history; home-screen widgets (section 9).
 - States: EXCUSED added, set only by the user (sections 9 and 12).
 - Japa: optional daily presets and lifetime milestones (section 10).
-- Resources: the Sringeri Sharada Peetham panchanga in Kannada (section 4).
+- Resources: the Sringeri Sharada Peetham panchanga in Kannada, and the calculated panchanga from the Panchanga API for a chosen place (sections 2 and 4).
 - Modules: `dvija` and `designsystem`; manual dependency injection (section 13).

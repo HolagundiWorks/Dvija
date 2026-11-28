@@ -170,10 +170,13 @@ The home-screen widgets use the system font (RemoteViews cannot use the variable
 - **Pathana and Japa:** Gayatri and Nama Japa cards with today's count, goal, +1/+10/+108, Mark complete, lifetime count and
   milestones; Svadhyaya and Stotra cards with minutes logged, +5/+10/+15 and completion.
 - **Progress:** "Days complete: X of 30", then 30 day cards, newest first, with three period cells each.
-- **Resources:** the panchanga card in Kannada (title and samvatsara, review notice, the date in Kannada, previous/today/next,
-  then masa, paksha, tithi, nakshatra, yoga, karana, sunrise and sunset); then the empty state for ritual references.
+- **Resources:** the date in Kannada with previous/today/next; the Sringeri panchanga card (ಶೃಂಗೇರಿ ಪಂಚಾಂಗ: source, review
+  notice, masa, paksha, tithi, nakshatra, yoga, karana, sunrise, sunset); the calculated panchanga card (ದೃಗ್ಗಣಿತ ಪಂಚಾಂಗ:
+  source line with the place, then paksha and the day's segments, sunrise, sunset and festival, or its not-set-up,
+  loading or retry state); then the empty state for ritual references.
 - **Settings:** Ashrama, Daily activities, household switches (Grihastha only), Personal goals (preset chips and custom
-  count for Gayatri and Nama Japa), Reminders, Theme, Backup, About and privacy.
+  count for Gayatri and Nama Japa), Reminders, Theme, Panchanga place (radio list), Backup, About and privacy. Radio rows
+  are selectable as a whole (`selectable`, radio role).
 - **Onboarding:** seven steps; Back (outlined), Skip (text), Continue or Finish (filled); buttons 48 dp high, 8 dp corners.
 - **Shell:** top bar with the screen title and settings icon; bottom bar with five items and short labels.
 - **Widgets:** compact (streak number and caption) and wide (streak plus today's three Sandhya sessions), on the widget

@@ -13,6 +13,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -43,6 +44,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -52,6 +54,7 @@ import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.HouseholdObservance
 import com.hcworks.madhvadvija.domain.JapaPreset
+import com.hcworks.madhvadvija.domain.PanchangaPlaces
 import com.hcworks.madhvadvija.domain.JapaTargets
 import com.hcworks.madhvadvija.ui.components.presetNameRes
 import com.hcworks.madhvadvija.designsystem.SectionTitle
@@ -163,9 +166,27 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
 
         Section(R.string.settings_section_theme) {
             listOf("system" to R.string.theme_system, "light" to R.string.theme_light, "dark" to R.string.theme_dark).forEach { (value, label) ->
-                Row(Modifier.fillMaxWidth().height(Size.TouchTarget), verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(selected = state.theme == value, onClick = { viewModel.setTheme(value) })
+                Row(
+                    Modifier.fillMaxWidth().height(Size.TouchTarget)
+                        .selectable(selected = state.theme == value, role = Role.RadioButton, onClick = { viewModel.setTheme(value) }),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = state.theme == value, onClick = null)
                     DvijaText(stringResource(label))
+                }
+            }
+        }
+
+        Section(R.string.settings_section_panchanga) {
+            DvijaText(stringResource(R.string.settings_panchanga_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            PanchangaPlaces.ALL.forEach { place ->
+                Row(
+                    Modifier.fillMaxWidth().height(Size.TouchTarget).testTag("place_${place.id}")
+                        .selectable(selected = state.panchangaPlaceId == place.id, role = Role.RadioButton, onClick = { viewModel.setPanchangaPlace(place.id) }),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = state.panchangaPlaceId == place.id, onClick = null)
+                    DvijaText(place.nameEn)
                 }
             }
         }
@@ -253,6 +274,7 @@ private fun sectionIcon(title: Int): Int = when (title) {
     R.string.settings_section_goals -> R.drawable.ic_self_improvement
     R.string.settings_section_reminders -> R.drawable.ic_schedule
     R.string.settings_section_theme -> R.drawable.ic_wb_sunny
+    R.string.settings_section_panchanga -> R.drawable.ic_today
     R.string.settings_section_data -> R.drawable.ic_library_books
     else -> R.drawable.ic_menu_book
 }

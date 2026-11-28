@@ -15,7 +15,7 @@
     <string name="action_finish">Finish</string>
     <string name="action_edit">Edit</string>
     <string name="welcome_title">Welcome</string>
-    <string name="welcome_body">Dwija helps you keep a daily practice routine. It works offline on this device, with no login and no account. It tracks what you do. It does not decide your ritual procedure or your eligibility. Your Guru and your family tradition decide those.</string>
+    <string name="welcome_body">Dwija helps you keep a daily practice routine. Your records stay on this device, with no login and no account. It tracks what you do. It does not decide your ritual procedure or your eligibility. Your Guru and your family tradition decide those.</string>
     <string name="ashrama_title">Choose your ashrama</string>
     <string name="ashrama_help">Choose the ashrama that applies to you. It changes suggested activities, not your spiritual eligibility. You can change it later in Settings.</string>
     <string name="ashrama_brahmachari">Brahmachari</string>
@@ -133,8 +133,8 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="settings_section_about">About and privacy</string>
-    <string name="settings_about_body">Dwija %1$s. Offline. No account, no analytics, no network use.</string>
-    <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded.</string>
+    <string name="settings_about_body">Dwija %1$s. Your records stay on this device. No account, no analytics.</string>
+    <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded. The calculated panchanga sends only the date and the chosen place to the Panchanga API.</string>
     <string name="settings_privacy_paddhati">The app tracks what you do. It does not prescribe procedure. Your Guru and tradition decide that.</string>
     <string name="resources_empty_title">No verified references yet</string>
     <string name="resources_empty_body">Resources appear here only once their source is verified. Until then nothing is shown, so no procedure is guessed.</string>
@@ -183,7 +183,7 @@
     <string name="dashboard_japa_reached">Reached: %1$s</string>
     <string name="dashboard_japa_all_reached">All milestones reached</string>
     <!-- Panchanga in Kannada. Names come from the publisher's digital panchanga; these labels need a native review. -->
-    <string name="panchanga_kn_title">ಪಂಚಾಂಗ</string>
+    <string name="panchanga_kn_title">ಶೃಂಗೇರಿ ಪಂಚಾಂಗ</string>
     <string name="panchanga_kn_source">%1$s · %2$s</string>
     <string name="panchanga_kn_masa">ಮಾಸ</string>
     <string name="panchanga_kn_paksha">ಪಕ್ಷ</string>
@@ -198,6 +198,17 @@
     <string name="panchanga_kn_until_ghati">%1$s %2$s ಘಳಿಗೆ</string>
     <string name="panchanga_kn_name_unconfirmed">ಹೆಸರು ದೃಢಪಟ್ಟಿಲ್ಲ</string>
     <string name="panchanga_kn_not_available">ಲಭ್ಯವಿಲ್ಲ</string>
+    <string name="panchanga_kn_vishesha">ವಿಶೇಷ</string>
+    <string name="panchanga_kn_continues">%1$s (ಮುಂದಿನ ಸೂರ್ಯೋದಯದ ನಂತರವೂ)</string>
+    <string name="panchanga_calc_title">ದೃಗ್ಗಣಿತ ಪಂಚಾಂಗ</string>
+    <string name="panchanga_calc_source">Calculated by the Panchanga API for %1$s (Drigganita, Lahiri ayanamsha). Not reviewed; follow your Guru and tradition.</string>
+    <string name="panchanga_calc_off">The online calculated panchanga is not set up in this build.</string>
+    <string name="panchanga_calc_loading">Loading the calculated panchanga…</string>
+    <string name="panchanga_calc_failed">Could not reach the Panchanga API. Check the connection.</string>
+    <string name="panchanga_calc_retry">Try again</string>
+    <string name="panchanga_calc_festival_note">Festival from the Panchanga API list (imported from Madhva Nidhi; not reviewed).</string>
+    <string name="settings_section_panchanga">Panchanga place</string>
+    <string name="settings_panchanga_help">The calculated panchanga is worked out for this place. Only the date and the place are sent to the Panchanga API; your records are not.</string>
     <string name="panchanga_review_notice">Calendar data from the Sringeri panchanga, cross-checked against the Peetham\'s digital edition. Review is still in progress. Follow your Guru and tradition.</string>
     <string name="panchanga_load_failed">The panchanga could not be loaded.</string>
     <string name="panchanga_no_data">No panchanga for this date. Available from %1$s to %2$s.</string>

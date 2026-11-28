@@ -10,6 +10,7 @@ import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.DateKeys
 import com.hcworks.madhvadvija.domain.HouseholdObservance
+import com.hcworks.madhvadvija.domain.PanchangaPlaces
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,6 +26,8 @@ data class SettingsState(
     val namaGoal: Long? = null,
     val reminders: Boolean = false,
     val theme: String = "system",
+    /** The place the calculated panchanga is worked out for. */
+    val panchangaPlaceId: String = PanchangaPlaces.DEFAULT.id,
 )
 
 /** Settings (spec section 4). Each change goes through SettingsRepository, so history is kept. */
@@ -38,7 +41,8 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
             combine(
                 container.database.profiles().observeProfile(PracticeDatabase.PROFILE_ID),
                 container.database.profiles().observeProfileActivities(PracticeDatabase.PROFILE_ID),
-            ) { profile, activities ->
+                container.panchangaSettings.place,
+            ) { profile, activities, place ->
                 val byId = activities.associateBy { it.activityDefinitionId }
                 fun on(id: String) = byId[id]?.enabled == true
                 SettingsState(
@@ -56,6 +60,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                     namaGoal = byId["japa_nama"]?.goal,
                     reminders = byId["sandhya"]?.reminderConfig != null,
                     theme = profile?.theme ?: "system",
+                    panchangaPlaceId = place.id,
                 )
             }.collect { _state.value = it }
         }
@@ -109,5 +114,9 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
             container.reminders.apply(snapshot.profileActivities.any { it.activityDefinitionId == "sandhya" && it.reminderConfig != null })
             true
         }.getOrElse { false }
+    }
+
+    fun setPanchangaPlace(id: String) {
+        viewModelScope.launch { container.panchangaSettings.setPlace(id) }
     }
 }
