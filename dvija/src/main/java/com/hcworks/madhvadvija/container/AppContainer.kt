@@ -2,6 +2,7 @@ package com.hcworks.madhvadvija.container
 
 import android.content.Context
 import com.hcworks.madhvadvija.data.OnboardingDraftStore
+import com.hcworks.madhvadvija.data.PanchangaRepository
 import com.hcworks.madhvadvija.data.PracticeRepository
 import com.hcworks.madhvadvija.data.PracticeDatabase
 import com.hcworks.madhvadvija.data.ProfileRepository
@@ -16,4 +17,5 @@ class AppContainer(context: Context) {
     val practice: PracticeRepository = PracticeRepository(database)
     val settings: SettingsRepository = SettingsRepository(database, profiles)
     val reminders: ReminderScheduler = ReminderScheduler(context.applicationContext)
+    val panchanga: PanchangaRepository = PanchangaRepository(context.applicationContext)
 }

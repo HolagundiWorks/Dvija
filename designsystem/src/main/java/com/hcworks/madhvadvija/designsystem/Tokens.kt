@@ -50,6 +50,9 @@ object Border {
 object Grid {
     /** Equal share of a row (weight). */
     const val Equal = 1f
+
+    /** Twice an equal share, for a value column beside a label. */
+    const val Wide = 2f
 }
 
 /** Text line limits. */

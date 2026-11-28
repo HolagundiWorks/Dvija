@@ -69,6 +69,7 @@ XML equivalents (`designsystem/src/main/res/values/tokens_dimens.xml`): `icon_in
 | Token | Value | Used for |
 | --- | --- | --- |
 | `Grid.Equal` | 1 (weight) | Equal share of a row in a card or a row of cells |
+| `Grid.Wide` | 2 (weight) | Value column beside a label (panchanga fields) |
 | `Lines.Single` | 1 | Single-line labels (`maxLines`) |
 
 ### 3.4b Domain values used by the UI

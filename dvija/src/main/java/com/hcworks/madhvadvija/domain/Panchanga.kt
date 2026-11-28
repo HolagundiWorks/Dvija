@@ -3,9 +3,9 @@ package com.hcworks.madhvadvija.domain
 /**
  * Panchanga data for one publisher and one samvatsara. Pure Kotlin.
  *
- * The bundled Sringeri file is a draft extraction: every row has reviewRequired = true and the year's status is not
- * "verified". The app does not show these values to the user until the status is "verified" (spec sections 6 and 16:
- * no unverified content).
+ * The bundled Sringeri file is cross-checked but not yet marked "verified": every row has reviewRequired = true. By the
+ * owner's decision, the Resources screen shows it as calendar data with its source and review status. It contains no
+ * procedure or mantra (spec sections 6 and 16).
  */
 
 /**
@@ -20,7 +20,10 @@ data class PanchangaSpan(
     val vighati: Int,
     val endTime: String? = null,
     val dayOffset: Int? = null,
-)
+) {
+    /** True when the end time falls after midnight, on the next civil date. */
+    val isNextDay: Boolean get() = dayOffset == 1
+}
 
 data class PanchangaDay(
     /** Local date, "yyyy-MM-dd". */
