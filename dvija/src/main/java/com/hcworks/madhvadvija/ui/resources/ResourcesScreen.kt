@@ -146,6 +146,7 @@ private fun ghatiSpan(span: PanchangaSpan?): String {
     return stringResource(R.string.panchanga_kn_until_ghati, name, PanchangaDisplay.ghati(span))
 }
 
+/** A label and its value, aligned on the first text baseline so Kannada labels and Latin times line up. */
 @Composable
 private fun Field(label: Int, value: String) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S12)) {
@@ -153,8 +154,8 @@ private fun Field(label: Int, value: String) {
             stringResource(label),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.weight(Grid.Equal),
+            modifier = Modifier.weight(Grid.Equal).alignByBaseline(),
         )
-        DvijaText(value, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(Grid.Wide))
+        DvijaText(value, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(Grid.Wide).alignByBaseline())
     }
 }
