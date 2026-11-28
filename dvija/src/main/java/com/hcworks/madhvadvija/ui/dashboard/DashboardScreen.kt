@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,10 +37,13 @@ import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
+import com.hcworks.madhvadvija.domain.JapaTargets
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
+import com.hcworks.madhvadvija.ui.components.milestoneNameRes
+import com.hcworks.madhvadvija.ui.components.presetNameRes
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import androidx.compose.foundation.layout.Box
 import com.hcworks.madhvadvija.designsystem.DvijaText
@@ -153,25 +157,60 @@ private fun Streak(state: DashboardState, modifier: Modifier) {
 
 @Composable
 private fun GayatriCard(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.activity_japa_gayatri, icon = R.drawable.ic_self_improvement) {
-        val tracked = "japa_gayatri" in state.trackedIds
-        DvijaText(
-            stringResource(if (tracked) R.string.dashboard_target_not_set else R.string.dashboard_not_tracked),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
+    JapaCard(R.string.activity_japa_gayatri, R.drawable.ic_self_improvement, "japa_gayatri", state.gayatriGoal, state.gayatriTotal, state, modifier)
 }
 
 @Composable
 private fun NamaJapaCard(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.dashboard_japa_nama_short, icon = R.drawable.ic_spa) {
-        val tracked = "japa_nama" in state.trackedIds
-        DvijaText(
-            stringResource(if (tracked) R.string.dashboard_target_not_set else R.string.dashboard_not_tracked),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+    JapaCard(R.string.dashboard_japa_nama_short, R.drawable.ic_spa, "japa_nama", state.namaGoal, state.namaTotal, state, modifier)
+}
+
+/**
+ * One japa practice: the user's daily goal (optional) and the next lifetime milestone with its progress. The running
+ * count is shown on the Japa screen, not here (spec section 9).
+ */
+@Composable
+private fun JapaCard(title: Int, icon: Int, activityId: String, goal: Long?, total: Long, state: DashboardState, modifier: Modifier) {
+    DashCard(modifier, title = title, icon = icon) {
+        if (activityId !in state.trackedIds) {
+            DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            val goalText = goal?.let { count ->
+                val preset = JapaTargets.presetFor(count)
+                if (preset != null) {
+                    stringResource(R.string.japa_preset_label, JapaTargets.indianGrouping(count), stringResource(presetNameRes(preset)))
+                } else {
+                    JapaTargets.indianGrouping(count)
+                }
+            }
+            DvijaText(
+                if (goalText != null) stringResource(R.string.dashboard_japa_goal, goalText) else stringResource(R.string.dashboard_japa_no_goal),
+                style = MaterialTheme.typography.bodySmall,
+            )
+            Spacer(Modifier.height(Space.S6))
+            JapaTargets.highestReached(total)?.let { reached ->
+                DvijaText(
+                    stringResource(R.string.dashboard_japa_reached, stringResource(milestoneNameRes(reached))),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            val next = JapaTargets.next(total)
+            if (next != null) {
+                DvijaText(
+                    stringResource(R.string.dashboard_japa_next, stringResource(milestoneNameRes(next)), JapaTargets.indianGrouping(next.count)),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(Space.S4))
+                LinearProgressIndicator(
+                    progress = { JapaTargets.progressToNext(total) },
+                    modifier = Modifier.fillMaxWidth().testTag("milestone_$activityId"),
+                )
+            } else {
+                DvijaText(stringResource(R.string.dashboard_japa_all_reached), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            }
+        }
     }
 }
 

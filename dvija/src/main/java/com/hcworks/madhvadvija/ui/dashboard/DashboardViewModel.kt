@@ -43,6 +43,11 @@ data class DashboardState(
     val todayItems: List<TodayItem> = emptyList(),
     val nextItem: TodayItem? = null,
     val trackedIds: Set<String> = emptySet(),
+    /** The user's own daily goals (optional) and lifetime totals, for the japa cards. Gayatri and Nama are separate. */
+    val gayatriGoal: Long? = null,
+    val namaGoal: Long? = null,
+    val gayatriTotal: Long = 0L,
+    val namaTotal: Long = 0L,
 )
 
 /**
@@ -73,11 +78,23 @@ class DashboardViewModel(private val container: AppContainer) : ViewModel() {
                         val start = container.profiles.routineStartDate { DateKeys.of(it) }
                         val from = DashboardLogic.shiftDate(today, -6)
                         val dailyActivities = container.database.dailyActivities()
+                        val sessions = container.database.sessions()
+                        val profileId = PracticeDatabase.PROFILE_ID
                         emitAll(
                             combine(
-                                dailyActivities.observeRange(PracticeDatabase.PROFILE_ID, from, today),
-                                dailyActivities.observeSandhya(PracticeDatabase.PROFILE_ID),
-                            ) { rows, history -> build(rows, history, today, from, ashrama, period, tracked, start) },
+                                dailyActivities.observeRange(profileId, from, today),
+                                dailyActivities.observeSandhya(profileId),
+                                container.database.profiles().observeProfileActivities(profileId),
+                                sessions.observeLifetimeCount(profileId, "japa_gayatri"),
+                                sessions.observeLifetimeCount(profileId, "japa_nama"),
+                            ) { rows, history, activities, gayatriTotal, namaTotal ->
+                                build(rows, history, today, from, ashrama, period, tracked, start).copy(
+                                    gayatriGoal = activities.firstOrNull { it.activityDefinitionId == "japa_gayatri" }?.goal,
+                                    namaGoal = activities.firstOrNull { it.activityDefinitionId == "japa_nama" }?.goal,
+                                    gayatriTotal = gayatriTotal,
+                                    namaTotal = namaTotal,
+                                )
+                            },
                         )
                     }
                 }

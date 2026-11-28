@@ -191,3 +191,11 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Shared list:** `PanchangaTraditions` has a Sringeri entry (`sringeri_sharada`). Its Kannada name and the publisher URL are not in the source; the URL is empty until confirmed.
 - **Not shown in the app.** The data is displayed only after its status is `verified`, which needs a check against the printed panchanga (spec sections 6 and 16).
 - **Checked:** the data's dates, weekdays and ranges pass the rules in Python. `PanchangaRules` and `PanchangaTraditionsTest` pass when compiled with the bundled Kotlin compiler (3 and 2 tests). `PanchangaYearTest` needs `org.json` and the Android build, so it has not been run.
+
+## Japa presets and milestones (owner list)
+
+- **Daily presets (optional):** 10 Dashaka, 28 Traditional Gayatri count, 32 Alternative traditional count, 54 Half mala, 108 One mala (Ashtottara Shata), 216, 324, 540 (two, three and five malas), 1,008 Sahasra Ashtaka, 1,080 Ten malas, and a custom count as prescribed by one's Guru. In Settings, each of Gayatri and Nama Japa has a chip row; tapping a chip sets the daily goal, tapping it again clears it. No goal is set by default (spec section 10).
+- **Lifetime milestones:** 1,008; 10,000 Dasha Sahasra; 25,000 Quarter lakh; 50,000 Half lakh; 1,00,000 Laksha; 2,00,000 Dvi Laksha; 5,00,000 Pancha Laksha; 10,00,000 Dasha Laksha; 24,00,000 Purashcharana count; 1,00,00,000 Koti Japa. The dashboard Gayatri and Nama cards show the daily goal, the last milestone reached and the next one with a progress bar. Totals are separate per practice; corrections (negative entries) count. The running count stays on the Japa screen (spec section 9).
+- **Code:** `domain/JapaTargets.kt` (presets, milestones, progress, Indian digit grouping), `ui/components/JapaLabels.kt`, `PracticeSessionDao.observeLifetimeCount`, Settings `GoalField`, Dashboard `JapaCard`.
+- **Checked here:** `JapaTargetsTest` (5 tests) passes with the bundled Kotlin compiler; `NoRawValuesTest` passes; every new string resource exists.
+- **Not checked:** the Android build and the screens on a device (no Android SDK here).

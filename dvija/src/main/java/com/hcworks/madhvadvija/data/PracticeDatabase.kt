@@ -141,6 +141,10 @@ interface PracticeSessionDao {
     @Query("SELECT dailyActivityId AS dailyActivityId, SUM(count) AS total FROM practice_session WHERE dailyActivityId IS NOT NULL GROUP BY dailyActivityId")
     fun observeTotals(): Flow<List<SessionTotal>>
 
+    /** Lifetime count for one japa practice. Corrections are negative entries, so the sum is the true total. */
+    @Query("SELECT COALESCE(SUM(s.count), 0) FROM practice_session s INNER JOIN daily_activity d ON s.dailyActivityId = d.id WHERE d.profileId = :profileId AND s.practiceType = :practiceType")
+    fun observeLifetimeCount(profileId: Long, practiceType: String): Flow<Long>
+
     /** Logged minutes per daily row, as seconds in the database (Svadhyaya and Stotra durations). */
     @Query("SELECT dailyActivityId AS dailyActivityId, SUM(durationSeconds) AS total FROM practice_session WHERE dailyActivityId IS NOT NULL AND durationSeconds IS NOT NULL GROUP BY dailyActivityId")
     fun observeDurationTotals(): Flow<List<SessionTotal>>

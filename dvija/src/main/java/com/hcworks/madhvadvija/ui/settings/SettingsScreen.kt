@@ -14,6 +14,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,6 +24,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -47,6 +51,9 @@ import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.HouseholdObservance
+import com.hcworks.madhvadvija.domain.JapaPreset
+import com.hcworks.madhvadvija.domain.JapaTargets
+import com.hcworks.madhvadvija.ui.components.presetNameRes
 import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.designsystem.DvijaText
 import androidx.compose.runtime.rememberCoroutineScope
@@ -141,6 +148,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
 
         Section(R.string.settings_section_goals) {
             DvijaText(stringResource(R.string.settings_goal_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            DvijaText(stringResource(R.string.japa_preset_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             GoalField(R.string.settings_gayatri_goal, state.gayatriGoal, "japa_gayatri", viewModel)
             GoalField(R.string.settings_nama_goal, state.namaGoal, "japa_nama", viewModel)
         }
@@ -261,17 +269,41 @@ private fun Toggle(label: Int, checked: Boolean, testTag: String, onChange: (Boo
     }
 }
 
+/** A daily japa goal: optional preset counts, and a field for a custom count. Tapping the chosen preset clears it. */
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun GoalField(label: Int, goal: Long?, activityId: String, viewModel: SettingsViewModel) {
-    OutlinedTextField(
-        value = goal?.toString().orEmpty(),
-        onValueChange = { text -> viewModel.setGoal(activityId, text.filter(Char::isDigit).toLongOrNull()) },
-        label = { DvijaText(stringResource(label)) },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        singleLine = true,
-        shape = Radius.Shape,
-        modifier = Modifier.fillMaxWidth().testTag("goal_$activityId"),
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(Space.S8)) {
+        DvijaText(stringResource(label), style = MaterialTheme.typography.titleSmall)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(Space.S8),
+            verticalArrangement = Arrangement.spacedBy(Space.S4),
+        ) {
+            JapaPreset.entries.forEach { preset ->
+                val selected = goal == preset.count
+                FilterChip(
+                    selected = selected,
+                    onClick = { viewModel.setGoal(activityId, if (selected) null else preset.count) },
+                    label = {
+                        DvijaText(
+                            stringResource(R.string.japa_preset_label, JapaTargets.indianGrouping(preset.count), stringResource(presetNameRes(preset))),
+                        )
+                    },
+                    shape = Radius.Shape,
+                    modifier = Modifier.testTag("preset_${activityId}_${preset.name.lowercase()}"),
+                )
+            }
+        }
+        OutlinedTextField(
+            value = goal?.toString().orEmpty(),
+            onValueChange = { text -> viewModel.setGoal(activityId, text.filter(Char::isDigit).toLongOrNull()) },
+            label = { DvijaText(stringResource(R.string.japa_custom_goal)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            shape = Radius.Shape,
+            modifier = Modifier.fillMaxWidth().testTag("goal_$activityId"),
+        )
+    }
 }
 
 private fun ashramaRes(a: Ashrama?): Int = when (a) {
