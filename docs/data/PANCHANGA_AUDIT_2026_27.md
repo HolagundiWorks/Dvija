@@ -41,4 +41,5 @@ Source: panchangam.sringeri.net, dataset `2026_2027.json` (Unicode Kannada, 384 
 - **Gap rows filled from the digital data:** 19 Mar karana (Naga), 21 Apr yoga (Shobhana) and karana (Vishti), the karana on 16 Jun, 27 Oct, 24 Jan and 16 Mar, the tithi on 17 Nov (Ashtami) and 23 Feb (Tritiya), and the nakshatra names on 30 Apr, 12 May, 9 Jul and 11 Sep.
 - **Day offset rule confirmed by arithmetic.** Ghati count from sunrise (1 ghati = 24 min). Sunrise plus ghati reproduces the printed clock time within 3 minutes for 747 of 768 entries; `day_offset` is now computed this way for every entry. The 21 rows where printed and computed times differ keep both values (`clock_check`).
 - **Not used:** the digital data's end-time timestamps, which are 24 hours off on some rows.
-- **Still open:** 2027-04-07 (not in the digital data), the karana names on 22 and 25 Mar, and the meaning of `ವಿಷಂ` in the printed rows.
+- **22 Mar karana:** assigned Vanija by owner decision (printed as ವಜ್ರ; the standard order requires Vanija).
+- **Still open:** 2027-04-07 (not in the digital data), the karana name on 25 Mar, and the meaning of `ವಿಷಂ` in the printed rows.

@@ -40,8 +40,8 @@ class PanchangaYearTest {
         assertEquals(listOf("2027-04-07"), year.days.filter { it.tithis.isEmpty() }.map { it.date })
         assertEquals(listOf("2027-04-07"), year.days.filter { it.nakshatras.isEmpty() }.map { it.date })
         assertEquals(listOf("2027-04-07"), year.days.filter { it.yoga?.name == null }.map { it.date })
-        // Karana names left open: two rows print a yoga name in the karana field, and the last day has no digital row.
-        assertEquals(listOf("2026-03-22", "2026-03-25", "2027-04-07"), year.days.filter { it.karana?.name == null }.map { it.date })
+        // Karana names left open: 25 March prints a yoga name in the karana field, and the last day has no digital row.
+        assertEquals(listOf("2026-03-25", "2027-04-07"), year.days.filter { it.karana?.name == null }.map { it.date })
     }
 
     @Test
@@ -49,8 +49,8 @@ class PanchangaYearTest {
         val first = year.days.first()
         assertEquals("shukla", first.yoga?.name)
         assertEquals("naga", first.karana?.name)
-        // 20 to 23 March: Balava, Taitila, (22 March left open), Bava; two karanas pass each day.
-        assertEquals(listOf("balava", "taitila", null, "bava"), year.days.subList(1, 5).map { it.karana?.name })
+        // 20 to 23 March: Balava, Taitila, Vanija (owner decision; printed as a yoga name), Bava; two karanas pass each day.
+        assertEquals(listOf("balava", "taitila", "vanija", "bava"), year.days.subList(1, 5).map { it.karana?.name })
     }
 
     @Test

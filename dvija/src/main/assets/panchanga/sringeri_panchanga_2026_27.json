@@ -174,7 +174,9 @@
    "karana": {
     "ghati": 16,
     "vighati": 14,
-    "review_note": "Printed as ವಜ್ರ (a yoga name) in both the PDF text layer and the digital data; the karana order implies Vanija. Not assigned."
+    "review_note": "Printed as ವಜ್ರ (a yoga name) in both the PDF text layer and the digital data. Assigned Vanija by the owner: the standard karana order (Taitila on 21 Mar, Bava on 23 Mar) requires it.",
+    "name": "vanija",
+    "name_source": "owner_decision_from_sequence"
    },
    "review_required": true,
    "sunrise": "06:38",
