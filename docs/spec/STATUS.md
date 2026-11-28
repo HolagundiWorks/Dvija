@@ -180,3 +180,14 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Refresh:** a Room invalidation observer in `DvijaApp` refreshes the widgets after any write to the profile, activity, daily or session tables. `updatePeriodMillis` is 30 minutes, which covers the day change when the app is not used. The refresh calls `refreshDay`, as opening the app does, so a past PENDING row cannot be shown.
 - **Checked here:** the streak logic compiles and runs on the JVM with the bundled Kotlin compiler. `StreakHistoryTest` (7 tests) and `DashboardLogicTest` (12) pass. `NoRawValuesTest` passes with the new widget files. The XML is well-formed, and every widget ID, dimension, colour and string the code uses is defined.
 - **Not checked:** no Android SDK is installed in this environment, so the app, the widget Kotlin and the instrumented tests have not been compiled or run. Not checked on a device: the widgets' appearance, the refresh after a write, the day change, and the dark theme.
+
+## Sringeri Sharada Peetham panchanga 2026-27 (imported as a draft, not shown)
+
+- **Source:** `sringeri_panchanga_2026_27.json` supplied by the owner. Publisher Sringeri Sharada Peetham; samvatsara Paraabhava; method Surya Siddhanta; 385 days, 19 Mar 2026 to 7 Apr 2027.
+- **Status in the file:** `draft_extraction_requires_review`. Every row has `review_required: true`. Yoga and karana are provisional (numbers only, no names).
+- **Bundled:** `dvija/src/main/assets/panchanga/sringeri_panchanga_2026_27.json`. Only the structured fields are kept. The garbled legacy Kannada text and clock strings were dropped; `source_page` is kept for tracing back to the printed page.
+- **Known gaps (kept as nulls, not filled):** 3 days without a tithi, 1 day without yoga, 6 days without karana, 4 nakshatra entries without a name.
+- **Code:** `domain/Panchanga.kt` (types and `PanchangaRules.problems`: consecutive dates, weekday against the calendar, ghati and vighati ranges), `data/PanchangaReader.kt` (JSON via `org.json`), `PanchangaYearTest`.
+- **Shared list:** `PanchangaTraditions` has a Sringeri entry (`sringeri_sharada`). Its Kannada name and the publisher URL are not in the source; the URL is empty until confirmed.
+- **Not shown in the app.** The data is displayed only after its status is `verified`, which needs a check against the printed panchanga (spec sections 6 and 16).
+- **Checked:** the data's dates, weekdays and ranges pass the rules in Python. `PanchangaRules` and `PanchangaTraditionsTest` pass when compiled with the bundled Kotlin compiler (3 and 2 tests). `PanchangaYearTest` needs `org.json` and the Android build, so it has not been run.

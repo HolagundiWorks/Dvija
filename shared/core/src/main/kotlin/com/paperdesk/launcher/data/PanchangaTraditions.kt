@@ -10,6 +10,7 @@ data class PanchangaTradition(
 object PanchangaTraditions {
     const val SRS = "srs_mantralaya"
     const val UTTARADI = "uttaradi"
+    const val SRINGERI = "sringeri_sharada"
 
     val all = listOf(
         PanchangaTradition(SRS, "ಶ್ರೀ ರಾಘವೇಂದ್ರ ಸ್ವಾಮಿ ಮಠ — ಮಂತ್ರಾಲಯ", "https://srsmatha.org/panchanga.php", true),
@@ -21,7 +22,10 @@ object PanchangaTraditions {
         PanchangaTradition("udupi_shirur", "ಉಡುಪಿ ಶ್ರೀ ಶಿರೂರು ಮಠ", ""),
         PanchangaTradition("udupi_sodhe", "ಉಡುಪಿ ಶ್ರೀ ಸೋದೆ ಮಠ", "https://sodematha.in"),
         PanchangaTradition("udupi_kaniyooru", "ಉಡುಪಿ ಶ್ರೀ ಕಾಣಿಯೂರು ಮಠ", ""),
-        PanchangaTradition("udupi_pejavara", "ಉಡುಪಿ ಶ್ರೀ ಪೇಜಾವರ ಮಠ", "https://pejavara.org")
+        PanchangaTradition("udupi_pejavara", "ಉಡುಪಿ ಶ್ರೀ ಪೇಜಾವರ ಮಠ", "https://pejavara.org"),
+        // Shaiva tradition (Advaita). Its panchanga is bundled in dvija/src/main/assets/panchanga/ as a draft
+        // extraction; the source URL is not in the file, so it is left empty until confirmed.
+        PanchangaTradition(SRINGERI, "ಶ್ರೀ ಶೃಂಗೇರಿ ಶಾರದಾ ಪೀಠಂ", "")
     )
 
     fun find(id: String): PanchangaTradition = all.firstOrNull { it.id == id } ?: all.first()

@@ -1,0 +1,11633 @@
+{
+ "schema_version": "1.0",
+ "publisher": "Sringeri Sharada Peetham",
+ "samvatsara": "Paraabhava",
+ "calculation_method": "Surya Siddhanta",
+ "language": "kn",
+ "status": "draft_extraction_requires_review",
+ "notes": [
+  "Daily rows in chronological order; weekday sequence checked.",
+  "Legacy Kannada encoding retained; yoga and karana positional extraction is provisional.",
+  "Last page includes next samvatsara dates; page-level masa and paksha may not apply to those rows.",
+  "No times calculated or converted.",
+  "Bundled as structured fields only. Source labels, clock strings and legacy row text were removed (garbled legacy encoding).",
+  "Not shown in the app until reviewed against the publisher's printed panchanga."
+ ],
+ "days": [
+  {
+   "date": "2026-03-19",
+   "weekday": "Thursday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 0,
+     "vighati": 34,
+     "name": "amavasya"
+    },
+    {
+     "ghati": 57,
+     "vighati": 0,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 55,
+     "vighati": 51,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 48,
+    "vighati": 57
+   },
+   "karana": null,
+   "review_required": true
+  },
+  {
+   "date": "2026-03-20",
+   "weekday": "Friday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 53,
+     "vighati": 37,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 53,
+     "vighati": 40,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 0
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-21",
+   "weekday": "Saturday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 48,
+     "vighati": 55,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 50,
+     "vighati": 43,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 24
+   },
+   "karana": {
+    "ghati": 21,
+    "vighati": 16
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-22",
+   "weekday": "Sunday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 34,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 47,
+     "vighati": 10,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 29,
+    "vighati": 19
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 14
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-23",
+   "weekday": "Monday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 50,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 43,
+     "vighati": 14,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 48
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 42
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-24",
+   "weekday": "Tuesday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 31,
+     "vighati": 52,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 39,
+     "vighati": 5,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 14,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 51
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-25",
+   "weekday": "Wednesday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 51,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 34,
+     "vighati": 59,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 17
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 20
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-26",
+   "weekday": "Thursday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 7,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 31,
+     "vighati": 6,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 51,
+    "vighati": 12
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-27",
+   "weekday": "Friday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 14,
+     "vighati": 42,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 27,
+     "vighati": 37,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 44,
+    "vighati": 13
+   },
+   "karana": {
+    "ghati": 14,
+    "vighati": 42
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-28",
+   "weekday": "Saturday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 52,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 24,
+     "vighati": 47,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 37,
+    "vighati": 46
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 52
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-29",
+   "weekday": "Sunday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 49,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 44,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 31,
+    "vighati": 59
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-30",
+   "weekday": "Monday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 41,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 21,
+     "vighati": 40,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 27,
+    "vighati": 2
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 41
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-03-31",
+   "weekday": "Tuesday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 0,
+     "vighati": 38,
+     "name": "trayodashi"
+    },
+    {
+     "ghati": 59,
+     "vighati": 8,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 21,
+     "vighati": 40,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 58
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 38
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-01",
+   "weekday": "Wednesday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 53,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 52
+   },
+   "karana": {
+    "ghati": 29,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-02",
+   "weekday": "Thursday",
+   "masa": "chaitra",
+   "paksha": "shukla",
+   "source_page": 29,
+   "tithi": [
+    {
+     "ghati": 0,
+     "vighati": 10,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 25,
+     "vighati": 21,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 10
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-03",
+   "weekday": "Friday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 1,
+     "vighati": 50,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 29,
+     "vighati": 3,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 16,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 1,
+    "vighati": 50
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-04",
+   "weekday": "Saturday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 45,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 33,
+     "vighati": 54,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 16,
+    "vighati": 28
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 45
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-05",
+   "weekday": "Sunday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 8,
+     "vighati": 42,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 39,
+     "vighati": 35,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 3
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 42
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-06",
+   "weekday": "Monday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 24,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 45,
+     "vighati": 54,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 13
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 24
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-07",
+   "weekday": "Tuesday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 37,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 29,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 42
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-08",
+   "weekday": "Wednesday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 50,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 59,
+     "vighati": 11,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 11
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 50
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-09",
+   "weekday": "Thursday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 28,
+     "vighati": 37,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 23
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-10",
+   "weekday": "Friday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 39,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 4,
+     "vighati": 38,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 23,
+    "vighati": 3
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 38
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-11",
+   "weekday": "Saturday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 37,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 9,
+     "vighati": 30,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 55
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 8
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-12",
+   "weekday": "Sunday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 23,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 13,
+     "vighati": 18,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 55
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-13",
+   "weekday": "Monday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 51,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 15,
+     "vighati": 50,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-14",
+   "weekday": "Tuesday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 5,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 9,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 16,
+    "vighati": 54
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 28
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-15",
+   "weekday": "Wednesday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 5,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 15,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 12,
+    "vighati": 55
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 5
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-16",
+   "weekday": "Thursday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 1,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 15,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 8,
+    "vighati": 4
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 33
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-17",
+   "weekday": "Friday",
+   "masa": "chaitra",
+   "paksha": "krishna",
+   "source_page": 30,
+   "tithi": [
+    {
+     "ghati": 27,
+     "vighati": 59,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 14,
+     "vighati": 16,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 2,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 53,
+    "vighati": 35
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-18",
+   "weekday": "Saturday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 10,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 11,
+     "vighati": 31,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 10
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-19",
+   "weekday": "Sunday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 17,
+     "vighati": 46,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 8,
+     "vighati": 6,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 41,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 17,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-20",
+   "weekday": "Monday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 11,
+     "vighati": 57,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 4,
+     "vighati": 13,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 34,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 57
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-21",
+   "weekday": "Tuesday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 56,
+     "name": "chaturthi"
+    },
+    {
+     "ghati": 53,
+     "vighati": 55,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 0,
+     "vighati": 7,
+     "name": "rohini"
+    },
+    {
+     "ghati": 55,
+     "vighati": 49,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": null,
+   "karana": null,
+   "review_required": true
+  },
+  {
+   "date": "2026-04-22",
+   "weekday": "Wednesday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 54,
+     "vighati": 0,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 0,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 45
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 57
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-23",
+   "weekday": "Thursday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 48,
+     "vighati": 32,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 48,
+     "vighati": 25,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 11,
+    "vighati": 20
+   },
+   "karana": {
+    "ghati": 21,
+    "vighati": 16
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-24",
+   "weekday": "Friday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 37,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 45,
+     "vighati": 25,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 4,
+    "vighati": 17
+   },
+   "karana": {
+    "ghati": 53,
+    "vighati": 26
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-25",
+   "weekday": "Saturday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 39,
+     "vighati": 29,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 43,
+     "vighati": 10,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 51,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 33
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-26",
+   "weekday": "Sunday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 36,
+     "vighati": 18,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 52,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 46,
+    "vighati": 43
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-27",
+   "weekday": "Monday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 8,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 33,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 29
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 13
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-28",
+   "weekday": "Tuesday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 33,
+     "vighati": 10,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 33,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 11
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 39
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-29",
+   "weekday": "Wednesday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 33,
+     "vighati": 28,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 44,
+     "vighati": 43,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 53
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 19
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-04-30",
+   "weekday": "Thursday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 2,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 48,
+     "vighati": 8,
+     "name": null
+    }
+   ],
+   "yoga": {
+    "ghati": 35,
+    "vighati": 36
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 15
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-01",
+   "weekday": "Friday",
+   "masa": "vaishakha",
+   "paksha": "shukla",
+   "source_page": 31,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 51,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 42,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 35,
+    "vighati": 16
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 26
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-02",
+   "weekday": "Saturday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 41,
+     "vighati": 42,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 58,
+     "vighati": 15,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 35,
+    "vighati": 45
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-03",
+   "weekday": "Sunday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 46,
+     "vighati": 20,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 53
+   },
+   "karana": {
+    "ghati": 14,
+    "vighati": 1
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-04",
+   "weekday": "Monday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 51,
+     "vighati": 27,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 4,
+     "vighati": 27,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 38,
+    "vighati": 24
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-05",
+   "weekday": "Tuesday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 56,
+     "vighati": 34,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 11,
+     "vighati": 1,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 1
+   },
+   "karana": {
+    "ghati": 24,
+    "vighati": 0
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-06",
+   "weekday": "Wednesday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 27,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 41,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 17
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-07",
+   "weekday": "Thursday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 1,
+     "vighati": 16,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 23,
+     "vighati": 24,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 13
+   },
+   "karana": {
+    "ghati": 1,
+    "vighati": 16
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-08",
+   "weekday": "Friday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 12,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 28,
+     "vighati": 31,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 22
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 12
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-09",
+   "weekday": "Saturday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 8,
+     "vighati": 7,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 32,
+     "vighati": 35,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 41,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-10",
+   "weekday": "Sunday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 50,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 23,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 56
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 50
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-11",
+   "weekday": "Monday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 10,
+     "vighati": 15,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 36,
+     "vighati": 59,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 37,
+    "vighati": 13
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 15
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-12",
+   "weekday": "Tuesday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 25,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 37,
+     "vighati": 21,
+     "name": null
+    }
+   ],
+   "yoga": {
+    "ghati": 33,
+    "vighati": 33
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 25
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-13",
+   "weekday": "Wednesday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 7,
+     "vighati": 23,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 36,
+     "vighati": 36,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 28,
+    "vighati": 59
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 23
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-14",
+   "weekday": "Thursday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 16,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 34,
+     "vighati": 51,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 23,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 16
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-15",
+   "weekday": "Friday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 0,
+     "vighati": 11,
+     "name": "trayodashi"
+    },
+    {
+     "ghati": 55,
+     "vighati": 7,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 32,
+     "vighati": 12,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 11
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-16",
+   "weekday": "Saturday",
+   "masa": "vaishakha",
+   "paksha": "krishna",
+   "source_page": 32,
+   "tithi": [
+    {
+     "ghati": 49,
+     "vighati": 50,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 28,
+     "vighati": 54,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 10,
+    "vighati": 35
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 28
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-17",
+   "weekday": "Sunday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 59,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 25,
+     "vighati": 8,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 3,
+    "vighati": 24
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 29
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-18",
+   "weekday": "Monday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 52,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 21,
+     "vighati": 4,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 48,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-19",
+   "weekday": "Tuesday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 31,
+     "vighati": 44,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 52,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 35
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-20",
+   "weekday": "Wednesday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 48,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 12,
+     "vighati": 51,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 33,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-21",
+   "weekday": "Thursday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 14,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 9,
+     "vighati": 10,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 26,
+    "vighati": 1
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 14
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-22",
+   "weekday": "Friday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 15,
+     "vighati": 15,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 1,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 25
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 15
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-23",
+   "weekday": "Saturday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 10,
+     "vighati": 59,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 3,
+     "vighati": 36,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 13,
+    "vighati": 25
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 59
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-24",
+   "weekday": "Sunday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 7,
+     "vighati": 42,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 2,
+     "vighati": 3,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 8,
+    "vighati": 11
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 42
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-25",
+   "weekday": "Monday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 26,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 1,
+     "vighati": 33,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 3,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 26
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-26",
+   "weekday": "Tuesday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 22,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 2,
+     "vighati": 13,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 0,
+    "vighati": 20
+   },
+   "karana": {
+    "ghati": 57,
+    "vighati": 35
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-27",
+   "weekday": "Wednesday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 32,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 4,
+     "vighati": 4,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 56,
+    "vighati": 27
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 32
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-28",
+   "weekday": "Thursday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 59,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 7,
+     "vighati": 14,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 55,
+    "vighati": 59
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 59
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-29",
+   "weekday": "Friday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 8,
+     "vighati": 40,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 11,
+     "vighati": 31,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 56,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 40
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-30",
+   "weekday": "Saturday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 12,
+     "vighati": 22,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 51,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 56,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 22
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-05-31",
+   "weekday": "Sunday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "shukla",
+   "source_page": 33,
+   "tithi": [
+    {
+     "ghati": 16,
+     "vighati": 55,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 57,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 58,
+    "vighati": 53
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-01",
+   "weekday": "Monday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 21,
+     "vighati": 56,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 29,
+     "vighati": 27,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 60,
+    "vighati": 0
+   },
+   "karana": {
+    "ghati": 21,
+    "vighati": 56
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-02",
+   "weekday": "Tuesday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 26,
+     "vighati": 59,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 57,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 0,
+    "vighati": 34
+   },
+   "karana": {
+    "ghati": 26,
+    "vighati": 59
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-03",
+   "weekday": "Wednesday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 31,
+     "vighati": 38,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 3,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 2,
+    "vighati": 3
+   },
+   "karana": {
+    "ghati": 29,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-04",
+   "weekday": "Thursday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 33,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 47,
+     "vighati": 21,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 3,
+    "vighati": 6
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 35
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-05",
+   "weekday": "Friday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 29,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 51,
+     "vighati": 38,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 3,
+    "vighati": 27
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 1
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-06",
+   "weekday": "Saturday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 40,
+     "vighati": 10,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 54,
+     "vighati": 45,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 2,
+    "vighati": 58
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 19
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-07",
+   "weekday": "Sunday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 40,
+     "vighati": 37,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 56,
+     "vighati": 37,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 1,
+    "vighati": 30
+   },
+   "karana": {
+    "ghati": 57,
+    "vighati": 32
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-08",
+   "weekday": "Monday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 39,
+     "vighati": 47,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 57,
+     "vighati": 17,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 55,
+    "vighati": 35
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 12
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-09",
+   "weekday": "Tuesday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 44,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 56,
+     "vighati": 46,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 51,
+    "vighati": 13
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 45
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-10",
+   "weekday": "Wednesday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 37,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 55,
+     "vighati": 11,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 45,
+    "vighati": 58
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 10
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-11",
+   "weekday": "Thursday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 30,
+     "vighati": 31,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 44,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-12",
+   "weekday": "Friday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 38,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 49,
+     "vighati": 35,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 33,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 38
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-13",
+   "weekday": "Saturday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 9,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 45,
+     "vighati": 53,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 26,
+    "vighati": 16
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 9
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-14",
+   "weekday": "Sunday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 14,
+     "vighati": 15,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 51,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 14,
+    "vighati": 15
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-15",
+   "weekday": "Monday",
+   "masa": "adhika_jyeshtha",
+   "paksha": "krishna",
+   "source_page": 34,
+   "tithi": [
+    {
+     "ghati": 8,
+     "vighati": 5,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 37,
+     "vighati": 40,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 11,
+    "vighati": 13
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 5
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-16",
+   "weekday": "Tuesday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 1,
+     "vighati": 53,
+     "name": "pratipada"
+    },
+    {
+     "ghati": 54,
+     "vighati": 0,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 33,
+     "vighati": 35,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 3,
+    "vighati": 36
+   },
+   "karana": null,
+   "review_required": true
+  },
+  {
+   "date": "2026-06-17",
+   "weekday": "Wednesday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 50,
+     "vighati": 15,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 29,
+     "vighati": 47,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 0
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-18",
+   "weekday": "Thursday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 45,
+     "vighati": 11,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 26,
+     "vighati": 31,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 17
+   },
+   "karana": {
+    "ghati": 17,
+    "vighati": 43
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-19",
+   "weekday": "Friday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 40,
+     "vighati": 51,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 23,
+     "vighati": 53,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 11
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 1
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-20",
+   "weekday": "Saturday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 23,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 8,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 30,
+    "vighati": 47
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-21",
+   "weekday": "Sunday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 1,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 21,
+     "vighati": 23,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 26,
+    "vighati": 16
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 12
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-22",
+   "weekday": "Monday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 33,
+     "vighati": 49,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 21,
+     "vighati": 44,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 39
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 25
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-23",
+   "weekday": "Tuesday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 33,
+     "vighati": 51,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 23,
+     "vighati": 20,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 2
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 50
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-24",
+   "weekday": "Wednesday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 11,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 26,
+     "vighati": 11,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 26
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 31
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-25",
+   "weekday": "Thursday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 45,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 30,
+     "vighati": 15,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 28
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-26",
+   "weekday": "Friday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 41,
+     "vighati": 21,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 22,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 33
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-27",
+   "weekday": "Saturday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 45,
+     "vighati": 49,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 18,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 4
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 35
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-28",
+   "weekday": "Sunday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 50,
+     "vighati": 47,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 47,
+     "vighati": 45,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 29
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-29",
+   "weekday": "Monday",
+   "masa": "jyeshtha",
+   "paksha": "shukla",
+   "source_page": 35,
+   "tithi": [
+    {
+     "ghati": 55,
+     "vighati": 46,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 54,
+     "vighati": 17,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 9
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 16
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-06-30",
+   "weekday": "Tuesday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 23,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 27,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-01",
+   "weekday": "Wednesday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 0,
+     "vighati": 27,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 0,
+     "vighati": 28,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 24,
+    "vighati": 55
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 27
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-02",
+   "weekday": "Thursday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 22,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 0,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 25,
+    "vighati": 23
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 22
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-03",
+   "weekday": "Friday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 7,
+     "vighati": 19,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 30,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 25,
+    "vighati": 6
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 19
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-04",
+   "weekday": "Saturday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 4,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 13,
+     "vighati": 55,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 23,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-05",
+   "weekday": "Sunday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 35,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 2,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 35
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 35
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-06",
+   "weekday": "Monday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 8,
+     "vighati": 46,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 56,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-07",
+   "weekday": "Tuesday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 49,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 41,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 14,
+    "vighati": 8
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-08",
+   "weekday": "Wednesday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 3,
+     "vighati": 44,
+     "name": "ashtami"
+    },
+    {
+     "ghati": 55,
+     "vighati": 55,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 15,
+     "vighati": 20,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 9,
+    "vighati": 2
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 44
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-09",
+   "weekday": "Thursday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 54,
+     "vighati": 49,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 13,
+     "vighati": 3,
+     "name": null
+    }
+   ],
+   "yoga": {
+    "ghati": 2,
+    "vighati": 11
+   },
+   "karana": {
+    "ghati": 54,
+    "vighati": 29
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-10",
+   "weekday": "Friday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 49,
+     "vighati": 20,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 0,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-11",
+   "weekday": "Saturday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 26,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 25,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 17
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 23
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-12",
+   "weekday": "Sunday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 16,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 2,
+     "vighati": 26,
+     "name": "rohini"
+    },
+    {
+     "ghati": 55,
+     "vighati": 48,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 34,
+    "vighati": 42
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 21
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-13",
+   "weekday": "Monday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 31,
+     "vighati": 2,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 54,
+     "vighati": 6,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 27,
+    "vighati": 3
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 9
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-14",
+   "weekday": "Tuesday",
+   "masa": "jyeshtha",
+   "paksha": "krishna",
+   "source_page": 36,
+   "tithi": [
+    {
+     "ghati": 24,
+     "vighati": 59,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 50,
+     "vighati": 13,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 32
+   },
+   "karana": {
+    "ghati": 24,
+    "vighati": 59
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-15",
+   "weekday": "Wednesday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 19,
+     "vighati": 18,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 46,
+     "vighati": 48,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 12,
+    "vighati": 17
+   },
+   "karana": {
+    "ghati": 19,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-16",
+   "weekday": "Thursday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 14,
+     "vighati": 10,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 44,
+     "vighati": 0,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 53,
+    "vighati": 45
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-17",
+   "weekday": "Friday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 45,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 0,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 53,
+    "vighati": 42
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 45
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-18",
+   "weekday": "Saturday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 13,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 1,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 2
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 13
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-19",
+   "weekday": "Sunday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 3,
+     "vighati": 45,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 5,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 45,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 45
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-20",
+   "weekday": "Monday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 26,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 23,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 26
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 26
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-21",
+   "weekday": "Tuesday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 23,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 44,
+     "vighati": 58,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 37
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 23
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-22",
+   "weekday": "Wednesday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 3,
+     "vighati": 37,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 48,
+     "vighati": 43,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 48
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-23",
+   "weekday": "Thursday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 3,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 53,
+     "vighati": 36,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 52
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 3
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-24",
+   "weekday": "Friday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 36,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 59,
+     "vighati": 22,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 43
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 36
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-25",
+   "weekday": "Saturday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 14,
+     "vighati": 0,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 14,
+    "vighati": 0
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-26",
+   "weekday": "Sunday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 56,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 5,
+     "vighati": 43,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 43,
+    "vighati": 42
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 56
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-27",
+   "weekday": "Monday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 59,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 12,
+     "vighati": 19,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 45,
+    "vighati": 18
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 59
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-28",
+   "weekday": "Tuesday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 28,
+     "vighati": 48,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 18,
+     "vighati": 34,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 46,
+    "vighati": 32
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-29",
+   "weekday": "Wednesday",
+   "masa": "ashadha",
+   "paksha": "shukla",
+   "source_page": 37,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 44,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 24,
+     "vighati": 16,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 47,
+    "vighati": 11
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-30",
+   "weekday": "Thursday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 46,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 29,
+     "vighati": 2,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 47,
+    "vighati": 1
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 15
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-07-31",
+   "weekday": "Friday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 38,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 32,
+     "vighati": 42,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 45,
+    "vighati": 56
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 42
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-01",
+   "weekday": "Saturday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 14,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 5,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 43,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 56
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-02",
+   "weekday": "Sunday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 35,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 36,
+     "vighati": 17,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 54
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-03",
+   "weekday": "Monday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 41,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 36,
+     "vighati": 15,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 40
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 38
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-04",
+   "weekday": "Tuesday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 41,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 7,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 31,
+    "vighati": 42
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 11
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-05",
+   "weekday": "Wednesday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 28,
+     "vighati": 42,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 33,
+     "vighati": 1,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 25,
+    "vighati": 56
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 42
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-06",
+   "weekday": "Thursday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 55,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 30,
+     "vighati": 8,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 32
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-07",
+   "weekday": "Friday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 31,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 26,
+     "vighati": 38,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 12,
+    "vighati": 34
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 31
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-08",
+   "weekday": "Saturday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 12,
+     "vighati": 39,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 43,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 12
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 28
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-09",
+   "weekday": "Sunday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 30,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 18,
+     "vighati": 32,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 59
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-10",
+   "weekday": "Monday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 0,
+     "vighati": 18,
+     "name": "dvadashi"
+    },
+    {
+     "ghati": 53,
+     "vighati": 59,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 14,
+     "vighati": 21,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 29
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-11",
+   "weekday": "Tuesday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 48,
+     "vighati": 35,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 23,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 35,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 21,
+    "vighati": 17
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-12",
+   "weekday": "Wednesday",
+   "masa": "ashadha",
+   "paksha": "krishna",
+   "source_page": 38,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 25,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 51,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 28,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 0
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-13",
+   "weekday": "Thursday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 58,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 3,
+     "vighati": 52,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 11
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-14",
+   "weekday": "Friday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 25,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 1,
+     "vighati": 40,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 16,
+    "vighati": 1
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 11
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-15",
+   "weekday": "Saturday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 53,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 0,
+     "vighati": 25,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 11,
+    "vighati": 6
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 9
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-16",
+   "weekday": "Sunday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 31,
+     "vighati": 32,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 0,
+     "vighati": 15,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 4
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 12
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-17",
+   "weekday": "Monday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 31,
+     "vighati": 27,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 1,
+     "vighati": 15,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 3,
+    "vighati": 59
+   },
+   "karana": {
+    "ghati": 1,
+    "vighati": 29
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-18",
+   "weekday": "Tuesday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 37,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 3,
+     "vighati": 29,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 1,
+    "vighati": 54
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 2
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-19",
+   "weekday": "Wednesday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 3,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 7,
+     "vighati": 0,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 0,
+    "vighati": 52
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 50
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-20",
+   "weekday": "Thursday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 34,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 11,
+     "vighati": 38,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 0,
+    "vighati": 43
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-21",
+   "weekday": "Friday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 42,
+     "vighati": 58,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 12,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 1,
+    "vighati": 22
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-22",
+   "weekday": "Saturday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 47,
+     "vighati": 56,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 23,
+     "vighati": 27,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 2,
+    "vighati": 35
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 27
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-23",
+   "weekday": "Sunday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 53,
+     "vighati": 2,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 30,
+     "vighati": 0,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 4,
+    "vighati": 8
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 29
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-24",
+   "weekday": "Monday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 57,
+     "vighati": 49,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 36,
+     "vighati": 23,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 42
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 25
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-25",
+   "weekday": "Tuesday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 13,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 58
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 54
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-26",
+   "weekday": "Wednesday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 1,
+     "vighati": 55,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 47,
+     "vighati": 12,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 41
+   },
+   "karana": {
+    "ghati": 1,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-27",
+   "weekday": "Thursday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 5,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 51,
+     "vighati": 26,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 40
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 5
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-28",
+   "weekday": "Friday",
+   "masa": "shravana",
+   "paksha": "shukla",
+   "source_page": 39,
+   "tithi": [
+    {
+     "ghati": 7,
+     "vighati": 5,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 53,
+     "vighati": 49,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 42
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 5
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-29",
+   "weekday": "Saturday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 7,
+     "vighati": 48,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 55,
+     "vighati": 16,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 4,
+    "vighati": 47
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-30",
+   "weekday": "Sunday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 7,
+     "vighati": 16,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 55,
+     "vighati": 30,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 1,
+    "vighati": 51
+   },
+   "karana": {
+    "ghati": 56,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-08-31",
+   "weekday": "Monday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 31,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 54,
+     "vighati": 36,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 53,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 31
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-01",
+   "weekday": "Tuesday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 37,
+     "name": "chaturthi"
+    },
+    {
+     "ghati": 56,
+     "vighati": 9,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 44,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 47,
+    "vighati": 26
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-02",
+   "weekday": "Wednesday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 54,
+     "vighati": 4,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 50,
+     "vighati": 0,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 41,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 6
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-03",
+   "weekday": "Thursday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 48,
+     "vighati": 43,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 46,
+     "vighati": 37,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 34,
+    "vighati": 11
+   },
+   "karana": {
+    "ghati": 21,
+    "vighati": 23
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-04",
+   "weekday": "Friday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 42,
+     "vighati": 56,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 46,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 26,
+    "vighati": 51
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-05",
+   "weekday": "Saturday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 36,
+     "vighati": 52,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 38,
+     "vighati": 37,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 15
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 54
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-06",
+   "weekday": "Sunday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 30,
+     "vighati": 42,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 34,
+     "vighati": 26,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 11,
+    "vighati": 30
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 47
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-07",
+   "weekday": "Monday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 24,
+     "vighati": 43,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 30,
+     "vighati": 23,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 3,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-08",
+   "weekday": "Tuesday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 19,
+     "vighati": 3,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 26,
+     "vighati": 43,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 20
+   },
+   "karana": {
+    "ghati": 19,
+    "vighati": 3
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-09",
+   "weekday": "Wednesday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 56,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 23,
+     "vighati": 36,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 56
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-10",
+   "weekday": "Thursday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 30,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 21,
+     "vighati": 12,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 48
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-11",
+   "weekday": "Friday",
+   "masa": "shravana",
+   "paksha": "krishna",
+   "source_page": 40,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 56,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 19,
+     "vighati": 42,
+     "name": null
+    }
+   ],
+   "yoga": {
+    "ghati": 31,
+    "vighati": 37
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 56
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-12",
+   "weekday": "Saturday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 3,
+     "vighati": 25,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 19,
+     "vighati": 15,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 27,
+    "vighati": 19
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 25
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-13",
+   "weekday": "Sunday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 7,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 19,
+     "vighati": 59,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 23,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-14",
+   "weekday": "Monday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 3,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 21,
+     "vighati": 58,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 36
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 3
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-15",
+   "weekday": "Tuesday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 3,
+     "vighati": 13,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 25,
+     "vighati": 10,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 16
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 13
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-16",
+   "weekday": "Wednesday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 41,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 29,
+     "vighati": 33,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 53
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 41
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-17",
+   "weekday": "Thursday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 15,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 34,
+     "vighati": 56,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 17
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 15
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-18",
+   "weekday": "Friday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 41,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 1,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 18
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 41
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-19",
+   "weekday": "Saturday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 43,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 47,
+     "vighati": 32,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 45
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 43
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-20",
+   "weekday": "Sunday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 53,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 53,
+     "vighati": 58,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 24,
+    "vighati": 16
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-21",
+   "weekday": "Monday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 28,
+     "vighati": 46,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 59,
+     "vighati": 57,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 25,
+    "vighati": 33
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-22",
+   "weekday": "Tuesday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 33,
+     "vighati": 0,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 26,
+    "vighati": 20
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-23",
+   "weekday": "Wednesday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 36,
+     "vighati": 16,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 5,
+     "vighati": 9,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 26,
+    "vighati": 25
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 38
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-24",
+   "weekday": "Thursday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 21,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 9,
+     "vighati": 22,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 25,
+    "vighati": 37
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-25",
+   "weekday": "Friday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 39,
+     "vighati": 11,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 12,
+     "vighati": 19,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 23,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-26",
+   "weekday": "Saturday",
+   "masa": "bhadrapada",
+   "paksha": "shukla",
+   "source_page": 41,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 44,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 14,
+     "vighati": 3,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 57
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-27",
+   "weekday": "Sunday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 4,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 14,
+     "vighati": 33,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 54
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-28",
+   "weekday": "Monday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 16,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 13,
+     "vighati": 55,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 12,
+    "vighati": 41
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 40
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-29",
+   "weekday": "Tuesday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 30,
+     "vighati": 29,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 12,
+     "vighati": 14,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 22
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-09-30",
+   "weekday": "Wednesday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 52,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 9,
+     "vighati": 40,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 0,
+    "vighati": 52
+   },
+   "karana": {
+    "ghati": 53,
+    "vighati": 8
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-01",
+   "weekday": "Thursday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 37,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 26,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 46,
+    "vighati": 43
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-02",
+   "weekday": "Friday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 14,
+     "vighati": 55,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 2,
+     "vighati": 40,
+     "name": "rohini"
+    },
+    {
+     "ghati": 55,
+     "vighati": 55,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 14,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-03",
+   "weekday": "Saturday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 8,
+     "vighati": 53,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 54,
+     "vighati": 20,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 31,
+    "vighati": 19
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-04",
+   "weekday": "Sunday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 49,
+     "name": "ashtami"
+    },
+    {
+     "ghati": 54,
+     "vighati": 5,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 50,
+     "vighati": 16,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 23,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-05",
+   "weekday": "Monday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 51,
+     "vighati": 18,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 46,
+     "vighati": 29,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 15,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 41
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-06",
+   "weekday": "Tuesday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 46,
+     "vighati": 15,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 43,
+     "vighati": 13,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 8,
+    "vighati": 41
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-07",
+   "weekday": "Wednesday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 41,
+     "vighati": 53,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 40,
+     "vighati": 38,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 1,
+    "vighati": 54
+   },
+   "karana": {
+    "ghati": 53,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-08",
+   "weekday": "Thursday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 24,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 38,
+     "vighati": 53,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 50,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 8
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-09",
+   "weekday": "Friday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 58,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 38,
+     "vighati": 12,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 45,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 11
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-10",
+   "weekday": "Saturday",
+   "masa": "bhadrapada",
+   "paksha": "krishna",
+   "source_page": 42,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 45,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 38,
+     "vighati": 39,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 41,
+    "vighati": 59
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 21
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-11",
+   "weekday": "Sunday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 44,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 40,
+     "vighati": 20,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 18
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 44
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-12",
+   "weekday": "Monday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 36,
+     "vighati": 0,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 43,
+     "vighati": 13,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 37,
+    "vighati": 37
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 22
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-13",
+   "weekday": "Tuesday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 34,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 47,
+     "vighati": 21,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 54
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 17
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-14",
+   "weekday": "Wednesday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 42,
+     "vighati": 12,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 32,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 37,
+    "vighati": 2
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 23
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-15",
+   "weekday": "Thursday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 46,
+     "vighati": 45,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 58,
+     "vighati": 29,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 37,
+    "vighati": 52
+   },
+   "karana": {
+    "ghati": 14,
+    "vighati": 28
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-16",
+   "weekday": "Friday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 51,
+     "vighati": 52,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 9
+   },
+   "karana": {
+    "ghati": 19,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-17",
+   "weekday": "Saturday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 57,
+     "vighati": 9,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 4,
+     "vighati": 56,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 37
+   },
+   "karana": {
+    "ghati": 24,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-18",
+   "weekday": "Sunday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 11,
+     "vighati": 26,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 41,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-19",
+   "weekday": "Monday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 5,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 33,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 47
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 5
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-20",
+   "weekday": "Tuesday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 23,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 58,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 43,
+    "vighati": 1
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 23
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-21",
+   "weekday": "Wednesday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 43,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 27,
+     "vighati": 23,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 24
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 43
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-22",
+   "weekday": "Thursday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 11,
+     "vighati": 55,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 30,
+     "vighati": 38,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-23",
+   "weekday": "Friday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 12,
+     "vighati": 48,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 32,
+     "vighati": 40,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 38,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-24",
+   "weekday": "Saturday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 12,
+     "vighati": 25,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 33,
+     "vighati": 25,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 34,
+    "vighati": 41
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 25
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-25",
+   "weekday": "Sunday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 10,
+     "vighati": 49,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 33,
+     "vighati": 2,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 30,
+    "vighati": 12
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-26",
+   "weekday": "Monday",
+   "masa": "ashwayuja",
+   "paksha": "shukla",
+   "source_page": 43,
+   "tithi": [
+    {
+     "ghati": 8,
+     "vighati": 4,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 31,
+     "vighati": 35,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 24,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-27",
+   "weekday": "Tuesday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 20,
+     "name": "pratipada"
+    },
+    {
+     "ghati": 55,
+     "vighati": 28,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 29,
+     "vighati": 12,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 39
+   },
+   "karana": null,
+   "review_required": true
+  },
+  {
+   "date": "2026-10-28",
+   "weekday": "Wednesday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 54,
+     "vighati": 36,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 26,
+     "vighati": 6,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 11,
+    "vighati": 55
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 2
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-29",
+   "weekday": "Thursday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 48,
+     "vighati": 55,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 26,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 4,
+    "vighati": 36
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 24
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-30",
+   "weekday": "Friday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 0,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 18,
+     "vighati": 24,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 13
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 57
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-10-31",
+   "weekday": "Saturday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 36,
+     "vighati": 59,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 14,
+     "vighati": 12,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 41,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 59
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-01",
+   "weekday": "Sunday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 31,
+     "vighati": 8,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 2,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 33,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 3
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-02",
+   "weekday": "Monday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 39,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 11,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 26,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 39
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-03",
+   "weekday": "Tuesday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 41,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 2,
+     "vighati": 47,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 13
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 41
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-04",
+   "weekday": "Wednesday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 16,
+     "vighati": 26,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 0,
+     "vighati": 1,
+     "name": "magha"
+    },
+    {
+     "ghati": 58,
+     "vighati": 5,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 12,
+    "vighati": 48
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 26
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-05",
+   "weekday": "Thursday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 4,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 57,
+     "vighati": 9,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 0
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-06",
+   "weekday": "Friday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 10,
+     "vighati": 44,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 57,
+     "vighati": 19,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 2,
+    "vighati": 8
+   },
+   "karana": {
+    "ghati": 56,
+    "vighati": 0
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-07",
+   "weekday": "Saturday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 36,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 58,
+     "vighati": 42,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 55,
+    "vighati": 4
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 36
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-08",
+   "weekday": "Sunday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 44,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 53,
+    "vighati": 2
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 44
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-09",
+   "weekday": "Monday",
+   "masa": "ashwayuja",
+   "paksha": "krishna",
+   "source_page": 44,
+   "tithi": [
+    {
+     "ghati": 11,
+     "vighati": 9,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 1,
+     "vighati": 21,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 51,
+    "vighati": 59
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 9
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-10",
+   "weekday": "Tuesday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 49,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 5,
+     "vighati": 12,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 51,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-11",
+   "weekday": "Wednesday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 17,
+     "vighati": 37,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 8,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 52,
+    "vighati": 25
+   },
+   "karana": {
+    "ghati": 17,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-12",
+   "weekday": "Thursday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 22,
+     "vighati": 17,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 15,
+     "vighati": 57,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 53,
+    "vighati": 30
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 17
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-13",
+   "weekday": "Friday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 27,
+     "vighati": 29,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 19,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 54,
+    "vighati": 52
+   },
+   "karana": {
+    "ghati": 27,
+    "vighati": 29
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-14",
+   "weekday": "Saturday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 48,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 28,
+     "vighati": 51,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 56,
+    "vighati": 12
+   },
+   "karana": {
+    "ghati": 0,
+    "vighati": 8
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-15",
+   "weekday": "Sunday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 48,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 5,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 57,
+    "vighati": 9
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-16",
+   "weekday": "Monday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 42,
+     "vighati": 10,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 40,
+     "vighati": 42,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 57,
+    "vighati": 32
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 59
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-17",
+   "weekday": "Tuesday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [],
+   "nakshatra": [
+    {
+     "ghati": 45,
+     "vighati": 22,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 57,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 51
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-18",
+   "weekday": "Wednesday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 47,
+     "vighati": 43,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 48,
+     "vighati": 54,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 55,
+    "vighati": 47
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-19",
+   "weekday": "Thursday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 48,
+     "vighati": 37,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 51,
+     "vighati": 12,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 53,
+    "vighati": 26
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 10
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-20",
+   "weekday": "Friday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 48,
+     "vighati": 16,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 16,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 50,
+    "vighati": 8
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 26
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-21",
+   "weekday": "Saturday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 46,
+     "vighati": 40,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 8,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 45,
+    "vighati": 53
+   },
+   "karana": {
+    "ghati": 17,
+    "vighati": 28
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-22",
+   "weekday": "Sunday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 57,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 50,
+     "vighati": 54,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 41
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-23",
+   "weekday": "Monday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 40,
+     "vighati": 12,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 48,
+     "vighati": 44,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 34,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-24",
+   "weekday": "Tuesday",
+   "masa": "kartika",
+   "paksha": "shukla",
+   "source_page": 45,
+   "tithi": [
+    {
+     "ghati": 35,
+     "vighati": 42,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 45,
+     "vighati": 47,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 28,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 57
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-25",
+   "weekday": "Wednesday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 30,
+     "vighati": 33,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 14,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 55
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-26",
+   "weekday": "Thursday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 24,
+     "vighati": 55,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 38,
+     "vighati": 16,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 13,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 24,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-27",
+   "weekday": "Friday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 19,
+     "vighati": 2,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 34,
+     "vighati": 6,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 32
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 6
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-28",
+   "weekday": "Saturday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 6,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 29,
+     "vighati": 54,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 48
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 6
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-29",
+   "weekday": "Sunday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 7,
+     "vighati": 20,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 25,
+     "vighati": 58,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 42,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 20
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-11-30",
+   "weekday": "Monday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 1,
+     "vighati": 55,
+     "name": "shashthi"
+    },
+    {
+     "ghati": 55,
+     "vighati": 9,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 27,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 35,
+    "vighati": 4
+   },
+   "karana": {
+    "ghati": 1,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-01",
+   "weekday": "Tuesday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 52,
+     "vighati": 55,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 19,
+     "vighati": 32,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 28,
+    "vighati": 22
+   },
+   "karana": {
+    "ghati": 24,
+    "vighati": 2
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-02",
+   "weekday": "Wednesday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 49,
+     "vighati": 41,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 25,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 22
+   },
+   "karana": {
+    "ghati": 21,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-03",
+   "weekday": "Thursday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 47,
+     "vighati": 32,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 13,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 8
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 36
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-04",
+   "weekday": "Friday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 46,
+     "vighati": 32,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 9,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 12,
+    "vighati": 47
+   },
+   "karana": {
+    "ghati": 17,
+    "vighati": 2
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-05",
+   "weekday": "Saturday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 46,
+     "vighati": 49,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 14,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 9,
+    "vighati": 22
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 40
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-06",
+   "weekday": "Sunday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 48,
+     "vighati": 24,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 19,
+     "vighati": 37,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 17,
+    "vighati": 36
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-07",
+   "weekday": "Monday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 51,
+     "vighati": 12,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 23,
+     "vighati": 11,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 19,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-08",
+   "weekday": "Tuesday",
+   "masa": "kartika",
+   "paksha": "krishna",
+   "source_page": 46,
+   "tithi": [
+    {
+     "ghati": 55,
+     "vighati": 6,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 27,
+     "vighati": 54,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 3
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 9
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-09",
+   "weekday": "Wednesday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 59,
+     "vighati": 54,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 33,
+     "vighati": 32,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 19
+   },
+   "karana": {
+    "ghati": 27,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-10",
+   "weekday": "Thursday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 39,
+     "vighati": 48,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 29,
+    "vighati": 57
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-11",
+   "weekday": "Friday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 12,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 46,
+     "vighati": 21,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 12
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-12",
+   "weekday": "Saturday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 10,
+     "vighati": 34,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 42,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 8,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-13",
+   "weekday": "Sunday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 15,
+     "vighati": 38,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 58,
+     "vighati": 29,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 9,
+    "vighati": 54
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 38
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-14",
+   "weekday": "Monday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 19,
+     "vighati": 57,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 10,
+    "vighati": 29
+   },
+   "karana": {
+    "ghati": 19,
+    "vighati": 57
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-15",
+   "weekday": "Tuesday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 18,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 3,
+     "vighati": 24,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 10,
+    "vighati": 19
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-16",
+   "weekday": "Wednesday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 25,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 7,
+     "vighati": 12,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 9,
+    "vighati": 15
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 25
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-17",
+   "weekday": "Thursday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 26,
+     "vighati": 18,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 9,
+     "vighati": 48,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 16
+   },
+   "karana": {
+    "ghati": 26,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-18",
+   "weekday": "Friday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 53,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 11,
+     "vighati": 10,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 4,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-19",
+   "weekday": "Saturday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 24,
+     "vighati": 16,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 11,
+     "vighati": 20,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 0,
+    "vighati": 15
+   },
+   "karana": {
+    "ghati": 55,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-20",
+   "weekday": "Sunday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 21,
+     "vighati": 30,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 21,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 36
+   },
+   "karana": {
+    "ghati": 21,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-21",
+   "weekday": "Monday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 17,
+     "vighati": 45,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 8,
+     "vighati": 23,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 43,
+    "vighati": 10
+   },
+   "karana": {
+    "ghati": 17,
+    "vighati": 45
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": "Tuesday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 14,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 5,
+     "vighati": 36,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 14
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-23",
+   "weekday": "Wednesday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 8,
+     "vighati": 3,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 2,
+     "vighati": 11,
+     "name": "rohini"
+    },
+    {
+     "ghati": 56,
+     "vighati": 9,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 28,
+    "vighati": 39
+   },
+   "karana": {
+    "ghati": 8,
+    "vighati": 3
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-24",
+   "weekday": "Thursday",
+   "masa": "margashirsha",
+   "paksha": "shukla",
+   "source_page": 47,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 27,
+     "name": "purnima"
+    },
+    {
+     "ghati": 54,
+     "vighati": 9,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 54,
+     "vighati": 10,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 53
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 27
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": "Friday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 50,
+     "vighati": 42,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 49,
+     "vighati": 59,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 12,
+    "vighati": 58
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 25
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-26",
+   "weekday": "Saturday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 45,
+     "vighati": 0,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 45,
+     "vighati": 59,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-27",
+   "weekday": "Sunday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 39,
+     "vighati": 40,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 20,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 50,
+    "vighati": 0
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 20
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-28",
+   "weekday": "Monday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 53,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 39,
+     "vighati": 17,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 43,
+    "vighati": 6
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 16
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-29",
+   "weekday": "Tuesday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 30,
+     "vighati": 51,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 36,
+     "vighati": 57,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 52
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-30",
+   "weekday": "Wednesday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 27,
+     "vighati": 45,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 33,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 31,
+    "vighati": 18
+   },
+   "karana": {
+    "ghati": 27,
+    "vighati": 45
+   },
+   "review_required": true
+  },
+  {
+   "date": "2026-12-31",
+   "weekday": "Thursday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 43,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 14,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 26,
+    "vighati": 37
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 43
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-01",
+   "weekday": "Friday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 24,
+     "vighati": 53,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 36,
+     "vighati": 3,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 53
+   },
+   "karana": {
+    "ghati": 24,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-02",
+   "weekday": "Saturday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 25,
+     "vighati": 19,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 38,
+     "vighati": 7,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 8
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 19
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-03",
+   "weekday": "Sunday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 27,
+     "vighati": 2,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 25,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 27,
+    "vighati": 2
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-04",
+   "weekday": "Monday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 30,
+     "vighati": 0,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 45,
+     "vighati": 55,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 30,
+    "vighati": 0
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": "Tuesday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 2,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 51,
+     "vighati": 22,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 32
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 1
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-06",
+   "weekday": "Wednesday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 52,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 57,
+     "vighati": 32,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 27
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-07",
+   "weekday": "Thursday",
+   "masa": "margashirsha",
+   "paksha": "krishna",
+   "source_page": 48,
+   "tithi": [
+    {
+     "ghati": 44,
+     "vighati": 16,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 23
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-08",
+   "weekday": "Friday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 49,
+     "vighati": 40,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 4,
+     "vighati": 4,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 43
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 58
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-09",
+   "weekday": "Saturday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 54,
+     "vighati": 41,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 31,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 54
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 10
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-10",
+   "weekday": "Sunday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 59,
+     "vighati": 0,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 29,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 40
+   },
+   "karana": {
+    "ghati": 26,
+    "vighati": 50
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-11",
+   "weekday": "Monday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 21,
+     "vighati": 39,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 47
+   },
+   "karana": {
+    "ghati": 29,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-12",
+   "weekday": "Tuesday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 14,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 25,
+     "vighati": 45,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 22,
+    "vighati": 3
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 14
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-13",
+   "weekday": "Wednesday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 18,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 28,
+     "vighati": 38,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 24
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-14",
+   "weekday": "Thursday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 5,
+     "vighati": 3,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 30,
+     "vighati": 18,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 3
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": "Friday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 34,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 30,
+     "vighati": 44,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 14,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-16",
+   "weekday": "Saturday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 2,
+     "vighati": 48,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 30,
+     "vighati": 3,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 9,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 2,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-17",
+   "weekday": "Sunday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 0,
+     "vighati": 1,
+     "name": "navami"
+    },
+    {
+     "ghati": 56,
+     "vighati": 11,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 28,
+     "vighati": 18,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 4,
+    "vighati": 6
+   },
+   "karana": {
+    "ghati": 53,
+    "vighati": 48
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-18",
+   "weekday": "Monday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 51,
+     "vighati": 36,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 25,
+     "vighati": 44,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 51,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-19",
+   "weekday": "Tuesday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 46,
+     "vighati": 22,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 23,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 43,
+    "vighati": 47
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 59
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-20",
+   "weekday": "Wednesday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 40,
+     "vighati": 46,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 18,
+     "vighati": 40,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 6
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-21",
+   "weekday": "Thursday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 54,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 14,
+     "vighati": 36,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 28,
+    "vighati": 16
+   },
+   "karana": {
+    "ghati": 7,
+    "vighati": 50
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-22",
+   "weekday": "Friday",
+   "masa": "pausha",
+   "paksha": "shukla",
+   "source_page": 49,
+   "tithi": [
+    {
+     "ghati": 29,
+     "vighati": 1,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 24,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 20,
+    "vighati": 21
+   },
+   "karana": {
+    "ghati": 29,
+    "vighati": 1
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-23",
+   "weekday": "Saturday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 21,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 21,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 12,
+    "vighati": 36
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 21
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-24",
+   "weekday": "Sunday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 3,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 2,
+     "vighati": 37,
+     "name": "ashlesha"
+    },
+    {
+     "ghati": 56,
+     "vighati": 48,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 7
+   },
+   "karana": null,
+   "review_required": true
+  },
+  {
+   "date": "2027-01-25",
+   "weekday": "Monday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 21,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 56,
+     "vighati": 54,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 51,
+    "vighati": 34
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 21
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-26",
+   "weekday": "Tuesday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 24,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 55,
+     "vighati": 17,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 45,
+    "vighati": 47
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 24
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-27",
+   "weekday": "Wednesday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 20,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 54,
+     "vighati": 41,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 51
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 20
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-28",
+   "weekday": "Thursday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 24,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 55,
+     "vighati": 15,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 24
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-29",
+   "weekday": "Friday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 3,
+     "vighati": 40,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 57,
+     "vighati": 3,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 33,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 3,
+    "vighati": 40
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-30",
+   "weekday": "Saturday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 4,
+     "vighati": 10,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 31,
+    "vighati": 39
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 10
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-01-31",
+   "weekday": "Sunday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 0,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 0,
+     "vighati": 3,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 30,
+    "vighati": 34
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 0
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-01",
+   "weekday": "Monday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 9,
+     "vighati": 4,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 4,
+     "vighati": 19,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 30,
+    "vighati": 19
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-02",
+   "weekday": "Tuesday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 13,
+     "vighati": 9,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 9,
+     "vighati": 35,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 30,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 9
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-03",
+   "weekday": "Wednesday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 4,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 15,
+     "vighati": 36,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 31,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-04",
+   "weekday": "Thursday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 27,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 7,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 33,
+    "vighati": 19
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 27
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-05",
+   "weekday": "Friday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 28,
+     "vighati": 49,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 28,
+     "vighati": 39,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 34,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-06",
+   "weekday": "Saturday",
+   "masa": "pausha",
+   "paksha": "krishna",
+   "source_page": 50,
+   "tithi": [
+    {
+     "ghati": 33,
+     "vighati": 47,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 34,
+     "vighati": 45,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 35,
+    "vighati": 37
+   },
+   "karana": {
+    "ghati": 1,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-07",
+   "weekday": "Sunday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 58,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 40,
+     "vighati": 8,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 0
+   },
+   "karana": {
+    "ghati": 5,
+    "vighati": 52
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-08",
+   "weekday": "Monday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 41,
+     "vighati": 15,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 44,
+     "vighati": 32,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 35,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 36
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-09",
+   "weekday": "Tuesday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 1,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 47,
+     "vighati": 43,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 34,
+    "vighati": 19
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 8
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-10",
+   "weekday": "Wednesday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 38,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 49,
+     "vighati": 40,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 32,
+    "vighati": 2
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 19
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-11",
+   "weekday": "Thursday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 1,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 50,
+     "vighati": 24,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 28,
+    "vighati": 46
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 19
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-12",
+   "weekday": "Friday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 41,
+     "vighati": 8,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 49,
+     "vighati": 58,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 24,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-13",
+   "weekday": "Saturday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 38,
+     "vighati": 14,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 48,
+     "vighati": 28,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 19,
+    "vighati": 24
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 41
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-14",
+   "weekday": "Sunday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 34,
+     "vighati": 18,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 46,
+     "vighati": 4,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 13,
+    "vighati": 29
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 16
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-15",
+   "weekday": "Monday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 29,
+     "vighati": 36,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 42,
+     "vighati": 58,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 54
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 51
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-16",
+   "weekday": "Tuesday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 24,
+     "vighati": 21,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 39,
+     "vighati": 18,
+     "name": "mrigashira"
+    }
+   ],
+   "yoga": {
+    "ghati": 52,
+    "vighati": 14
+   },
+   "karana": {
+    "ghati": 24,
+    "vighati": 21
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-17",
+   "weekday": "Wednesday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 41,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 18,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 44,
+    "vighati": 28
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 41
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-18",
+   "weekday": "Thursday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 12,
+     "vighati": 46,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 31,
+     "vighati": 7,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 36
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 46
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-19",
+   "weekday": "Friday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 52,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 27,
+     "vighati": 1,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 28,
+    "vighati": 50
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 52
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-20",
+   "weekday": "Saturday",
+   "masa": "magha",
+   "paksha": "shukla",
+   "source_page": 51,
+   "tithi": [
+    {
+     "ghati": 1,
+     "vighati": 11,
+     "name": "chaturdashi"
+    },
+    {
+     "ghati": 54,
+     "vighati": 43,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 23,
+     "vighati": 11,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 21,
+    "vighati": 16
+   },
+   "karana": {
+    "ghati": 1,
+    "vighati": 11
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-21",
+   "weekday": "Sunday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 51,
+     "vighati": 13,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 19,
+     "vighati": 51,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 14,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 58
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-22",
+   "weekday": "Monday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 47,
+     "vighati": 16,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 11,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 29
+   },
+   "karana": {
+    "ghati": 19,
+    "vighati": 14
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-23",
+   "weekday": "Tuesday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [],
+   "nakshatra": [
+    {
+     "ghati": 15,
+     "vighati": 22,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 1,
+    "vighati": 30
+   },
+   "karana": {
+    "ghati": 54,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-24",
+   "weekday": "Wednesday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 42,
+     "vighati": 21,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 14,
+     "vighati": 33,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 52,
+    "vighati": 0
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-25",
+   "weekday": "Thursday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 41,
+     "vighati": 39,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 14,
+     "vighati": 49,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 48,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 12,
+    "vighati": 0
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-26",
+   "weekday": "Friday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 42,
+     "vighati": 11,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 16,
+     "vighati": 18,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 46,
+    "vighati": 10
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-27",
+   "weekday": "Saturday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 44,
+     "vighati": 3,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 19,
+     "vighati": 5,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 44,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 13,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-02-28",
+   "weekday": "Sunday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 47,
+     "vighati": 7,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 23,
+     "vighati": 2,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 44,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 35
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-01",
+   "weekday": "Monday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 51,
+     "vighati": 12,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 28,
+     "vighati": 5,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 44,
+    "vighati": 51
+   },
+   "karana": {
+    "ghati": 19,
+    "vighati": 9
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-02",
+   "weekday": "Tuesday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 56,
+     "vighati": 5,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 33,
+     "vighati": 58,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 45,
+    "vighati": 51
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 38
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-03",
+   "weekday": "Wednesday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 40,
+     "vighati": 24,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 47,
+    "vighati": 7
+   },
+   "karana": {
+    "ghati": 28,
+    "vighati": 2
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-04",
+   "weekday": "Thursday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 1,
+     "vighati": 24,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 46,
+     "vighati": 59,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 48,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 1,
+    "vighati": 24
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-05",
+   "weekday": "Friday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 42,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 53,
+     "vighati": 13,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 42
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-06",
+   "weekday": "Saturday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 11,
+     "vighati": 34,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 58,
+     "vighati": 48,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 50,
+    "vighati": 30
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-07",
+   "weekday": "Sunday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 15,
+     "vighati": 39,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 50,
+    "vighati": 27
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 39
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-08",
+   "weekday": "Monday",
+   "masa": "magha",
+   "paksha": "krishna",
+   "source_page": 52,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 37,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 3,
+     "vighati": 27,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 49,
+    "vighati": 31
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 37
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-09",
+   "weekday": "Tuesday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 23,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 56,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 47,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 23
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-10",
+   "weekday": "Wednesday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 53,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 9,
+     "vighati": 10,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 44,
+    "vighati": 43
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 53
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-11",
+   "weekday": "Thursday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 7,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 11,
+     "name": "revati"
+    }
+   ],
+   "yoga": {
+    "ghati": 40,
+    "vighati": 51
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 7
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-12",
+   "weekday": "Friday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 9,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 10,
+     "vighati": 2,
+     "name": "ashwini"
+    }
+   ],
+   "yoga": {
+    "ghati": 36,
+    "vighati": 6
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 9
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-13",
+   "weekday": "Saturday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 15,
+     "vighati": 5,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 8,
+     "vighati": 47,
+     "name": "bharani"
+    }
+   ],
+   "yoga": {
+    "ghati": 30,
+    "vighati": 27
+   },
+   "karana": {
+    "ghati": 15,
+    "vighati": 5
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-14",
+   "weekday": "Sunday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 11,
+     "vighati": 4,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 34,
+     "name": "krittika"
+    }
+   ],
+   "yoga": {
+    "ghati": 24,
+    "vighati": 6
+   },
+   "karana": {
+    "ghati": 11,
+    "vighati": 4
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-15",
+   "weekday": "Monday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 6,
+     "vighati": 18,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 3,
+     "vighati": 36,
+     "name": "rohini"
+    }
+   ],
+   "yoga": {
+    "ghati": 17,
+    "vighati": 10
+   },
+   "karana": {
+    "ghati": 6,
+    "vighati": 18
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-16",
+   "weekday": "Tuesday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 0,
+     "vighati": 56,
+     "name": "ashtami"
+    },
+    {
+     "ghati": 54,
+     "vighati": 16,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 0,
+     "vighati": 3,
+     "name": "mrigashira"
+    },
+    {
+     "ghati": 56,
+     "vighati": 3,
+     "name": "ardra"
+    }
+   ],
+   "yoga": {
+    "ghati": 9,
+    "vighati": 50
+   },
+   "karana": null,
+   "review_required": true
+  },
+  {
+   "date": "2027-03-17",
+   "weekday": "Wednesday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 49,
+     "vighati": 14,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 51,
+     "vighati": 59,
+     "name": "punarvasu"
+    }
+   ],
+   "yoga": {
+    "ghati": 2,
+    "vighati": 11
+   },
+   "karana": {
+    "ghati": 52,
+    "vighati": 13
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-18",
+   "weekday": "Thursday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 43,
+     "vighati": 16,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 47,
+     "vighati": 51,
+     "name": "pushya"
+    }
+   ],
+   "yoga": {
+    "ghati": 46,
+    "vighati": 41
+   },
+   "karana": {
+    "ghati": 16,
+    "vighati": 15
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-19",
+   "weekday": "Friday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 31,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 43,
+     "vighati": 57,
+     "name": "ashlesha"
+    }
+   ],
+   "yoga": {
+    "ghati": 39,
+    "vighati": 4
+   },
+   "karana": {
+    "ghati": 10,
+    "vighati": 23
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-20",
+   "weekday": "Saturday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 11,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 40,
+     "vighati": 30,
+     "name": "magha"
+    }
+   ],
+   "yoga": {
+    "ghati": 31,
+    "vighati": 49
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 51
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-21",
+   "weekday": "Sunday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 27,
+     "vighati": 29,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 37,
+     "vighati": 41,
+     "name": "purva_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 25,
+    "vighati": 4
+   },
+   "karana": {
+    "ghati": 27,
+    "vighati": 29
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-22",
+   "weekday": "Monday",
+   "masa": "phalguna",
+   "paksha": "shukla",
+   "source_page": 53,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 30,
+     "name": "purnima"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 37,
+     "name": "uttara_phalguni"
+    }
+   ],
+   "yoga": {
+    "ghati": 18,
+    "vighati": 59
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-23",
+   "weekday": "Tuesday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 30,
+     "name": "pratipada"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 34,
+     "vighati": 33,
+     "name": "hasta"
+    }
+   ],
+   "yoga": {
+    "ghati": 13,
+    "vighati": 35
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 30
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-24",
+   "weekday": "Wednesday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 34,
+     "name": "dvitiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 34,
+     "vighati": 35,
+     "name": "chitra"
+    }
+   ],
+   "yoga": {
+    "ghati": 9,
+    "vighati": 4
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 34
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-25",
+   "weekday": "Thursday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 17,
+     "vighati": 49,
+     "name": "tritiya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 35,
+     "vighati": 50,
+     "name": "swati"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 28
+   },
+   "karana": {
+    "ghati": 17,
+    "vighati": 49
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-26",
+   "weekday": "Friday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 18,
+     "vighati": 21,
+     "name": "chaturthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 38,
+     "vighati": 18,
+     "name": "vishakha"
+    }
+   ],
+   "yoga": {
+    "ghati": 2,
+    "vighati": 54
+   },
+   "karana": {
+    "ghati": 18,
+    "vighati": 21
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-27",
+   "weekday": "Saturday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 20,
+     "vighati": 12,
+     "name": "panchami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 41,
+     "vighati": 59,
+     "name": "anuradha"
+    }
+   ],
+   "yoga": {
+    "ghati": 1,
+    "vighati": 18
+   },
+   "karana": {
+    "ghati": 20,
+    "vighati": 12
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-28",
+   "weekday": "Sunday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 23,
+     "vighati": 12,
+     "name": "shashthi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 6,
+     "vighati": 51,
+     "name": "jyeshtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 0,
+    "vighati": 43
+   },
+   "karana": {
+    "ghati": 23,
+    "vighati": 12
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-29",
+   "weekday": "Monday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 27,
+     "vighati": 16,
+     "name": "saptami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 52,
+     "vighati": 32,
+     "name": "mula"
+    }
+   ],
+   "yoga": {
+    "ghati": 0,
+    "vighati": 56
+   },
+   "karana": {
+    "ghati": 27,
+    "vighati": 16
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-30",
+   "weekday": "Tuesday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 32,
+     "vighati": 5,
+     "name": "ashtami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 58,
+     "vighati": 52,
+     "name": "purva_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 1,
+    "vighati": 51
+   },
+   "karana": {
+    "ghati": 29,
+    "vighati": 40
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-03-31",
+   "weekday": "Wednesday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 37,
+     "vighati": 20,
+     "name": "navami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 60,
+     "vighati": 0,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 3,
+    "vighati": 12
+   },
+   "karana": {
+    "ghati": 4,
+    "vighati": 42
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-04-01",
+   "weekday": "Thursday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 42,
+     "vighati": 33,
+     "name": "dashami"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 5,
+     "vighati": 27,
+     "name": "uttara_ashadha"
+    }
+   ],
+   "yoga": {
+    "ghati": 4,
+    "vighati": 44
+   },
+   "karana": {
+    "ghati": 9,
+    "vighati": 56
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-04-02",
+   "weekday": "Friday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 47,
+     "vighati": 17,
+     "name": "ekadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 11,
+     "vighati": 49,
+     "name": "shravana"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 5
+   },
+   "karana": {
+    "ghati": 14,
+    "vighati": 55
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-04-03",
+   "weekday": "Saturday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 51,
+     "vighati": 13,
+     "name": "dvadashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 17,
+     "vighati": 35,
+     "name": "dhanishtha"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 57
+   },
+   "karana": {
+    "ghati": 19,
+    "vighati": 15
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-04-04",
+   "weekday": "Sunday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 54,
+     "vighati": 8,
+     "name": "trayodashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 22,
+     "vighati": 27,
+     "name": "shatabhisha"
+    }
+   ],
+   "yoga": {
+    "ghati": 7,
+    "vighati": 12
+   },
+   "karana": {
+    "ghati": 22,
+    "vighati": 40
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-04-05",
+   "weekday": "Monday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 55,
+     "vighati": 48,
+     "name": "chaturdashi"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 26,
+     "vighati": 15,
+     "name": "purva_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 6,
+    "vighati": 38
+   },
+   "karana": {
+    "ghati": 24,
+    "vighati": 58
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-04-06",
+   "weekday": "Tuesday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [
+    {
+     "ghati": 56,
+     "vighati": 9,
+     "name": "amavasya"
+    }
+   ],
+   "nakshatra": [
+    {
+     "ghati": 28,
+     "vighati": 46,
+     "name": "uttara_bhadrapada"
+    }
+   ],
+   "yoga": {
+    "ghati": 5,
+    "vighati": 3
+   },
+   "karana": {
+    "ghati": 25,
+    "vighati": 58
+   },
+   "review_required": true
+  },
+  {
+   "date": "2027-04-07",
+   "weekday": "Wednesday",
+   "masa": "phalguna",
+   "paksha": "krishna",
+   "source_page": 54,
+   "tithi": [],
+   "nakshatra": [],
+   "yoga": {
+    "ghati": 55,
+    "vighati": 17
+   },
+   "karana": {
+    "ghati": 30,
+    "vighati": 4
+   },
+   "review_required": true
+  }
+ ]
+}
