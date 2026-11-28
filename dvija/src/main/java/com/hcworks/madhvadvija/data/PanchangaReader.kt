@@ -6,7 +6,7 @@ import com.hcworks.madhvadvija.domain.PanchangaYear
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Reads a panchanga JSON file (the format of assets/panchanga/*.json) into [PanchangaYear]. */
+/** Reads a panchanga JSON file (the format of the files in assets/panchanga) into [PanchangaYear]. */
 object PanchangaReader {
 
     fun read(json: String): PanchangaYear {
