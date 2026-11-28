@@ -44,6 +44,7 @@ import com.hcworks.madhvadvija.ui.practice.PracticeViewModel
 import com.hcworks.madhvadvija.ui.progress.ProgressScreen
 import com.hcworks.madhvadvija.ui.progress.ProgressViewModel
 import com.hcworks.madhvadvija.ui.resources.ResourcesScreen
+import com.hcworks.madhvadvija.ui.resources.ResourcesViewModel
 import com.hcworks.madhvadvija.ui.settings.SettingsScreen
 import com.hcworks.madhvadvija.ui.settings.SettingsViewModel
 import com.hcworks.madhvadvija.designsystem.DvijaText
@@ -133,7 +134,8 @@ private fun MainShell(container: AppContainer) {
                 ProgressScreen(progress)
             }
             composable(Destination.RESOURCES.route) {
-                ResourcesScreen()
+                val resources: ResourcesViewModel = viewModel { ResourcesViewModel(container) }
+                ResourcesScreen(resources)
             }
         }
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {

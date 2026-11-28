@@ -189,7 +189,7 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Known gaps (kept as nulls, not filled):** 3 days without a tithi, 1 day without yoga, 6 days without karana, 4 nakshatra entries without a name.
 - **Code:** `domain/Panchanga.kt` (types and `PanchangaRules.problems`: consecutive dates, weekday against the calendar, ghati and vighati ranges), `data/PanchangaReader.kt` (JSON via `org.json`), `PanchangaYearTest`.
 - **Shared list:** `PanchangaTraditions` has a Sringeri entry (`sringeri_sharada`). Its Kannada name and the publisher URL are not in the source; the URL is empty until confirmed.
-- **Not shown in the app.** The data is displayed only after its status is `verified`, which needs a check against the printed panchanga (spec sections 6 and 16).
+- **Shown in the app (owner decision):** the Resources tab shows one day at a time (previous, today, next): masa and paksha, tithi and nakshatra with end times ("next day" after midnight), yoga, karana, sunrise and sunset, with the source and a review notice. The year is still marked as not verified.
 - **Checked:** the data's dates, weekdays and ranges pass the rules in Python. `PanchangaRules` and `PanchangaTraditionsTest` pass when compiled with the bundled Kotlin compiler (3 and 2 tests). `PanchangaYearTest` needs `org.json` and the Android build, so it has not been run.
 
 ## Japa presets and milestones (owner list)
