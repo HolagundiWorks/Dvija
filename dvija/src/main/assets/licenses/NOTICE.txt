@@ -27,4 +27,8 @@ Sri Sringeri Sharada Peetham panchanga, Paraabhava samvatsara (2026-27), Surya S
 cross-checked against the Peetham's digital panchanga (panchangam.sringeri.net). Published by the Sri Sringeri
 Math administration, Sringeri. Used for reference; review and redistribution permission are pending.
 
+The calculated panchanga is fetched at run time from the Panchanga API Engine
+(https://github.com/HolagundiWorks/Panchanga-API-Engine, AGPL-3.0; Swiss Ephemeris via PySwissEph). Only the date and
+the chosen place are sent.
+
 No personal data, ritual procedure or mantra text is bundled in this application.

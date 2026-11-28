@@ -1,0 +1,132 @@
+{
+ "schema_version": "1.0.0",
+ "date": "2026-11-30",
+ "institution_id": null,
+ "sampradaya": null,
+ "calculation_profile": {
+  "method": "drigganita",
+  "ayanamsha": "lahiri",
+  "ephemeris": "swiss_ephemeris_moshier",
+  "ephemeris_version": "2.10.03",
+  "solar_horizon": "apparent_upper_limb",
+  "elevation_m": 0,
+  "latitude": 13.4198,
+  "longitude": 75.2567,
+  "timezone": "Asia/Kolkata",
+  "day_boundary": "sunrise"
+ },
+ "source": null,
+ "published": null,
+ "calculated": {
+  "engine_version": "0.1.0",
+  "vara": "Monday",
+  "sunrise": "2026-11-30T06:35:28.209+05:30",
+  "sunset": "2026-11-30T17:59:30.829+05:30",
+  "next_sunrise": "2026-12-01T06:36:00.442+05:30",
+  "sun_longitude": 223.58919194469803,
+  "moon_longitude": 118.19009610792195,
+  "at_sunrise": {
+   "tithi": {
+    "index": 22,
+    "paksha": "Krishna"
+   },
+   "nakshatra": {
+    "index": 9
+   },
+   "yoga": {
+    "index": 26
+   },
+   "karana": {
+    "index": 42,
+    "name": "Vishti"
+   },
+   "nakshatra_pada": {
+    "index": 36,
+    "nakshatra": 9,
+    "pada": 4
+   }
+  },
+  "transitions": {
+   "tithi": [
+    {
+     "at": "2026-12-01T00:12:11.352+05:30",
+     "enters": {
+      "index": 23,
+      "paksha": "Krishna"
+     }
+    }
+   ],
+   "nakshatra": [
+    {
+     "at": "2026-11-30T09:42:30.249+05:30",
+     "enters": {
+      "index": 10
+     }
+    }
+   ],
+   "yoga": [
+    {
+     "at": "2026-11-30T14:27:29.205+05:30",
+     "enters": {
+      "index": 27
+     }
+    }
+   ],
+   "karana": [
+    {
+     "at": "2026-11-30T12:55:00.395+05:30",
+     "enters": {
+      "index": 43,
+      "name": "Bava"
+     }
+    },
+    {
+     "at": "2026-12-01T00:12:11.352+05:30",
+     "enters": {
+      "index": 44,
+      "name": "Balava"
+     }
+    }
+   ],
+   "nakshatra_pada": [
+    {
+     "at": "2026-11-30T09:42:30.249+05:30",
+     "enters": {
+      "index": 37,
+      "nakshatra": 10,
+      "pada": 1
+     }
+    },
+    {
+     "at": "2026-11-30T15:28:42.484+05:30",
+     "enters": {
+      "index": 38,
+      "nakshatra": 10,
+      "pada": 2
+     }
+    },
+    {
+     "at": "2026-11-30T21:17:10.949+05:30",
+     "enters": {
+      "index": 39,
+      "nakshatra": 10,
+      "pada": 3
+     }
+    },
+    {
+     "at": "2026-12-01T03:07:55.920+05:30",
+     "enters": {
+      "index": 40,
+      "nakshatra": 10,
+      "pada": 4
+     }
+    }
+   ]
+  }
+ },
+ "verification": {
+  "status": "pending",
+  "discrepancies": [],
+  "reviewed_by": null
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "schema_version": "1.0.0",
+ "date": "2026-03-27",
+ "dataset_id": "parabhava",
+ "verification_status": "imported_unreviewed",
+ "source": "https://github.com/HolagundiWorks/MadhvaNidhi/blob/15eb7af4c3759f83c9c46392772a5b4a8ee0e8f3/app/src/main/assets/madhwa/festivals.json",
+ "labels": {
+  "sa": "श्रीरामनवमी",
+  "kn": "ಶ್ರೀ ರಾಮನವಮಿ",
+  "en": "Sri Ramanavami"
+ }
+}

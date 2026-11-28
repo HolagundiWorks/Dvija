@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- No INTERNET permission: the app is offline-only (spec section 2). Notifications are optional and requested only on user action. -->
+    <!-- INTERNET is used only for the calculated panchanga (Panchanga API): the date and the chosen place are sent, never the
+         user's records. Practice tracking works offline. Notifications are optional and requested only on user action. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application

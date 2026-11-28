@@ -25,6 +25,14 @@ android {
         versionCode = 2
         versionName = "2.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Base URL of the Panchanga API Engine (github.com/HolagundiWorks/Panchanga-API-Engine), for example
+        // https://panchanga.example.org. Set the Gradle property panchangaApiBaseUrl or the environment variable
+        // PANCHANGA_API_BASE_URL. Left empty, the app shows no calculated panchanga and makes no network calls.
+        val panchangaApiBaseUrl = (findProperty("panchangaApiBaseUrl") as String?)
+            ?: System.getenv("PANCHANGA_API_BASE_URL")
+            ?: ""
+        buildConfigField("String", "PANCHANGA_API_BASE_URL", "\"$panchangaApiBaseUrl\"")
     }
 
     signingConfigs {
