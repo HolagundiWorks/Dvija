@@ -199,3 +199,4 @@ Source of truth: `FINAL_DEVELOPER_SPEC.md` (v1.0). Decisions from the owner, 202
 - **Code:** `domain/JapaTargets.kt` (presets, milestones, progress, Indian digit grouping), `ui/components/JapaLabels.kt`, `PracticeSessionDao.observeLifetimeCount`, Settings `GoalField`, Dashboard `JapaCard`.
 - **Checked here:** `JapaTargetsTest` (5 tests) passes with the bundled Kotlin compiler; `NoRawValuesTest` passes; every new string resource exists.
 - **Not checked:** the Android build and the screens on a device (no Android SDK here).
+- **Japa screen (added):** each japa card also shows the lifetime count, the last milestone reached and the next one with a progress bar (shared `JapaMilestoneProgress`, also used on the dashboard). The daily goal shows its preset name. Fixed: the Japa screen read only the Nama goal, once per day; it now observes both goals live.

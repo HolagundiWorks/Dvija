@@ -1,5 +1,6 @@
 ﻿package com.hcworks.madhvadvija.ui.practice
 
+import com.hcworks.madhvadvija.domain.JapaTargets
 import com.hcworks.madhvadvija.domain.PracticeRules
 
 import com.hcworks.madhvadvija.designsystem.Grid
@@ -37,7 +38,9 @@ import com.hcworks.madhvadvija.designsystem.FilledItemIcon
 import com.hcworks.madhvadvija.designsystem.OutlinedItemIcon
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.SectionTitle
+import com.hcworks.madhvadvija.ui.components.JapaMilestoneProgress
 import com.hcworks.madhvadvija.ui.components.StateGlyph
+import com.hcworks.madhvadvija.ui.components.japaGoalText
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import androidx.compose.foundation.layout.width
 import com.hcworks.madhvadvija.designsystem.DvijaText
@@ -104,8 +107,9 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                     return@DashCard
                 }
                 DvijaText(stringResource(R.string.practice_count_today, row.total), style = MaterialTheme.typography.titleMedium)
+                val goalText = japaGoalText(row.goal)
                 DvijaText(
-                    row.goal?.let { stringResource(R.string.practice_goal, it) } ?: stringResource(R.string.practice_no_goal),
+                    goalText?.let { stringResource(R.string.practice_goal_text, it) } ?: stringResource(R.string.practice_no_goal),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -121,6 +125,10 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
                 }
                 Spacer(Modifier.height(Space.S8))
                 ToggleRow(stringResource(R.string.practice_mark_complete), row.state, { viewModel.toggle(id, RitualPeriod.ANYTIME) }, id)
+                Spacer(Modifier.height(Space.S8))
+                val lifetime = state.lifetimeOf(id)
+                DvijaText(stringResource(R.string.practice_lifetime, JapaTargets.indianGrouping(lifetime)), style = MaterialTheme.typography.bodyMedium)
+                JapaMilestoneProgress(lifetime, testTag = "practice_milestone_$id")
             }
         }
         listOf("svadhyaya" to R.string.activity_svadhyaya, "stotra" to R.string.activity_stotra).forEach { (id, title) ->

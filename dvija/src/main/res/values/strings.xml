@@ -108,7 +108,8 @@
     <string name="practice_notice_nityanushthana">Record what you have done today. Ritual steps are not shown here: they appear only from verified references.</string>
     <string name="practice_notice_pathana">Counts are your own records. Gayatri and Nama Japa are counted separately and never added together.</string>
     <string name="practice_count_today">Count today: %1$d</string>
-    <string name="practice_goal">Your goal: %1$d</string>
+    <string name="practice_goal_text">Your goal: %1$s</string>
+    <string name="practice_lifetime">Lifetime count: %1$s</string>
     <string name="practice_no_goal">No personal goal set.</string>
     <string name="practice_add_count">+%1$d</string>
     <string name="action_add_count">Add %1$d</string>
