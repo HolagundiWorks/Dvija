@@ -11,7 +11,8 @@
   "Last page includes next samvatsara dates; page-level masa and paksha may not apply to those rows.",
   "No times calculated or converted.",
   "Bundled as structured fields only. Source labels, clock strings and legacy row text were removed (garbled legacy encoding).",
-  "Not shown in the app until reviewed against the publisher's printed panchanga."
+  "Not shown in the app until reviewed against the publisher's printed panchanga.",
+  "Yoga names are derived from the cyclic order of the source labels, anchored on 19 Mar 2026 (Shukla, verified against the printed row) and checked against 21 Mar 2026 (Aindra, verified). Karana names are not set: the label-to-name mapping conflicts between two verified rows."
  ],
  "days": [
   {
@@ -41,7 +42,8 @@
    ],
    "yoga": {
     "ghati": 48,
-    "vighati": 57
+    "vighati": 57,
+    "name": "shukla"
    },
    "karana": null,
    "review_required": true
@@ -68,7 +70,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 0
+    "vighati": 0,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 25,
@@ -98,7 +101,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 24
+    "vighati": 24,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 21,
@@ -128,7 +132,8 @@
    ],
    "yoga": {
     "ghati": 29,
-    "vighati": 19
+    "vighati": 19,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 16,
@@ -158,7 +163,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 48
+    "vighati": 48,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 10,
@@ -188,7 +194,8 @@
    ],
    "yoga": {
     "ghati": 14,
-    "vighati": 5
+    "vighati": 5,
+    "name": "priti"
    },
    "karana": {
     "ghati": 4,
@@ -218,7 +225,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 17
+    "vighati": 17,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 52,
@@ -248,7 +256,8 @@
    ],
    "yoga": {
     "ghati": 51,
-    "vighati": 12
+    "vighati": 12,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 20,
@@ -278,7 +287,8 @@
    ],
    "yoga": {
     "ghati": 44,
-    "vighati": 13
+    "vighati": 13,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 14,
@@ -308,7 +318,8 @@
    ],
    "yoga": {
     "ghati": 37,
-    "vighati": 46
+    "vighati": 46,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 9,
@@ -338,7 +349,8 @@
    ],
    "yoga": {
     "ghati": 31,
-    "vighati": 59
+    "vighati": 59,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 5,
@@ -368,7 +380,8 @@
    ],
    "yoga": {
     "ghati": 27,
-    "vighati": 2
+    "vighati": 2,
+    "name": "shula"
    },
    "karana": {
     "ghati": 2,
@@ -403,7 +416,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 58
+    "vighati": 58,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 0,
@@ -433,7 +447,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 52
+    "vighati": 52,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 29,
@@ -463,7 +478,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 44
+    "vighati": 44,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 0,
@@ -493,7 +509,8 @@
    ],
    "yoga": {
     "ghati": 16,
-    "vighati": 38
+    "vighati": 38,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 1,
@@ -523,7 +540,8 @@
    ],
    "yoga": {
     "ghati": 16,
-    "vighati": 28
+    "vighati": 28,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 4,
@@ -553,7 +571,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 3
+    "vighati": 3,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 8,
@@ -583,7 +602,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 13
+    "vighati": 13,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 13,
@@ -613,7 +633,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 42
+    "vighati": 42,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 18,
@@ -643,7 +664,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 11
+    "vighati": 11,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 23,
@@ -673,7 +695,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 23
+    "vighati": 23,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 28,
@@ -703,7 +726,8 @@
    ],
    "yoga": {
     "ghati": 23,
-    "vighati": 3
+    "vighati": 3,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 0,
@@ -733,7 +757,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 55
+    "vighati": 55,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 4,
@@ -763,7 +788,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 55
+    "vighati": 55,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 6,
@@ -793,7 +819,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 50
+    "vighati": 50,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 7,
@@ -823,7 +850,8 @@
    ],
    "yoga": {
     "ghati": 16,
-    "vighati": 54
+    "vighati": 54,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 7,
@@ -853,7 +881,8 @@
    ],
    "yoga": {
     "ghati": 12,
-    "vighati": 55
+    "vighati": 55,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 6,
@@ -883,7 +912,8 @@
    ],
    "yoga": {
     "ghati": 8,
-    "vighati": 4
+    "vighati": 4,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 3,
@@ -913,7 +943,8 @@
    ],
    "yoga": {
     "ghati": 2,
-    "vighati": 21
+    "vighati": 21,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 53,
@@ -943,7 +974,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 5
+    "vighati": 5,
+    "name": "priti"
    },
    "karana": {
     "ghati": 23,
@@ -973,7 +1005,8 @@
    ],
    "yoga": {
     "ghati": 41,
-    "vighati": 44
+    "vighati": 44,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 17,
@@ -1003,7 +1036,8 @@
    ],
    "yoga": {
     "ghati": 34,
-    "vighati": 7
+    "vighati": 7,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 11,
@@ -1067,7 +1101,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 45
+    "vighati": 45,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 23,
@@ -1097,7 +1132,8 @@
    ],
    "yoga": {
     "ghati": 11,
-    "vighati": 20
+    "vighati": 20,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 21,
@@ -1127,7 +1163,8 @@
    ],
    "yoga": {
     "ghati": 4,
-    "vighati": 17
+    "vighati": 17,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 53,
@@ -1157,7 +1194,8 @@
    ],
    "yoga": {
     "ghati": 51,
-    "vighati": 50
+    "vighati": 50,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 11,
@@ -1187,7 +1225,8 @@
    ],
    "yoga": {
     "ghati": 46,
-    "vighati": 43
+    "vighati": 43,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 7,
@@ -1217,7 +1256,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 29
+    "vighati": 29,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 5,
@@ -1247,7 +1287,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 11
+    "vighati": 11,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 3,
@@ -1277,7 +1318,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 53
+    "vighati": 53,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 3,
@@ -1307,7 +1349,8 @@
    ],
    "yoga": {
     "ghati": 35,
-    "vighati": 36
+    "vighati": 36,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 4,
@@ -1337,7 +1380,8 @@
    ],
    "yoga": {
     "ghati": 35,
-    "vighati": 16
+    "vighati": 16,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 6,
@@ -1367,7 +1411,8 @@
    ],
    "yoga": {
     "ghati": 35,
-    "vighati": 45
+    "vighati": 45,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 9,
@@ -1397,7 +1442,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 53
+    "vighati": 53,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 14,
@@ -1427,7 +1473,8 @@
    ],
    "yoga": {
     "ghati": 38,
-    "vighati": 24
+    "vighati": 24,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 18,
@@ -1457,7 +1504,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 1
+    "vighati": 1,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 24,
@@ -1487,7 +1535,8 @@
    ],
    "yoga": {
     "ghati": 41,
-    "vighati": 21
+    "vighati": 21,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 28,
@@ -1517,7 +1566,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 13
+    "vighati": 13,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 1,
@@ -1547,7 +1597,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 22
+    "vighati": 22,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 5,
@@ -1577,7 +1628,8 @@
    ],
    "yoga": {
     "ghati": 41,
-    "vighati": 38
+    "vighati": 38,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 8,
@@ -1607,7 +1659,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 56
+    "vighati": 56,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 9,
@@ -1637,7 +1690,8 @@
    ],
    "yoga": {
     "ghati": 37,
-    "vighati": 13
+    "vighati": 13,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 10,
@@ -1667,7 +1721,8 @@
    ],
    "yoga": {
     "ghati": 33,
-    "vighati": 33
+    "vighati": 33,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 9,
@@ -1697,7 +1752,8 @@
    ],
    "yoga": {
     "ghati": 28,
-    "vighati": 59
+    "vighati": 59,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 7,
@@ -1727,7 +1783,8 @@
    ],
    "yoga": {
     "ghati": 23,
-    "vighati": 31
+    "vighati": 31,
+    "name": "priti"
    },
    "karana": {
     "ghati": 4,
@@ -1762,7 +1819,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 21
+    "vighati": 21,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 0,
@@ -1792,7 +1850,8 @@
    ],
    "yoga": {
     "ghati": 10,
-    "vighati": 35
+    "vighati": 35,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 22,
@@ -1822,7 +1881,8 @@
    ],
    "yoga": {
     "ghati": 3,
-    "vighati": 24
+    "vighati": 24,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 52,
@@ -1852,7 +1912,8 @@
    ],
    "yoga": {
     "ghati": 48,
-    "vighati": 5
+    "vighati": 5,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 10,
@@ -1882,7 +1943,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 35
+    "vighati": 35,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 4,
@@ -1912,7 +1974,8 @@
    ],
    "yoga": {
     "ghati": 33,
-    "vighati": 7
+    "vighati": 7,
+    "name": "shula"
    },
    "karana": {
     "ghati": 25,
@@ -1942,7 +2005,8 @@
    ],
    "yoga": {
     "ghati": 26,
-    "vighati": 1
+    "vighati": 1,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 20,
@@ -1972,7 +2036,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 25
+    "vighati": 25,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 15,
@@ -2002,7 +2067,8 @@
    ],
    "yoga": {
     "ghati": 13,
-    "vighati": 25
+    "vighati": 25,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 10,
@@ -2032,7 +2098,8 @@
    ],
    "yoga": {
     "ghati": 8,
-    "vighati": 11
+    "vighati": 11,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 7,
@@ -2062,7 +2129,8 @@
    ],
    "yoga": {
     "ghati": 3,
-    "vighati": 49
+    "vighati": 49,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 5,
@@ -2092,7 +2160,8 @@
    ],
    "yoga": {
     "ghati": 0,
-    "vighati": 20
+    "vighati": 20,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 57,
@@ -2122,7 +2191,8 @@
    ],
    "yoga": {
     "ghati": 56,
-    "vighati": 27
+    "vighati": 27,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 4,
@@ -2152,7 +2222,8 @@
    ],
    "yoga": {
     "ghati": 55,
-    "vighati": 59
+    "vighati": 59,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 5,
@@ -2182,7 +2253,8 @@
    ],
    "yoga": {
     "ghati": 56,
-    "vighati": 21
+    "vighati": 21,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 8,
@@ -2212,7 +2284,8 @@
    ],
    "yoga": {
     "ghati": 56,
-    "vighati": 57
+    "vighati": 57,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 12,
@@ -2242,7 +2315,8 @@
    ],
    "yoga": {
     "ghati": 58,
-    "vighati": 53
+    "vighati": 53,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 16,
@@ -2272,7 +2346,8 @@
    ],
    "yoga": {
     "ghati": 60,
-    "vighati": 0
+    "vighati": 0,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 21,
@@ -2302,7 +2377,8 @@
    ],
    "yoga": {
     "ghati": 0,
-    "vighati": 34
+    "vighati": 34,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 26,
@@ -2332,7 +2408,8 @@
    ],
    "yoga": {
     "ghati": 2,
-    "vighati": 3
+    "vighati": 3,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 29,
@@ -2362,7 +2439,8 @@
    ],
    "yoga": {
     "ghati": 3,
-    "vighati": 6
+    "vighati": 6,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 3,
@@ -2392,7 +2470,8 @@
    ],
    "yoga": {
     "ghati": 3,
-    "vighati": 27
+    "vighati": 27,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 7,
@@ -2422,7 +2501,8 @@
    ],
    "yoga": {
     "ghati": 2,
-    "vighati": 58
+    "vighati": 58,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 9,
@@ -2452,7 +2532,8 @@
    ],
    "yoga": {
     "ghati": 1,
-    "vighati": 30
+    "vighati": 30,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 57,
@@ -2482,7 +2563,8 @@
    ],
    "yoga": {
     "ghati": 55,
-    "vighati": 35
+    "vighati": 35,
+    "name": "priti"
    },
    "karana": {
     "ghati": 10,
@@ -2512,7 +2594,8 @@
    ],
    "yoga": {
     "ghati": 51,
-    "vighati": 13
+    "vighati": 13,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 8,
@@ -2542,7 +2625,8 @@
    ],
    "yoga": {
     "ghati": 45,
-    "vighati": 58
+    "vighati": 58,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 6,
@@ -2572,7 +2656,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 57
+    "vighati": 57,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 2,
@@ -2602,7 +2687,8 @@
    ],
    "yoga": {
     "ghati": 33,
-    "vighati": 21
+    "vighati": 21,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 25,
@@ -2632,7 +2718,8 @@
    ],
    "yoga": {
     "ghati": 26,
-    "vighati": 16
+    "vighati": 16,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 20,
@@ -2662,7 +2749,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 50
+    "vighati": 50,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 14,
@@ -2692,7 +2780,8 @@
    ],
    "yoga": {
     "ghati": 11,
-    "vighati": 13
+    "vighati": 13,
+    "name": "shula"
    },
    "karana": {
     "ghati": 8,
@@ -2727,7 +2816,8 @@
    ],
    "yoga": {
     "ghati": 3,
-    "vighati": 36
+    "vighati": 36,
+    "name": "ganda"
    },
    "karana": null,
    "review_required": true
@@ -2754,7 +2844,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 0
+    "vighati": 0,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 22,
@@ -2784,7 +2875,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 17
+    "vighati": 17,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 17,
@@ -2814,7 +2906,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 11
+    "vighati": 11,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 13,
@@ -2844,7 +2937,8 @@
    ],
    "yoga": {
     "ghati": 30,
-    "vighati": 47
+    "vighati": 47,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 9,
@@ -2874,7 +2968,8 @@
    ],
    "yoga": {
     "ghati": 26,
-    "vighati": 16
+    "vighati": 16,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 6,
@@ -2904,7 +2999,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 39
+    "vighati": 39,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 4,
@@ -2934,7 +3030,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 2
+    "vighati": 2,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 3,
@@ -2964,7 +3061,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 26
+    "vighati": 26,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 4,
@@ -2994,7 +3092,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 49
+    "vighati": 49,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 6,
@@ -3024,7 +3123,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 5
+    "vighati": 5,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 9,
@@ -3054,7 +3154,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 4
+    "vighati": 4,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 13,
@@ -3084,7 +3185,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 29
+    "vighati": 29,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 18,
@@ -3114,7 +3216,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 9
+    "vighati": 9,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 23,
@@ -3144,7 +3247,8 @@
    ],
    "yoga": {
     "ghati": 23,
-    "vighati": 44
+    "vighati": 44,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 27,
@@ -3174,7 +3278,8 @@
    ],
    "yoga": {
     "ghati": 24,
-    "vighati": 55
+    "vighati": 55,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 0,
@@ -3204,7 +3309,8 @@
    ],
    "yoga": {
     "ghati": 25,
-    "vighati": 23
+    "vighati": 23,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 4,
@@ -3234,7 +3340,8 @@
    ],
    "yoga": {
     "ghati": 25,
-    "vighati": 6
+    "vighati": 6,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 7,
@@ -3264,7 +3371,8 @@
    ],
    "yoga": {
     "ghati": 23,
-    "vighati": 50
+    "vighati": 50,
+    "name": "priti"
    },
    "karana": {
     "ghati": 9,
@@ -3294,7 +3402,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 35
+    "vighati": 35,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 9,
@@ -3324,7 +3433,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 21
+    "vighati": 21,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 8,
@@ -3354,7 +3464,8 @@
    ],
    "yoga": {
     "ghati": 14,
-    "vighati": 8
+    "vighati": 8,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 6,
@@ -3389,7 +3500,8 @@
    ],
    "yoga": {
     "ghati": 9,
-    "vighati": 2
+    "vighati": 2,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 3,
@@ -3419,7 +3531,8 @@
    ],
    "yoga": {
     "ghati": 2,
-    "vighati": 11
+    "vighati": 11,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 54,
@@ -3449,7 +3562,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 38
+    "vighati": 38,
+    "name": "shula"
    },
    "karana": {
     "ghati": 22,
@@ -3479,7 +3593,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 17
+    "vighati": 17,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 16,
@@ -3514,7 +3629,8 @@
    ],
    "yoga": {
     "ghati": 34,
-    "vighati": 42
+    "vighati": 42,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 10,
@@ -3544,7 +3660,8 @@
    ],
    "yoga": {
     "ghati": 27,
-    "vighati": 3
+    "vighati": 3,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 4,
@@ -3574,7 +3691,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 32
+    "vighati": 32,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 24,
@@ -3604,7 +3722,8 @@
    ],
    "yoga": {
     "ghati": 12,
-    "vighati": 17
+    "vighati": 17,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 19,
@@ -3634,7 +3753,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 31
+    "vighati": 31,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 53,
@@ -3664,7 +3784,8 @@
    ],
    "yoga": {
     "ghati": 53,
-    "vighati": 42
+    "vighati": 42,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 9,
@@ -3694,7 +3815,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 2
+    "vighati": 2,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 6,
@@ -3724,7 +3846,8 @@
    ],
    "yoga": {
     "ghati": 45,
-    "vighati": 14
+    "vighati": 14,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 3,
@@ -3754,7 +3877,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 26
+    "vighati": 26,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 2,
@@ -3784,7 +3908,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 37
+    "vighati": 37,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 2,
@@ -3814,7 +3939,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 48
+    "vighati": 48,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 3,
@@ -3844,7 +3970,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 52
+    "vighati": 52,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 6,
@@ -3874,7 +4001,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 43
+    "vighati": 43,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 9,
@@ -3904,7 +4032,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 5
+    "vighati": 5,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 14,
@@ -3934,7 +4063,8 @@
    ],
    "yoga": {
     "ghati": 43,
-    "vighati": 42
+    "vighati": 42,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 18,
@@ -3964,7 +4094,8 @@
    ],
    "yoga": {
     "ghati": 45,
-    "vighati": 18
+    "vighati": 18,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 23,
@@ -3994,7 +4125,8 @@
    ],
    "yoga": {
     "ghati": 46,
-    "vighati": 32
+    "vighati": 32,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 28,
@@ -4024,7 +4156,8 @@
    ],
    "yoga": {
     "ghati": 47,
-    "vighati": 11
+    "vighati": 11,
+    "name": "priti"
    },
    "karana": {
     "ghati": 0,
@@ -4054,7 +4187,8 @@
    ],
    "yoga": {
     "ghati": 47,
-    "vighati": 1
+    "vighati": 1,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 4,
@@ -4084,7 +4218,8 @@
    ],
    "yoga": {
     "ghati": 45,
-    "vighati": 56
+    "vighati": 56,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 6,
@@ -4114,7 +4249,8 @@
    ],
    "yoga": {
     "ghati": 43,
-    "vighati": 49
+    "vighati": 49,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 7,
@@ -4144,7 +4280,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 44
+    "vighati": 44,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 7,
@@ -4174,7 +4311,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 40
+    "vighati": 40,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 6,
@@ -4204,7 +4342,8 @@
    ],
    "yoga": {
     "ghati": 31,
-    "vighati": 42
+    "vighati": 42,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 4,
@@ -4234,7 +4373,8 @@
    ],
    "yoga": {
     "ghati": 25,
-    "vighati": 56
+    "vighati": 56,
+    "name": "shula"
    },
    "karana": {
     "ghati": 28,
@@ -4264,7 +4404,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 32
+    "vighati": 32,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 23,
@@ -4294,7 +4435,8 @@
    ],
    "yoga": {
     "ghati": 12,
-    "vighati": 34
+    "vighati": 34,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 18,
@@ -4324,7 +4466,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 12
+    "vighati": 12,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 52,
@@ -4354,7 +4497,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 59
+    "vighati": 59,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 6,
@@ -4389,7 +4533,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 29
+    "vighati": 29,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 0,
@@ -4419,7 +4564,8 @@
    ],
    "yoga": {
     "ghati": 35,
-    "vighati": 5
+    "vighati": 5,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 21,
@@ -4449,7 +4595,8 @@
    ],
    "yoga": {
     "ghati": 28,
-    "vighati": 7
+    "vighati": 7,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 16,
@@ -4479,7 +4626,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 44
+    "vighati": 44,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 11,
@@ -4509,7 +4657,8 @@
    ],
    "yoga": {
     "ghati": 16,
-    "vighati": 1
+    "vighati": 1,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 7,
@@ -4539,7 +4688,8 @@
    ],
    "yoga": {
     "ghati": 11,
-    "vighati": 6
+    "vighati": 6,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 4,
@@ -4569,7 +4719,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 4
+    "vighati": 4,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 2,
@@ -4599,7 +4750,8 @@
    ],
    "yoga": {
     "ghati": 3,
-    "vighati": 59
+    "vighati": 59,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 1,
@@ -4629,7 +4781,8 @@
    ],
    "yoga": {
     "ghati": 1,
-    "vighati": 54
+    "vighati": 54,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 2,
@@ -4659,7 +4812,8 @@
    ],
    "yoga": {
     "ghati": 0,
-    "vighati": 52
+    "vighati": 52,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 3,
@@ -4689,7 +4843,8 @@
    ],
    "yoga": {
     "ghati": 0,
-    "vighati": 43
+    "vighati": 43,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 6,
@@ -4719,7 +4874,8 @@
    ],
    "yoga": {
     "ghati": 1,
-    "vighati": 22
+    "vighati": 22,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 10,
@@ -4749,7 +4905,8 @@
    ],
    "yoga": {
     "ghati": 2,
-    "vighati": 35
+    "vighati": 35,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 15,
@@ -4779,7 +4936,8 @@
    ],
    "yoga": {
     "ghati": 4,
-    "vighati": 8
+    "vighati": 8,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 20,
@@ -4809,7 +4967,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 42
+    "vighati": 42,
+    "name": "priti"
    },
    "karana": {
     "ghati": 25,
@@ -4839,7 +4998,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 58
+    "vighati": 58,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 28,
@@ -4869,7 +5029,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 41
+    "vighati": 41,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 1,
@@ -4899,7 +5060,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 40
+    "vighati": 40,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 5,
@@ -4929,7 +5091,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 42
+    "vighati": 42,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 7,
@@ -4959,7 +5122,8 @@
    ],
    "yoga": {
     "ghati": 4,
-    "vighati": 47
+    "vighati": 47,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 7,
@@ -4989,7 +5153,8 @@
    ],
    "yoga": {
     "ghati": 1,
-    "vighati": 51
+    "vighati": 51,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 56,
@@ -5019,7 +5184,8 @@
    ],
    "yoga": {
     "ghati": 53,
-    "vighati": 7
+    "vighati": 7,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 5,
@@ -5054,7 +5220,8 @@
    ],
    "yoga": {
     "ghati": 47,
-    "vighati": 26
+    "vighati": 26,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 2,
@@ -5084,7 +5251,8 @@
    ],
    "yoga": {
     "ghati": 41,
-    "vighati": 5
+    "vighati": 5,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 25,
@@ -5114,7 +5282,8 @@
    ],
    "yoga": {
     "ghati": 34,
-    "vighati": 11
+    "vighati": 11,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 21,
@@ -5144,7 +5313,8 @@
    ],
    "yoga": {
     "ghati": 26,
-    "vighati": 51
+    "vighati": 51,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 15,
@@ -5174,7 +5344,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 15
+    "vighati": 15,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 9,
@@ -5204,7 +5375,8 @@
    ],
    "yoga": {
     "ghati": 11,
-    "vighati": 30
+    "vighati": 30,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 3,
@@ -5234,7 +5406,8 @@
    ],
    "yoga": {
     "ghati": 3,
-    "vighati": 50
+    "vighati": 50,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 52,
@@ -5264,7 +5437,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 20
+    "vighati": 20,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 19,
@@ -5294,7 +5468,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 44
+    "vighati": 44,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 13,
@@ -5324,7 +5499,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 48
+    "vighati": 48,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 9,
@@ -5354,7 +5530,8 @@
    ],
    "yoga": {
     "ghati": 31,
-    "vighati": 37
+    "vighati": 37,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 5,
@@ -5384,7 +5561,8 @@
    ],
    "yoga": {
     "ghati": 27,
-    "vighati": 19
+    "vighati": 19,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 3,
@@ -5414,7 +5592,8 @@
    ],
    "yoga": {
     "ghati": 23,
-    "vighati": 57
+    "vighati": 57,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 2,
@@ -5444,7 +5623,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 36
+    "vighati": 36,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 2,
@@ -5474,7 +5654,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 16
+    "vighati": 16,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 3,
@@ -5504,7 +5685,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 53
+    "vighati": 53,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 5,
@@ -5534,7 +5716,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 17
+    "vighati": 17,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 9,
@@ -5564,7 +5747,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 18
+    "vighati": 18,
+    "name": "priti"
    },
    "karana": {
     "ghati": 13,
@@ -5594,7 +5778,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 45
+    "vighati": 45,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 18,
@@ -5624,7 +5809,8 @@
    ],
    "yoga": {
     "ghati": 24,
-    "vighati": 16
+    "vighati": 16,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 23,
@@ -5654,7 +5840,8 @@
    ],
    "yoga": {
     "ghati": 25,
-    "vighati": 33
+    "vighati": 33,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 28,
@@ -5684,7 +5871,8 @@
    ],
    "yoga": {
     "ghati": 26,
-    "vighati": 20
+    "vighati": 20,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 0,
@@ -5714,7 +5902,8 @@
    ],
    "yoga": {
     "ghati": 26,
-    "vighati": 25
+    "vighati": 25,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 4,
@@ -5744,7 +5933,8 @@
    ],
    "yoga": {
     "ghati": 25,
-    "vighati": 37
+    "vighati": 37,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 7,
@@ -5774,7 +5964,8 @@
    ],
    "yoga": {
     "ghati": 23,
-    "vighati": 50
+    "vighati": 50,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 8,
@@ -5804,7 +5995,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 5
+    "vighati": 5,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 8,
@@ -5834,7 +6026,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 21
+    "vighati": 21,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 7,
@@ -5864,7 +6057,8 @@
    ],
    "yoga": {
     "ghati": 12,
-    "vighati": 41
+    "vighati": 41,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 5,
@@ -5894,7 +6088,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 7
+    "vighati": 7,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 2,
@@ -5924,7 +6119,8 @@
    ],
    "yoga": {
     "ghati": 0,
-    "vighati": 52
+    "vighati": 52,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 53,
@@ -5954,7 +6150,8 @@
    ],
    "yoga": {
     "ghati": 46,
-    "vighati": 43
+    "vighati": 43,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 20,
@@ -5989,7 +6186,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 5
+    "vighati": 5,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 14,
@@ -6019,7 +6217,8 @@
    ],
    "yoga": {
     "ghati": 31,
-    "vighati": 19
+    "vighati": 19,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 8,
@@ -6054,7 +6253,8 @@
    ],
    "yoga": {
     "ghati": 23,
-    "vighati": 31
+    "vighati": 31,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 2,
@@ -6084,7 +6284,8 @@
    ],
    "yoga": {
     "ghati": 15,
-    "vighati": 57
+    "vighati": 57,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 22,
@@ -6114,7 +6315,8 @@
    ],
    "yoga": {
     "ghati": 8,
-    "vighati": 41
+    "vighati": 41,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 18,
@@ -6144,7 +6346,8 @@
    ],
    "yoga": {
     "ghati": 1,
-    "vighati": 54
+    "vighati": 54,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 53,
@@ -6174,7 +6377,8 @@
    ],
    "yoga": {
     "ghati": 50,
-    "vighati": 14
+    "vighati": 14,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 10,
@@ -6204,7 +6408,8 @@
    ],
    "yoga": {
     "ghati": 45,
-    "vighati": 38
+    "vighati": 38,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 7,
@@ -6234,7 +6439,8 @@
    ],
    "yoga": {
     "ghati": 41,
-    "vighati": 59
+    "vighati": 59,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 5,
@@ -6264,7 +6470,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 18
+    "vighati": 18,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 4,
@@ -6294,7 +6501,8 @@
    ],
    "yoga": {
     "ghati": 37,
-    "vighati": 37
+    "vighati": 37,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 5,
@@ -6324,7 +6532,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 54
+    "vighati": 54,
+    "name": "priti"
    },
    "karana": {
     "ghati": 7,
@@ -6354,7 +6563,8 @@
    ],
    "yoga": {
     "ghati": 37,
-    "vighati": 2
+    "vighati": 2,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 10,
@@ -6384,7 +6594,8 @@
    ],
    "yoga": {
     "ghati": 37,
-    "vighati": 52
+    "vighati": 52,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 14,
@@ -6414,7 +6625,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 9
+    "vighati": 9,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 19,
@@ -6444,7 +6656,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 37
+    "vighati": 37,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 24,
@@ -6474,7 +6687,8 @@
    ],
    "yoga": {
     "ghati": 41,
-    "vighati": 57
+    "vighati": 57,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 28,
@@ -6504,7 +6718,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 47
+    "vighati": 47,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 2,
@@ -6534,7 +6749,8 @@
    ],
    "yoga": {
     "ghati": 43,
-    "vighati": 1
+    "vighati": 1,
+    "name": "shula"
    },
    "karana": {
     "ghati": 6,
@@ -6564,7 +6780,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 24
+    "vighati": 24,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 9,
@@ -6594,7 +6811,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 49
+    "vighati": 49,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 11,
@@ -6624,7 +6842,8 @@
    ],
    "yoga": {
     "ghati": 38,
-    "vighati": 14
+    "vighati": 14,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 12,
@@ -6654,7 +6873,8 @@
    ],
    "yoga": {
     "ghati": 34,
-    "vighati": 41
+    "vighati": 41,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 12,
@@ -6684,7 +6904,8 @@
    ],
    "yoga": {
     "ghati": 30,
-    "vighati": 12
+    "vighati": 12,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 10,
@@ -6714,7 +6935,8 @@
    ],
    "yoga": {
     "ghati": 24,
-    "vighati": 49
+    "vighati": 49,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 8,
@@ -6749,7 +6971,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 39
+    "vighati": 39,
+    "name": "siddhi"
    },
    "karana": null,
    "review_required": true
@@ -6776,7 +6999,8 @@
    ],
    "yoga": {
     "ghati": 11,
-    "vighati": 55
+    "vighati": 55,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 25,
@@ -6806,7 +7030,8 @@
    ],
    "yoga": {
     "ghati": 4,
-    "vighati": 36
+    "vighati": 36,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 52,
@@ -6836,7 +7061,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 13
+    "vighati": 13,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 15,
@@ -6866,7 +7092,8 @@
    ],
    "yoga": {
     "ghati": 41,
-    "vighati": 21
+    "vighati": 21,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 9,
@@ -6896,7 +7123,8 @@
    ],
    "yoga": {
     "ghati": 33,
-    "vighati": 38
+    "vighati": 38,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 4,
@@ -6926,7 +7154,8 @@
    ],
    "yoga": {
     "ghati": 26,
-    "vighati": 14
+    "vighati": 14,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 25,
@@ -6956,7 +7185,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 13
+    "vighati": 13,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 20,
@@ -6991,7 +7221,8 @@
    ],
    "yoga": {
     "ghati": 12,
-    "vighati": 48
+    "vighati": 48,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 16,
@@ -7021,7 +7252,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 0
+    "vighati": 0,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 13,
@@ -7051,7 +7283,8 @@
    ],
    "yoga": {
     "ghati": 2,
-    "vighati": 8
+    "vighati": 8,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 56,
@@ -7081,7 +7314,8 @@
    ],
    "yoga": {
     "ghati": 55,
-    "vighati": 4
+    "vighati": 4,
+    "name": "priti"
    },
    "karana": {
     "ghati": 9,
@@ -7111,7 +7345,8 @@
    ],
    "yoga": {
     "ghati": 53,
-    "vighati": 2
+    "vighati": 2,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 9,
@@ -7141,7 +7376,8 @@
    ],
    "yoga": {
     "ghati": 51,
-    "vighati": 59
+    "vighati": 59,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 11,
@@ -7171,7 +7407,8 @@
    ],
    "yoga": {
     "ghati": 51,
-    "vighati": 49
+    "vighati": 49,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 13,
@@ -7201,7 +7438,8 @@
    ],
    "yoga": {
     "ghati": 52,
-    "vighati": 25
+    "vighati": 25,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 17,
@@ -7231,7 +7469,8 @@
    ],
    "yoga": {
     "ghati": 53,
-    "vighati": 30
+    "vighati": 30,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 22,
@@ -7261,7 +7500,8 @@
    ],
    "yoga": {
     "ghati": 54,
-    "vighati": 52
+    "vighati": 52,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 27,
@@ -7291,7 +7531,8 @@
    ],
    "yoga": {
     "ghati": 56,
-    "vighati": 12
+    "vighati": 12,
+    "name": "shula"
    },
    "karana": {
     "ghati": 0,
@@ -7321,7 +7562,8 @@
    ],
    "yoga": {
     "ghati": 57,
-    "vighati": 9
+    "vighati": 9,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 5,
@@ -7351,7 +7593,8 @@
    ],
    "yoga": {
     "ghati": 57,
-    "vighati": 32
+    "vighati": 32,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 9,
@@ -7375,7 +7618,8 @@
    ],
    "yoga": {
     "ghati": 57,
-    "vighati": 7
+    "vighati": 7,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 13,
@@ -7405,7 +7649,8 @@
    ],
    "yoga": {
     "ghati": 55,
-    "vighati": 47
+    "vighati": 47,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 16,
@@ -7435,7 +7680,8 @@
    ],
    "yoga": {
     "ghati": 53,
-    "vighati": 26
+    "vighati": 26,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 18,
@@ -7465,7 +7711,8 @@
    ],
    "yoga": {
     "ghati": 50,
-    "vighati": 8
+    "vighati": 8,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 18,
@@ -7495,7 +7742,8 @@
    ],
    "yoga": {
     "ghati": 45,
-    "vighati": 53
+    "vighati": 53,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 17,
@@ -7525,7 +7773,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 41
+    "vighati": 41,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 15,
@@ -7555,7 +7804,8 @@
    ],
    "yoga": {
     "ghati": 34,
-    "vighati": 44
+    "vighati": 44,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 12,
@@ -7585,7 +7835,8 @@
    ],
    "yoga": {
     "ghati": 28,
-    "vighati": 5
+    "vighati": 5,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 7,
@@ -7615,7 +7866,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 55
+    "vighati": 55,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 3,
@@ -7645,7 +7897,8 @@
    ],
    "yoga": {
     "ghati": 13,
-    "vighati": 21
+    "vighati": 21,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 24,
@@ -7675,7 +7928,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 32
+    "vighati": 32,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 52,
@@ -7705,7 +7959,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 48
+    "vighati": 48,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 13,
@@ -7735,7 +7990,8 @@
    ],
    "yoga": {
     "ghati": 42,
-    "vighati": 14
+    "vighati": 14,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 7,
@@ -7770,7 +8026,8 @@
    ],
    "yoga": {
     "ghati": 35,
-    "vighati": 4
+    "vighati": 4,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 1,
@@ -7800,7 +8057,8 @@
    ],
    "yoga": {
     "ghati": 28,
-    "vighati": 22
+    "vighati": 22,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 24,
@@ -7830,7 +8088,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 22
+    "vighati": 22,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 21,
@@ -7860,7 +8119,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 8
+    "vighati": 8,
+    "name": "priti"
    },
    "karana": {
     "ghati": 18,
@@ -7890,7 +8150,8 @@
    ],
    "yoga": {
     "ghati": 12,
-    "vighati": 47
+    "vighati": 47,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 17,
@@ -7920,7 +8181,8 @@
    ],
    "yoga": {
     "ghati": 9,
-    "vighati": 22
+    "vighati": 22,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 16,
@@ -7950,7 +8212,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 57
+    "vighati": 57,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 17,
@@ -7980,7 +8243,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 31
+    "vighati": 31,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 19,
@@ -8010,7 +8274,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 3
+    "vighati": 3,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 23,
@@ -8040,7 +8305,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 19
+    "vighati": 19,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 27,
@@ -8070,7 +8336,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 14
+    "vighati": 14,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 29,
@@ -8100,7 +8367,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 31
+    "vighati": 31,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 5,
@@ -8130,7 +8398,8 @@
    ],
    "yoga": {
     "ghati": 8,
-    "vighati": 50
+    "vighati": 50,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 10,
@@ -8160,7 +8429,8 @@
    ],
    "yoga": {
     "ghati": 9,
-    "vighati": 54
+    "vighati": 54,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 15,
@@ -8190,7 +8460,8 @@
    ],
    "yoga": {
     "ghati": 10,
-    "vighati": 29
+    "vighati": 29,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 19,
@@ -8220,7 +8491,8 @@
    ],
    "yoga": {
     "ghati": 10,
-    "vighati": 19
+    "vighati": 19,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 23,
@@ -8250,7 +8522,8 @@
    ],
    "yoga": {
     "ghati": 9,
-    "vighati": 15
+    "vighati": 15,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 25,
@@ -8280,7 +8553,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 16
+    "vighati": 16,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 26,
@@ -8310,7 +8584,8 @@
    ],
    "yoga": {
     "ghati": 4,
-    "vighati": 14
+    "vighati": 14,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 25,
@@ -8340,7 +8615,8 @@
    ],
    "yoga": {
     "ghati": 0,
-    "vighati": 15
+    "vighati": 15,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 55,
@@ -8370,7 +8646,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 36
+    "vighati": 36,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 21,
@@ -8400,7 +8677,8 @@
    ],
    "yoga": {
     "ghati": 43,
-    "vighati": 10
+    "vighati": 10,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 17,
@@ -8430,7 +8708,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 7
+    "vighati": 7,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 13,
@@ -8465,7 +8744,8 @@
    ],
    "yoga": {
     "ghati": 28,
-    "vighati": 39
+    "vighati": 39,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 8,
@@ -8500,7 +8780,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 53
+    "vighati": 53,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 2,
@@ -8530,7 +8811,8 @@
    ],
    "yoga": {
     "ghati": 12,
-    "vighati": 58
+    "vighati": 58,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 22,
@@ -8560,7 +8842,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 5
+    "vighati": 5,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 52,
@@ -8590,7 +8873,8 @@
    ],
    "yoga": {
     "ghati": 50,
-    "vighati": 0
+    "vighati": 0,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 12,
@@ -8620,7 +8904,8 @@
    ],
    "yoga": {
     "ghati": 43,
-    "vighati": 6
+    "vighati": 6,
+    "name": "priti"
    },
    "karana": {
     "ghati": 7,
@@ -8650,7 +8935,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 50
+    "vighati": 50,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 2,
@@ -8680,7 +8966,8 @@
    ],
    "yoga": {
     "ghati": 31,
-    "vighati": 18
+    "vighati": 18,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 27,
@@ -8710,7 +8997,8 @@
    ],
    "yoga": {
     "ghati": 26,
-    "vighati": 37
+    "vighati": 37,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 25,
@@ -8740,7 +9028,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 53
+    "vighati": 53,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 24,
@@ -8770,7 +9059,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 8
+    "vighati": 8,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 25,
@@ -8800,7 +9090,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 21
+    "vighati": 21,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 27,
@@ -8830,7 +9121,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 31
+    "vighati": 31,
+    "name": "shula"
    },
    "karana": {
     "ghati": 30,
@@ -8860,7 +9152,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 32
+    "vighati": 32,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 2,
@@ -8890,7 +9183,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 14
+    "vighati": 14,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 6,
@@ -8920,7 +9214,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 23
+    "vighati": 23,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 11,
@@ -8950,7 +9245,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 43
+    "vighati": 43,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 16,
@@ -8980,7 +9276,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 54
+    "vighati": 54,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 22,
@@ -9010,7 +9307,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 40
+    "vighati": 40,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 26,
@@ -9040,7 +9338,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 47
+    "vighati": 47,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 29,
@@ -9070,7 +9369,8 @@
    ],
    "yoga": {
     "ghati": 22,
-    "vighati": 3
+    "vighati": 3,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 2,
@@ -9100,7 +9400,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 24
+    "vighati": 24,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 4,
@@ -9130,7 +9431,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 44
+    "vighati": 44,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 5,
@@ -9160,7 +9462,8 @@
    ],
    "yoga": {
     "ghati": 14,
-    "vighati": 5
+    "vighati": 5,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 4,
@@ -9190,7 +9493,8 @@
    ],
    "yoga": {
     "ghati": 9,
-    "vighati": 31
+    "vighati": 31,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 2,
@@ -9225,7 +9529,8 @@
    ],
    "yoga": {
     "ghati": 4,
-    "vighati": 6
+    "vighati": 6,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 53,
@@ -9255,7 +9560,8 @@
    ],
    "yoga": {
     "ghati": 51,
-    "vighati": 7
+    "vighati": 7,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 23,
@@ -9285,7 +9591,8 @@
    ],
    "yoga": {
     "ghati": 43,
-    "vighati": 47
+    "vighati": 47,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 18,
@@ -9315,7 +9622,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 6
+    "vighati": 6,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 13,
@@ -9345,7 +9653,8 @@
    ],
    "yoga": {
     "ghati": 28,
-    "vighati": 16
+    "vighati": 16,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 7,
@@ -9375,7 +9684,8 @@
    ],
    "yoga": {
     "ghati": 20,
-    "vighati": 21
+    "vighati": 21,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 29,
@@ -9405,7 +9715,8 @@
    ],
    "yoga": {
     "ghati": 12,
-    "vighati": 36
+    "vighati": 36,
+    "name": "priti"
    },
    "karana": {
     "ghati": 23,
@@ -9440,7 +9751,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 7
+    "vighati": 7,
+    "name": "ayushman"
    },
    "karana": null,
    "review_required": true
@@ -9467,7 +9779,8 @@
    ],
    "yoga": {
     "ghati": 51,
-    "vighati": 34
+    "vighati": 34,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 13,
@@ -9497,7 +9810,8 @@
    ],
    "yoga": {
     "ghati": 45,
-    "vighati": 47
+    "vighati": 47,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 9,
@@ -9527,7 +9841,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 51
+    "vighati": 51,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 6,
@@ -9557,7 +9872,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 49
+    "vighati": 49,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 4,
@@ -9587,7 +9903,8 @@
    ],
    "yoga": {
     "ghati": 33,
-    "vighati": 44
+    "vighati": 44,
+    "name": "shula"
    },
    "karana": {
     "ghati": 3,
@@ -9617,7 +9934,8 @@
    ],
    "yoga": {
     "ghati": 31,
-    "vighati": 39
+    "vighati": 39,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 4,
@@ -9647,7 +9965,8 @@
    ],
    "yoga": {
     "ghati": 30,
-    "vighati": 34
+    "vighati": 34,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 6,
@@ -9707,7 +10026,8 @@
    ],
    "yoga": {
     "ghati": 30,
-    "vighati": 50
+    "vighati": 50,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 13,
@@ -9737,7 +10057,8 @@
    ],
    "yoga": {
     "ghati": 31,
-    "vighati": 57
+    "vighati": 57,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 18,
@@ -9767,7 +10088,8 @@
    ],
    "yoga": {
     "ghati": 33,
-    "vighati": 19
+    "vighati": 19,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 23,
@@ -9797,7 +10119,8 @@
    ],
    "yoga": {
     "ghati": 34,
-    "vighati": 38
+    "vighati": 38,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 28,
@@ -9827,7 +10150,8 @@
    ],
    "yoga": {
     "ghati": 35,
-    "vighati": 37
+    "vighati": 37,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 1,
@@ -9857,7 +10181,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 0
+    "vighati": 0,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 5,
@@ -9887,7 +10212,8 @@
    ],
    "yoga": {
     "ghati": 35,
-    "vighati": 38
+    "vighati": 38,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 9,
@@ -9917,7 +10243,8 @@
    ],
    "yoga": {
     "ghati": 34,
-    "vighati": 19
+    "vighati": 19,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 12,
@@ -9947,7 +10274,8 @@
    ],
    "yoga": {
     "ghati": 32,
-    "vighati": 2
+    "vighati": 2,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 13,
@@ -9977,7 +10305,8 @@
    ],
    "yoga": {
     "ghati": 28,
-    "vighati": 46
+    "vighati": 46,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 13,
@@ -10007,7 +10336,8 @@
    ],
    "yoga": {
     "ghati": 24,
-    "vighati": 31
+    "vighati": 31,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 12,
@@ -10037,7 +10367,8 @@
    ],
    "yoga": {
     "ghati": 19,
-    "vighati": 24
+    "vighati": 24,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 9,
@@ -10067,7 +10398,8 @@
    ],
    "yoga": {
     "ghati": 13,
-    "vighati": 29
+    "vighati": 29,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 6,
@@ -10097,7 +10429,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 54
+    "vighati": 54,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 52,
@@ -10127,7 +10460,8 @@
    ],
    "yoga": {
     "ghati": 52,
-    "vighati": 14
+    "vighati": 14,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 24,
@@ -10157,7 +10491,8 @@
    ],
    "yoga": {
     "ghati": 44,
-    "vighati": 28
+    "vighati": 28,
+    "name": "priti"
    },
    "karana": {
     "ghati": 18,
@@ -10187,7 +10522,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 36
+    "vighati": 36,
+    "name": "ayushman"
    },
    "karana": {
     "ghati": 12,
@@ -10217,7 +10553,8 @@
    ],
    "yoga": {
     "ghati": 28,
-    "vighati": 50
+    "vighati": 50,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 6,
@@ -10252,7 +10589,8 @@
    ],
    "yoga": {
     "ghati": 21,
-    "vighati": 16
+    "vighati": 16,
+    "name": "shobhana"
    },
    "karana": {
     "ghati": 1,
@@ -10282,7 +10620,8 @@
    ],
    "yoga": {
     "ghati": 14,
-    "vighati": 7
+    "vighati": 7,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 22,
@@ -10312,7 +10651,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 29
+    "vighati": 29,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 19,
@@ -10336,7 +10676,8 @@
    ],
    "yoga": {
     "ghati": 1,
-    "vighati": 30
+    "vighati": 30,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 54,
@@ -10366,7 +10707,8 @@
    ],
    "yoga": {
     "ghati": 52,
-    "vighati": 0
+    "vighati": 0,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 13,
@@ -10396,7 +10738,8 @@
    ],
    "yoga": {
     "ghati": 48,
-    "vighati": 38
+    "vighati": 38,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 12,
@@ -10426,7 +10769,8 @@
    ],
    "yoga": {
     "ghati": 46,
-    "vighati": 10
+    "vighati": 10,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 11,
@@ -10456,7 +10800,8 @@
    ],
    "yoga": {
     "ghati": 44,
-    "vighati": 57
+    "vighati": 57,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 13,
@@ -10486,7 +10831,8 @@
    ],
    "yoga": {
     "ghati": 44,
-    "vighati": 31
+    "vighati": 31,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 15,
@@ -10516,7 +10862,8 @@
    ],
    "yoga": {
     "ghati": 44,
-    "vighati": 51
+    "vighati": 51,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 19,
@@ -10546,7 +10893,8 @@
    ],
    "yoga": {
     "ghati": 45,
-    "vighati": 51
+    "vighati": 51,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 23,
@@ -10576,7 +10924,8 @@
    ],
    "yoga": {
     "ghati": 47,
-    "vighati": 7
+    "vighati": 7,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 28,
@@ -10606,7 +10955,8 @@
    ],
    "yoga": {
     "ghati": 48,
-    "vighati": 38
+    "vighati": 38,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 1,
@@ -10636,7 +10986,8 @@
    ],
    "yoga": {
     "ghati": 49,
-    "vighati": 49
+    "vighati": 49,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 6,
@@ -10666,7 +11017,8 @@
    ],
    "yoga": {
     "ghati": 50,
-    "vighati": 30
+    "vighati": 30,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 11,
@@ -10696,7 +11048,8 @@
    ],
    "yoga": {
     "ghati": 50,
-    "vighati": 27
+    "vighati": 27,
+    "name": "siddha"
    },
    "karana": {
     "ghati": 15,
@@ -10756,7 +11109,8 @@
    ],
    "yoga": {
     "ghati": 47,
-    "vighati": 38
+    "vighati": 38,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 20,
@@ -10786,7 +11140,8 @@
    ],
    "yoga": {
     "ghati": 44,
-    "vighati": 43
+    "vighati": 43,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 20,
@@ -10816,7 +11171,8 @@
    ],
    "yoga": {
     "ghati": 40,
-    "vighati": 51
+    "vighati": 51,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 20,
@@ -10846,7 +11202,8 @@
    ],
    "yoga": {
     "ghati": 36,
-    "vighati": 6
+    "vighati": 6,
+    "name": "aindra"
    },
    "karana": {
     "ghati": 18,
@@ -10876,7 +11233,8 @@
    ],
    "yoga": {
     "ghati": 30,
-    "vighati": 27
+    "vighati": 27,
+    "name": "vaidhriti"
    },
    "karana": {
     "ghati": 15,
@@ -10906,7 +11264,8 @@
    ],
    "yoga": {
     "ghati": 24,
-    "vighati": 6
+    "vighati": 6,
+    "name": "vishkambha"
    },
    "karana": {
     "ghati": 11,
@@ -10936,7 +11295,8 @@
    ],
    "yoga": {
     "ghati": 17,
-    "vighati": 10
+    "vighati": 10,
+    "name": "priti"
    },
    "karana": {
     "ghati": 6,
@@ -10976,7 +11336,8 @@
    ],
    "yoga": {
     "ghati": 9,
-    "vighati": 50
+    "vighati": 50,
+    "name": "ayushman"
    },
    "karana": null,
    "review_required": true
@@ -11003,7 +11364,8 @@
    ],
    "yoga": {
     "ghati": 2,
-    "vighati": 11
+    "vighati": 11,
+    "name": "saubhagya"
    },
    "karana": {
     "ghati": 52,
@@ -11033,7 +11395,8 @@
    ],
    "yoga": {
     "ghati": 46,
-    "vighati": 41
+    "vighati": 41,
+    "name": "atiganda"
    },
    "karana": {
     "ghati": 16,
@@ -11063,7 +11426,8 @@
    ],
    "yoga": {
     "ghati": 39,
-    "vighati": 4
+    "vighati": 4,
+    "name": "sukarma"
    },
    "karana": {
     "ghati": 10,
@@ -11093,7 +11457,8 @@
    ],
    "yoga": {
     "ghati": 31,
-    "vighati": 49
+    "vighati": 49,
+    "name": "dhriti"
    },
    "karana": {
     "ghati": 4,
@@ -11123,7 +11488,8 @@
    ],
    "yoga": {
     "ghati": 25,
-    "vighati": 4
+    "vighati": 4,
+    "name": "shula"
    },
    "karana": {
     "ghati": 27,
@@ -11153,7 +11519,8 @@
    ],
    "yoga": {
     "ghati": 18,
-    "vighati": 59
+    "vighati": 59,
+    "name": "ganda"
    },
    "karana": {
     "ghati": 23,
@@ -11183,7 +11550,8 @@
    ],
    "yoga": {
     "ghati": 13,
-    "vighati": 35
+    "vighati": 35,
+    "name": "vriddhi"
    },
    "karana": {
     "ghati": 20,
@@ -11213,7 +11581,8 @@
    ],
    "yoga": {
     "ghati": 9,
-    "vighati": 4
+    "vighati": 4,
+    "name": "dhruva"
    },
    "karana": {
     "ghati": 18,
@@ -11243,7 +11612,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 28
+    "vighati": 28,
+    "name": "vyaghata"
    },
    "karana": {
     "ghati": 17,
@@ -11273,7 +11643,8 @@
    ],
    "yoga": {
     "ghati": 2,
-    "vighati": 54
+    "vighati": 54,
+    "name": "harshana"
    },
    "karana": {
     "ghati": 18,
@@ -11303,7 +11674,8 @@
    ],
    "yoga": {
     "ghati": 1,
-    "vighati": 18
+    "vighati": 18,
+    "name": "vajra"
    },
    "karana": {
     "ghati": 20,
@@ -11333,7 +11705,8 @@
    ],
    "yoga": {
     "ghati": 0,
-    "vighati": 43
+    "vighati": 43,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 23,
@@ -11363,7 +11736,8 @@
    ],
    "yoga": {
     "ghati": 0,
-    "vighati": 56
+    "vighati": 56,
+    "name": "vyatipata"
    },
    "karana": {
     "ghati": 27,
@@ -11393,7 +11767,8 @@
    ],
    "yoga": {
     "ghati": 1,
-    "vighati": 51
+    "vighati": 51,
+    "name": "variyan"
    },
    "karana": {
     "ghati": 29,
@@ -11423,7 +11798,8 @@
    ],
    "yoga": {
     "ghati": 3,
-    "vighati": 12
+    "vighati": 12,
+    "name": "parigha"
    },
    "karana": {
     "ghati": 4,
@@ -11453,7 +11829,8 @@
    ],
    "yoga": {
     "ghati": 4,
-    "vighati": 44
+    "vighati": 44,
+    "name": "shiva"
    },
    "karana": {
     "ghati": 9,
@@ -11483,7 +11860,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 5
+    "vighati": 5,
+    "name": "siddhi"
    },
    "karana": {
     "ghati": 14,
@@ -11513,7 +11891,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 57
+    "vighati": 57,
+    "name": "sadhya"
    },
    "karana": {
     "ghati": 19,
@@ -11543,7 +11922,8 @@
    ],
    "yoga": {
     "ghati": 7,
-    "vighati": 12
+    "vighati": 12,
+    "name": "shubha"
    },
    "karana": {
     "ghati": 22,
@@ -11573,7 +11953,8 @@
    ],
    "yoga": {
     "ghati": 6,
-    "vighati": 38
+    "vighati": 38,
+    "name": "shukla"
    },
    "karana": {
     "ghati": 24,
@@ -11603,7 +11984,8 @@
    ],
    "yoga": {
     "ghati": 5,
-    "vighati": 3
+    "vighati": 3,
+    "name": "brahma"
    },
    "karana": {
     "ghati": 25,
@@ -11629,5 +12011,6 @@
    },
    "review_required": true
   }
- ]
+ ],
+ "yoga_name_source": "derived_cycle_anchored_on_printed_rows"
 }

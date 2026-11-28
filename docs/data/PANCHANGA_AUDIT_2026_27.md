@@ -24,3 +24,9 @@ Bundled data: `dvija/src/main/assets/panchanga/sringeri_panchanga_2026_27.json` 
 ## Notes
 - The PDF has a text layer in a legacy Kannada font. The names and notes can be recovered from it, but the font needs decoding first.
 - Several rows were read from the text layer in an earlier extraction. The 9 gaps above are the only ones I could see from the JSON alone.
+
+## Update: what was decoded and what was not
+
+- **Yoga names: applied to 381 rows.** The source labels form one clean 27-step cycle. It is anchored on 19 Mar 2026 (Shukla, which matches the printed row) and checked on 21 Mar 2026 (Aindra, which matches the printed row). 10 transitions do not follow the cycle, and 4 rows have no core label, so those names need review. Each yoga item has `name` and the file notes the source (`yoga_name_source`).
+- **Karana names: not set.** The movable karanas also form a 7-step cycle, but the two verified rows disagree about which label is which karana (20 Mar: Balava; 21 Mar: Taitila). The fixed karanas (Shakuni, Chatushpada, Naga, Kimstughna) are rare and noisy in the labels. Names need a visual reading of the rows.
+- **Gap rows: not filled.** 19 Mar karana is Naga in the printed row (0 ghati 34 vighati, matching the amavasya end). The other gaps need page reading: 21 Apr yoga and karana, karana on 16 Jun, 27 Oct, 24 Jan and 16 Mar, tithi on 17 Nov, 23 Feb and 7 Apr, and nakshatra names on 30 Apr, 12 May, 9 Jul and 11 Sep.
