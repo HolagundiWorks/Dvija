@@ -12,7 +12,8 @@
   "No times calculated or converted.",
   "Bundled as structured fields only. Source labels, clock strings and legacy row text were removed (garbled legacy encoding).",
   "Not shown in the app until reviewed against the publisher's printed panchanga.",
-  "Yoga names are derived from the cyclic order of the source labels, anchored on 19 Mar 2026 (Shukla, verified against the printed row) and checked against 21 Mar 2026 (Aindra, verified). Karana names are not set: the label-to-name mapping conflicts between two verified rows."
+  "Yoga names are derived from the cyclic order of the source labels, anchored on 19 Mar 2026 (Shukla, verified against the printed row) and checked against 21 Mar 2026 (Aindra, verified). Karana names are not set: the label-to-name mapping conflicts between two verified rows.",
+  "end_time is the clock time printed beside each tithi and nakshatra (from clock_source). day_offset 1 marks the night and early-morning prefixes (legacy labels for ra and ble-jaava) as an assumption to confirm against the publisher's notation guide. Raw ghati-vighati values are kept."
  ],
  "days": [
   {
@@ -25,19 +26,28 @@
     {
      "ghati": 0,
      "vighati": 34,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "06:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¥Áæ"
     },
     {
      "ghati": 57,
      "vighati": 0,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "05:41",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 55,
      "vighati": 51,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "04:59",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -58,14 +68,20 @@
     {
      "ghati": 53,
      "vighati": 37,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "04:05",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 53,
      "vighati": 40,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "04:06",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -89,14 +105,20 @@
     {
      "ghati": 48,
      "vighati": 55,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "02:12",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 50,
      "vighati": 43,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "02:55",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -120,14 +142,20 @@
     {
      "ghati": 43,
      "vighati": 34,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "12:04",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 47,
      "vighati": 10,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "01:30",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -151,14 +179,20 @@
     {
      "ghati": 37,
      "vighati": 50,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "09:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 43,
      "vighati": 14,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "11:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -182,14 +216,20 @@
     {
      "ghati": 31,
      "vighati": 52,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "07:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 39,
      "vighati": 5,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "10:14",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -213,14 +253,20 @@
     {
      "ghati": 25,
      "vighati": 51,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "04:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 34,
      "vighati": 59,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "08:36",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -244,14 +290,20 @@
     {
      "ghati": 20,
      "vighati": 7,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "02:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 31,
      "vighati": 6,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "07:01",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -275,14 +327,20 @@
     {
      "ghati": 14,
      "vighati": 42,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "12:28",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 27,
      "vighati": 37,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "05:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -306,14 +364,20 @@
     {
      "ghati": 9,
      "vighati": 52,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "10:31",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 24,
      "vighati": 47,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "04:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -337,14 +401,20 @@
     {
      "ghati": 5,
      "vighati": 49,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "08:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 44,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "03:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -368,14 +438,20 @@
     {
      "ghati": 2,
      "vighati": 41,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "07:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 21,
      "vighati": 40,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "03:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -399,19 +475,28 @@
     {
      "ghati": 0,
      "vighati": 38,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "06:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 59,
      "vighati": 8,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "06:27",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 21,
      "vighati": 40,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "03:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -442,7 +527,10 @@
     {
      "ghati": 22,
      "vighati": 53,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "03:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -466,14 +554,20 @@
     {
      "ghati": 0,
      "vighati": 10,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "06:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 25,
      "vighati": 21,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "04:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -497,14 +591,20 @@
     {
      "ghati": 1,
      "vighati": 50,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "07:14",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É."
     }
    ],
    "nakshatra": [
     {
      "ghati": 29,
      "vighati": 3,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "06:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -528,14 +628,20 @@
     {
      "ghati": 4,
      "vighati": 45,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "08:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 33,
      "vighati": 54,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "08:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -559,14 +665,20 @@
     {
      "ghati": 8,
      "vighati": 42,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "09:58",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 39,
      "vighati": 35,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "10:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -590,14 +702,20 @@
     {
      "ghati": 13,
      "vighati": 24,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "11:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 45,
      "vighati": 54,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "12:50",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -621,14 +739,20 @@
     {
      "ghati": 18,
      "vighati": 37,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "01:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 29,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "03:27",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -652,14 +776,20 @@
     {
      "ghati": 23,
      "vighati": 50,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "03:59",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 59,
      "vighati": 11,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "06:07",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -683,7 +813,10 @@
     {
      "ghati": 28,
      "vighati": 37,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "05:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
@@ -714,14 +847,20 @@
     {
      "ghati": 32,
      "vighati": 39,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "07:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 4,
      "vighati": 38,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "08:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -745,14 +884,20 @@
     {
      "ghati": 35,
      "vighati": 37,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "08:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 9,
      "vighati": 30,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "10:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -776,14 +921,20 @@
     {
      "ghati": 37,
      "vighati": 23,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "09:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 13,
      "vighati": 18,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "11:43",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -807,14 +958,20 @@
     {
      "ghati": 37,
      "vighati": 51,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "09:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 15,
      "vighati": 50,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "12:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -838,14 +995,20 @@
     {
      "ghati": 37,
      "vighati": 5,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "09:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 17,
      "vighati": 9,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "01:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -869,14 +1032,20 @@
     {
      "ghati": 35,
      "vighati": 5,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "08:25",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 17,
      "vighati": 15,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "01:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -900,14 +1069,20 @@
     {
      "ghati": 32,
      "vighati": 1,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "07:10",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 15,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "12:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -931,14 +1106,20 @@
     {
      "ghati": 27,
      "vighati": 59,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "05:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 14,
      "vighati": 16,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "12:04",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -962,14 +1143,20 @@
     {
      "ghati": 23,
      "vighati": 10,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "03:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 11,
      "vighati": 31,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "10:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -993,14 +1180,20 @@
     {
      "ghati": 17,
      "vighati": 46,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "01:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 8,
      "vighati": 6,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "09:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -1024,14 +1217,20 @@
     {
      "ghati": 11,
      "vighati": 57,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "11:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 4,
      "vighati": 13,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "08:01",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -1055,24 +1254,36 @@
     {
      "ghati": 5,
      "vighati": 56,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "08:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 53,
      "vighati": 55,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "06:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 0,
      "vighati": 7,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "06:22",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 55,
      "vighati": 49,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "04:42",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": null,
@@ -1089,14 +1300,20 @@
     {
      "ghati": 54,
      "vighati": 0,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "03:54",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 0,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "03:06",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1120,14 +1337,20 @@
     {
      "ghati": 48,
      "vighati": 32,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "01:42",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 48,
      "vighati": 25,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "01:39",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1151,14 +1374,20 @@
     {
      "ghati": 43,
      "vighati": 37,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "11:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 45,
      "vighati": 25,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "12:27",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1182,14 +1411,20 @@
     {
      "ghati": 39,
      "vighati": 29,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "10:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 43,
      "vighati": 10,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "11:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1213,14 +1448,20 @@
     {
      "ghati": 36,
      "vighati": 18,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "08:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 52,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "11:01",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1244,14 +1485,20 @@
     {
      "ghati": 34,
      "vighati": 8,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "07:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 33,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "10:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1275,14 +1522,20 @@
     {
      "ghati": 33,
      "vighati": 10,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "07:31",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 42,
      "vighati": 33,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "11:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1306,14 +1559,20 @@
     {
      "ghati": 33,
      "vighati": 28,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "07:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 44,
      "vighati": 43,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "12:08",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1337,14 +1596,20 @@
     {
      "ghati": 35,
      "vighati": 2,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "08:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 48,
      "vighati": 8,
-     "name": null
+     "name": null,
+     "end_time": "01:30",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1368,14 +1633,20 @@
     {
      "ghati": 37,
      "vighati": 51,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "09:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 42,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "03:18",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1399,14 +1670,20 @@
     {
      "ghati": 41,
      "vighati": 42,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "10:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 58,
      "vighati": 15,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "05:31",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -1430,7 +1707,10 @@
     {
      "ghati": 46,
      "vighati": 20,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "12:45",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
@@ -1461,14 +1741,20 @@
     {
      "ghati": 51,
      "vighati": 27,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "02:48",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 4,
      "vighati": 27,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "08:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -1492,14 +1778,20 @@
     {
      "ghati": 56,
      "vighati": 34,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "04:50",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 11,
      "vighati": 1,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "10:36",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -1530,7 +1822,10 @@
     {
      "ghati": 17,
      "vighati": 27,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "01:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -1554,14 +1849,20 @@
     {
      "ghati": 1,
      "vighati": 16,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "06:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 23,
      "vighati": 24,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "03:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -1585,14 +1886,20 @@
     {
      "ghati": 5,
      "vighati": 12,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "08:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 28,
      "vighati": 31,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "05:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -1616,14 +1923,20 @@
     {
      "ghati": 8,
      "vighati": 7,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "09:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 32,
      "vighati": 35,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "07:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -1647,14 +1960,20 @@
     {
      "ghati": 9,
      "vighati": 50,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "10:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 23,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "08:20",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1678,14 +1997,20 @@
     {
      "ghati": 10,
      "vighati": 15,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "10:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 36,
      "vighati": 59,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "08:58",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1709,14 +2034,20 @@
     {
      "ghati": 9,
      "vighati": 25,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "09:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 37,
      "vighati": 21,
-     "name": null
+     "name": null,
+     "end_time": "09:06",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1740,14 +2071,20 @@
     {
      "ghati": 7,
      "vighati": 23,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "09:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 36,
      "vighati": 36,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "08:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1771,14 +2108,20 @@
     {
      "ghati": 4,
      "vighati": 16,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "07:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 34,
      "vighati": 51,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "08:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -1802,19 +2145,28 @@
     {
      "ghati": 0,
      "vighati": 11,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "06:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 55,
      "vighati": 7,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "04:16",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 32,
      "vighati": 12,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "07:02",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -1838,14 +2190,20 @@
     {
      "ghati": 49,
      "vighati": 50,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "02:05",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 28,
      "vighati": 54,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "05:43",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -1869,14 +2227,20 @@
     {
      "ghati": 43,
      "vighati": 59,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "11:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 25,
      "vighati": 8,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "04:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -1900,14 +2264,20 @@
     {
      "ghati": 37,
      "vighati": 52,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "09:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 21,
      "vighati": 4,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "02:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -1931,14 +2301,20 @@
     {
      "ghati": 31,
      "vighati": 44,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "06:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 52,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "12:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -1962,14 +2338,20 @@
     {
      "ghati": 25,
      "vighati": 48,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "04:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 12,
      "vighati": 51,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "11:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -1993,14 +2375,20 @@
     {
      "ghati": 20,
      "vighati": 14,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "02:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 9,
      "vighati": 10,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "09:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2024,14 +2412,20 @@
     {
      "ghati": 15,
      "vighati": 15,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "12:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 1,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "08:31",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2055,14 +2449,20 @@
     {
      "ghati": 10,
      "vighati": 59,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "10:31",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 3,
      "vighati": 36,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "07:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2086,14 +2486,20 @@
     {
      "ghati": 7,
      "vighati": 42,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "09:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 2,
      "vighati": 3,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "06:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2117,14 +2523,20 @@
     {
      "ghati": 5,
      "vighati": 26,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "08:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 1,
      "vighati": 33,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "06:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2148,14 +2560,20 @@
     {
      "ghati": 4,
      "vighati": 22,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "07:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 2,
      "vighati": 13,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "06:59",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2179,14 +2597,20 @@
     {
      "ghati": 4,
      "vighati": 32,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "07:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 4,
      "vighati": 4,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "07:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2210,14 +2634,20 @@
     {
      "ghati": 5,
      "vighati": 59,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "08:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 7,
      "vighati": 14,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "09:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2241,14 +2671,20 @@
     {
      "ghati": 8,
      "vighati": 40,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "09:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 11,
      "vighati": 31,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "10:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -2272,14 +2708,20 @@
     {
      "ghati": 12,
      "vighati": 22,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "11:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 51,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "12:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -2303,14 +2745,20 @@
     {
      "ghati": 16,
      "vighati": 55,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "12:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 57,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "03:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -2334,14 +2782,20 @@
     {
      "ghati": 21,
      "vighati": 56,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "02:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 29,
      "vighati": 27,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "05:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -2365,14 +2819,20 @@
     {
      "ghati": 26,
      "vighati": 59,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "04:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 57,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "08:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2396,14 +2856,20 @@
     {
      "ghati": 31,
      "vighati": 38,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "06:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 42,
      "vighati": 3,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "10:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2427,14 +2893,20 @@
     {
      "ghati": 35,
      "vighati": 33,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "08:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 47,
      "vighati": 21,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "01:02",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2458,14 +2930,20 @@
     {
      "ghati": 38,
      "vighati": 29,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "09:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 51,
      "vighati": 38,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "02:45",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2489,14 +2967,20 @@
     {
      "ghati": 40,
      "vighati": 10,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "10:10",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 54,
      "vighati": 45,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "04:00",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -2520,14 +3004,20 @@
     {
      "ghati": 40,
      "vighati": 37,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "10:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 56,
      "vighati": 37,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "04:45",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -2551,14 +3041,20 @@
     {
      "ghati": 39,
      "vighati": 47,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "10:01",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 57,
      "vighati": 17,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "05:01",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -2582,14 +3078,20 @@
     {
      "ghati": 37,
      "vighati": 44,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "09:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 56,
      "vighati": 46,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "04:48",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -2613,14 +3115,20 @@
     {
      "ghati": 34,
      "vighati": 37,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "07:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 55,
      "vighati": 11,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "04:10",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -2644,14 +3152,20 @@
     {
      "ghati": 30,
      "vighati": 31,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "06:18",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 44,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "03:12",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2675,14 +3189,20 @@
     {
      "ghati": 25,
      "vighati": 38,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "04:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 49,
      "vighati": 35,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "01:56",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2706,14 +3226,20 @@
     {
      "ghati": 20,
      "vighati": 9,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "02:10",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 45,
      "vighati": 53,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "12:27",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2737,14 +3263,20 @@
     {
      "ghati": 14,
      "vighati": 15,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "11:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 51,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "10:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2768,14 +3300,20 @@
     {
      "ghati": 8,
      "vighati": 5,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "09:20",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 37,
      "vighati": 40,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "09:10",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -2799,19 +3337,28 @@
     {
      "ghati": 1,
      "vighati": 53,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "06:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 54,
      "vighati": 0,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "04:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨ÉeÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 33,
      "vighati": 35,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "07:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -2832,14 +3379,20 @@
     {
      "ghati": 50,
      "vighati": 15,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "02:12",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 29,
      "vighati": 47,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "06:01",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -2863,14 +3416,20 @@
     {
      "ghati": 45,
      "vighati": 11,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "12:10",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 26,
      "vighati": 31,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "04:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -2894,14 +3453,20 @@
     {
      "ghati": 40,
      "vighati": 51,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "10:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 23,
      "vighati": 53,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "03:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -2925,14 +3490,20 @@
     {
      "ghati": 37,
      "vighati": 23,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "09:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 8,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "02:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -2956,14 +3527,20 @@
     {
      "ghati": 35,
      "vighati": 1,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "08:06",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 21,
      "vighati": 23,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "02:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -2987,14 +3564,20 @@
     {
      "ghati": 33,
      "vighati": 49,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "07:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 21,
      "vighati": 44,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "02:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -3018,14 +3601,20 @@
     {
      "ghati": 33,
      "vighati": 51,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "07:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 23,
      "vighati": 20,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "03:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -3049,14 +3638,20 @@
     {
      "ghati": 35,
      "vighati": 11,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "08:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 26,
      "vighati": 11,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "04:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -3080,14 +3675,20 @@
     {
      "ghati": 37,
      "vighati": 45,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "09:14",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 30,
      "vighati": 15,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "06:14",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -3111,14 +3712,20 @@
     {
      "ghati": 41,
      "vighati": 21,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "10:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 22,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "08:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3142,14 +3749,20 @@
     {
      "ghati": 45,
      "vighati": 49,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "12:28",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 18,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "10:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3173,14 +3786,20 @@
     {
      "ghati": 50,
      "vighati": 47,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "02:27",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 47,
      "vighati": 45,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "01:14",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3204,14 +3823,20 @@
     {
      "ghati": 55,
      "vighati": 46,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "04:26",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 54,
      "vighati": 17,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "03:51",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3266,14 +3891,20 @@
     {
      "ghati": 0,
      "vighati": 27,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "06:20",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 0,
      "vighati": 28,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "06:20",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -3297,14 +3928,20 @@
     {
      "ghati": 4,
      "vighati": 22,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "07:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 0,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "08:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -3328,14 +3965,20 @@
     {
      "ghati": 7,
      "vighati": 19,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "09:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 30,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "10:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -3359,14 +4002,20 @@
     {
      "ghati": 9,
      "vighati": 4,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "09:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 13,
      "vighati": 55,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "11:43",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -3390,14 +4039,20 @@
     {
      "ghati": 9,
      "vighati": 35,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "09:59",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 2,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "12:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -3421,14 +4076,20 @@
     {
      "ghati": 8,
      "vighati": 46,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "09:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 56,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "12:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -3452,14 +4113,20 @@
     {
      "ghati": 6,
      "vighati": 49,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "08:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 41,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "12:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -3483,19 +4150,28 @@
     {
      "ghati": 3,
      "vighati": 44,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "07:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 55,
      "vighati": 55,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "06:02",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 15,
      "vighati": 20,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "12:18",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -3519,14 +4195,20 @@
     {
      "ghati": 54,
      "vighati": 49,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "04:06",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 13,
      "vighati": 3,
-     "name": null
+     "name": null,
+     "end_time": "11:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -3550,14 +4232,20 @@
     {
      "ghati": 49,
      "vighati": 20,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "01:55",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 0,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "10:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -3581,14 +4269,20 @@
     {
      "ghati": 43,
      "vighati": 26,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "11:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 25,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "08:46",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -3612,19 +4306,28 @@
     {
      "ghati": 37,
      "vighati": 16,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "09:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 2,
      "vighati": 26,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "07:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 55,
      "vighati": 48,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "05:30",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -3648,14 +4351,20 @@
     {
      "ghati": 31,
      "vighati": 2,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "06:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 54,
      "vighati": 6,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "03:51",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3679,14 +4388,20 @@
     {
      "ghati": 24,
      "vighati": 59,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "04:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 50,
      "vighati": 13,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "02:18",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3710,14 +4425,20 @@
     {
      "ghati": 19,
      "vighati": 18,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "01:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 46,
      "vighati": 48,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "12:56",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3741,14 +4462,20 @@
     {
      "ghati": 14,
      "vighati": 10,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "11:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 44,
      "vighati": 0,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "11:49",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3772,14 +4499,20 @@
     {
      "ghati": 9,
      "vighati": 45,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "10:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 42,
      "vighati": 0,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "11:01",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3803,14 +4536,20 @@
     {
      "ghati": 6,
      "vighati": 13,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "08:43",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 1,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "10:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3834,14 +4573,20 @@
     {
      "ghati": 3,
      "vighati": 45,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "07:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 5,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "10:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3865,14 +4610,20 @@
     {
      "ghati": 2,
      "vighati": 26,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "07:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 42,
      "vighati": 23,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "11:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3896,14 +4647,20 @@
     {
      "ghati": 2,
      "vighati": 23,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "07:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 44,
      "vighati": 58,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "12:13",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3927,14 +4684,20 @@
     {
      "ghati": 3,
      "vighati": 37,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "07:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 48,
      "vighati": 43,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "01:43",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3958,14 +4721,20 @@
     {
      "ghati": 6,
      "vighati": 3,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "08:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 53,
      "vighati": 36,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "03:40",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -3989,14 +4758,20 @@
     {
      "ghati": 9,
      "vighati": 36,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "10:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 59,
      "vighati": 22,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "06:00",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -4020,7 +4795,10 @@
     {
      "ghati": 14,
      "vighati": 0,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "11:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
@@ -4051,14 +4829,20 @@
     {
      "ghati": 18,
      "vighati": 56,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "01:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 5,
      "vighati": 43,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "08:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4082,14 +4866,20 @@
     {
      "ghati": 23,
      "vighati": 59,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "03:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 12,
      "vighati": 19,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "11:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4113,14 +4903,20 @@
     {
      "ghati": 28,
      "vighati": 48,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "05:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 18,
      "vighati": 34,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "01:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -4144,14 +4940,20 @@
     {
      "ghati": 32,
      "vighati": 44,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "07:22",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 24,
      "vighati": 16,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "03:58",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -4175,14 +4977,20 @@
     {
      "ghati": 35,
      "vighati": 46,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "08:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 29,
      "vighati": 2,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "05:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -4206,14 +5014,20 @@
     {
      "ghati": 37,
      "vighati": 38,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "09:20",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 32,
      "vighati": 42,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "07:22",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -4237,14 +5051,20 @@
     {
      "ghati": 38,
      "vighati": 14,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "09:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 5,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "08:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -4268,14 +5088,20 @@
     {
      "ghati": 37,
      "vighati": 35,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "09:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 36,
      "vighati": 17,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "08:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -4299,14 +5125,20 @@
     {
      "ghati": 35,
      "vighati": 41,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "08:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 36,
      "vighati": 15,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "08:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -4330,14 +5162,20 @@
     {
      "ghati": 32,
      "vighati": 41,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "07:22",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 7,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "08:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -4361,14 +5199,20 @@
     {
      "ghati": 28,
      "vighati": 42,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "05:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 33,
      "vighati": 1,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "07:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -4392,14 +5236,20 @@
     {
      "ghati": 23,
      "vighati": 55,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "03:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 30,
      "vighati": 8,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "06:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -4423,14 +5273,20 @@
     {
      "ghati": 18,
      "vighati": 31,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "01:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 26,
      "vighati": 38,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "04:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -4454,14 +5310,20 @@
     {
      "ghati": 12,
      "vighati": 39,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "11:22",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 43,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "03:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -4485,14 +5347,20 @@
     {
      "ghati": 6,
      "vighati": 30,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "08:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 18,
      "vighati": 32,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "01:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -4516,19 +5384,28 @@
     {
      "ghati": 0,
      "vighati": 18,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "06:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 53,
      "vighati": 59,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "04:02",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 14,
      "vighati": 21,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "12:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -4552,14 +5429,20 @@
     {
      "ghati": 48,
      "vighati": 35,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "01:46",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 23,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "10:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4583,14 +5466,20 @@
     {
      "ghati": 43,
      "vighati": 25,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "11:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 51,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "09:04",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4614,14 +5503,20 @@
     {
      "ghati": 38,
      "vighati": 58,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "09:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 3,
      "vighati": 52,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "07:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4645,14 +5540,20 @@
     {
      "ghati": 35,
      "vighati": 25,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "08:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 1,
      "vighati": 40,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "07:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4676,14 +5577,20 @@
     {
      "ghati": 32,
      "vighati": 53,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "07:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 0,
      "vighati": 25,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "06:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4707,14 +5614,20 @@
     {
      "ghati": 31,
      "vighati": 32,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "06:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 0,
      "vighati": 15,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "06:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4738,14 +5651,20 @@
     {
      "ghati": 31,
      "vighati": 27,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "06:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 1,
      "vighati": 15,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "06:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4769,14 +5688,20 @@
     {
      "ghati": 32,
      "vighati": 37,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "07:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 3,
      "vighati": 29,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "07:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4800,14 +5725,20 @@
     {
      "ghati": 35,
      "vighati": 3,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "08:22",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 7,
      "vighati": 0,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "09:09",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4831,14 +5762,20 @@
     {
      "ghati": 38,
      "vighati": 34,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "09:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 11,
      "vighati": 38,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "11:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -4862,14 +5799,20 @@
     {
      "ghati": 42,
      "vighati": 58,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "11:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 17,
      "vighati": 12,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "01:14",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -4893,14 +5836,20 @@
     {
      "ghati": 47,
      "vighati": 56,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "01:31",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 23,
      "vighati": 27,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "03:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -4924,14 +5873,20 @@
     {
      "ghati": 53,
      "vighati": 2,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "03:35",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 30,
      "vighati": 0,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "06:22",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -4955,14 +5910,20 @@
     {
      "ghati": 57,
      "vighati": 49,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "05:30",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 36,
      "vighati": 23,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "08:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -4993,7 +5954,10 @@
     {
      "ghati": 42,
      "vighati": 13,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "11:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5017,14 +5981,20 @@
     {
      "ghati": 1,
      "vighati": 55,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "07:08",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 47,
      "vighati": 12,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "01:15",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5048,14 +6018,20 @@
     {
      "ghati": 5,
      "vighati": 5,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "08:24",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 51,
      "vighati": 26,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "02:56",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5079,14 +6055,20 @@
     {
      "ghati": 7,
      "vighati": 5,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "09:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 53,
      "vighati": 49,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "03:54",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5110,14 +6092,20 @@
     {
      "ghati": 7,
      "vighati": 48,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "09:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 55,
      "vighati": 16,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "04:28",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -5141,14 +6129,20 @@
     {
      "ghati": 7,
      "vighati": 16,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "09:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 55,
      "vighati": 30,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "04:34",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -5172,14 +6166,20 @@
     {
      "ghati": 5,
      "vighati": 31,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "08:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 54,
      "vighati": 36,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "04:12",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -5203,19 +6203,28 @@
     {
      "ghati": 2,
      "vighati": 37,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "07:25",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É."
     },
     {
      "ghati": 56,
      "vighati": 9,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "05:53",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 44,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "03:28",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5239,14 +6248,20 @@
     {
      "ghati": 54,
      "vighati": 4,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "04:00",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 50,
      "vighati": 0,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "02:22",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5270,14 +6285,20 @@
     {
      "ghati": 48,
      "vighati": 43,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "01:51",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 46,
      "vighati": 37,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "01:01",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5301,14 +6322,20 @@
     {
      "ghati": 42,
      "vighati": 56,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "11:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 42,
      "vighati": 46,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "11:28",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5332,14 +6359,20 @@
     {
      "ghati": 36,
      "vighati": 52,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "09:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 38,
      "vighati": 37,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "09:49",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5363,14 +6396,20 @@
     {
      "ghati": 30,
      "vighati": 42,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "06:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 34,
      "vighati": 26,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "08:08",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5394,14 +6433,20 @@
     {
      "ghati": 24,
      "vighati": 43,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "04:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 30,
      "vighati": 23,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "06:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -5425,14 +6470,20 @@
     {
      "ghati": 19,
      "vighati": 3,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "02:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 26,
      "vighati": 43,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "05:04",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -5456,14 +6507,20 @@
     {
      "ghati": 13,
      "vighati": 56,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "11:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 23,
      "vighati": 36,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "03:49",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -5487,14 +6544,20 @@
     {
      "ghati": 9,
      "vighati": 30,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "10:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 21,
      "vighati": 12,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "02:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -5518,14 +6581,20 @@
     {
      "ghati": 5,
      "vighati": 56,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "08:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 19,
      "vighati": 42,
-     "name": null
+     "name": null,
+     "end_time": "02:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -5549,14 +6618,20 @@
     {
      "ghati": 3,
      "vighati": 25,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "07:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 19,
      "vighati": 15,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "02:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -5580,14 +6655,20 @@
     {
      "ghati": 2,
      "vighati": 7,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "07:14",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 19,
      "vighati": 59,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "02:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -5611,14 +6692,20 @@
     {
      "ghati": 2,
      "vighati": 3,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "07:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 21,
      "vighati": 58,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "03:10",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -5642,14 +6729,20 @@
     {
      "ghati": 3,
      "vighati": 13,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "07:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 25,
      "vighati": 10,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "04:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -5673,14 +6766,20 @@
     {
      "ghati": 5,
      "vighati": 41,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "08:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 29,
      "vighati": 33,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "06:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -5704,14 +6803,20 @@
     {
      "ghati": 9,
      "vighati": 15,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "10:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 34,
      "vighati": 56,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "08:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5735,14 +6840,20 @@
     {
      "ghati": 13,
      "vighati": 41,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "11:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 1,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "10:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5766,14 +6877,20 @@
     {
      "ghati": 18,
      "vighati": 43,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "01:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 47,
      "vighati": 32,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "01:24",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5797,14 +6914,20 @@
     {
      "ghati": 23,
      "vighati": 53,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "03:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 53,
      "vighati": 58,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "03:58",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -5828,14 +6951,20 @@
     {
      "ghati": 28,
      "vighati": 46,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "05:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 59,
      "vighati": 57,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "06:22",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -5859,7 +6988,10 @@
     {
      "ghati": 33,
      "vighati": 0,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "07:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
@@ -5890,14 +7022,20 @@
     {
      "ghati": 36,
      "vighati": 16,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "08:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 5,
      "vighati": 9,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "08:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -5921,14 +7059,20 @@
     {
      "ghati": 38,
      "vighati": 21,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "09:43",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 9,
      "vighati": 22,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "10:08",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -5952,14 +7096,20 @@
     {
      "ghati": 39,
      "vighati": 11,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "10:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 12,
      "vighati": 19,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "11:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -5983,14 +7133,20 @@
     {
      "ghati": 38,
      "vighati": 44,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "09:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 14,
      "vighati": 3,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "12:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -6014,14 +7170,20 @@
     {
      "ghati": 37,
      "vighati": 4,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "09:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 14,
      "vighati": 33,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "12:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -6045,14 +7207,20 @@
     {
      "ghati": 34,
      "vighati": 16,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "08:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 13,
      "vighati": 55,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "11:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -6076,14 +7244,20 @@
     {
      "ghati": 30,
      "vighati": 29,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "06:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 12,
      "vighati": 14,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "11:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -6107,14 +7281,20 @@
     {
      "ghati": 25,
      "vighati": 52,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "04:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 9,
      "vighati": 40,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "10:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -6138,14 +7318,20 @@
     {
      "ghati": 20,
      "vighati": 37,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "02:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 26,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "08:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -6169,19 +7355,28 @@
     {
      "ghati": 14,
      "vighati": 55,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "12:22",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 2,
      "vighati": 40,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "07:28",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 55,
      "vighati": 55,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "05:50",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -6205,14 +7400,20 @@
     {
      "ghati": 8,
      "vighati": 53,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "09:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 54,
      "vighati": 20,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "04:08",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -6236,19 +7437,28 @@
     {
      "ghati": 2,
      "vighati": 49,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "07:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 54,
      "vighati": 5,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "05:10",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 50,
      "vighati": 16,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "02:30",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6272,14 +7482,20 @@
     {
      "ghati": 51,
      "vighati": 18,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "02:55",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 46,
      "vighati": 29,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "01:10",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6303,14 +7519,20 @@
     {
      "ghati": 46,
      "vighati": 15,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "12:54",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 43,
      "vighati": 13,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "11:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6334,14 +7556,20 @@
     {
      "ghati": 41,
      "vighati": 53,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "11:09",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 40,
      "vighati": 38,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "10:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6365,14 +7593,20 @@
     {
      "ghati": 38,
      "vighati": 24,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "09:46",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 38,
      "vighati": 53,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "09:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6396,14 +7630,20 @@
     {
      "ghati": 35,
      "vighati": 58,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "08:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 38,
      "vighati": 12,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "09:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6427,14 +7667,20 @@
     {
      "ghati": 34,
      "vighati": 45,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "08:18",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 38,
      "vighati": 39,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "09:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6458,14 +7704,20 @@
     {
      "ghati": 34,
      "vighati": 44,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "08:18",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 40,
      "vighati": 20,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "10:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6489,14 +7741,20 @@
     {
      "ghati": 36,
      "vighati": 0,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "08:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 43,
      "vighati": 13,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "11:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6520,14 +7778,20 @@
     {
      "ghati": 38,
      "vighati": 34,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "09:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 47,
      "vighati": 21,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "01:21",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6551,14 +7815,20 @@
     {
      "ghati": 42,
      "vighati": 12,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "11:18",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 32,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "03:26",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -6582,14 +7852,20 @@
     {
      "ghati": 46,
      "vighati": 45,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "01:07",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 58,
      "vighati": 29,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "05:49",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -6613,7 +7889,10 @@
     {
      "ghati": 51,
      "vighati": 52,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "03:10",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
@@ -6644,14 +7923,20 @@
     {
      "ghati": 57,
      "vighati": 9,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "05:17",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 4,
      "vighati": 56,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "08:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -6682,7 +7967,10 @@
     {
      "ghati": 11,
      "vighati": 26,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "11:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -6706,14 +7994,20 @@
     {
      "ghati": 2,
      "vighati": 5,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "07:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 17,
      "vighati": 33,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "01:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -6737,14 +8031,20 @@
     {
      "ghati": 6,
      "vighati": 23,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "08:59",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 58,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "03:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -6768,14 +8068,20 @@
     {
      "ghati": 9,
      "vighati": 43,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "10:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 27,
      "vighati": 23,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "05:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -6799,14 +8105,20 @@
     {
      "ghati": 11,
      "vighati": 55,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "11:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 30,
      "vighati": 38,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "06:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -6830,14 +8142,20 @@
     {
      "ghati": 12,
      "vighati": 48,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "11:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 32,
      "vighati": 40,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "07:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -6861,14 +8179,20 @@
     {
      "ghati": 12,
      "vighati": 25,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "11:24",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 33,
      "vighati": 25,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "07:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -6892,14 +8216,20 @@
     {
      "ghati": 10,
      "vighati": 49,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "10:46",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 33,
      "vighati": 2,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "07:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -6923,14 +8253,20 @@
     {
      "ghati": 8,
      "vighati": 4,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "09:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 31,
      "vighati": 35,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "07:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -6954,19 +8290,28 @@
     {
      "ghati": 4,
      "vighati": 20,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "08:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 55,
      "vighati": 28,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "06:22",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 29,
      "vighati": 12,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "06:08",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -6987,14 +8332,20 @@
     {
      "ghati": 54,
      "vighati": 36,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "04:18",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 26,
      "vighati": 6,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "04:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -7018,14 +8369,20 @@
     {
      "ghati": 48,
      "vighati": 55,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "02:02",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 26,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "03:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -7049,14 +8406,20 @@
     {
      "ghati": 43,
      "vighati": 0,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "11:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 18,
      "vighati": 24,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "01:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -7080,14 +8443,20 @@
     {
      "ghati": 36,
      "vighati": 59,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "09:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 14,
      "vighati": 12,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "12:10",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -7111,14 +8480,20 @@
     {
      "ghati": 31,
      "vighati": 8,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "06:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 2,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "10:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -7142,14 +8517,20 @@
     {
      "ghati": 25,
      "vighati": 39,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "04:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 11,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "08:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -7173,14 +8554,20 @@
     {
      "ghati": 20,
      "vighati": 41,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "02:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 2,
      "vighati": 47,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "07:36",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -7204,19 +8591,28 @@
     {
      "ghati": 16,
      "vighati": 26,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "01:04",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 0,
      "vighati": 1,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "06:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 58,
      "vighati": 5,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "05:44",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -7240,14 +8636,20 @@
     {
      "ghati": 13,
      "vighati": 4,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "11:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 57,
      "vighati": 9,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "05:22",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -7271,14 +8673,20 @@
     {
      "ghati": 10,
      "vighati": 44,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "10:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 57,
      "vighati": 19,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "05:26",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -7302,14 +8710,20 @@
     {
      "ghati": 9,
      "vighati": 36,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "10:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 58,
      "vighati": 42,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "06:00",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -7333,7 +8747,10 @@
     {
      "ghati": 9,
      "vighati": 44,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "10:25",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
@@ -7364,14 +8781,20 @@
     {
      "ghati": 11,
      "vighati": 9,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "11:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 1,
      "vighati": 21,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "07:04",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -7395,14 +8818,20 @@
     {
      "ghati": 13,
      "vighati": 49,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "12:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 5,
      "vighati": 12,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "08:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -7426,14 +8855,20 @@
     {
      "ghati": 17,
      "vighati": 37,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "01:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 8,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "10:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -7457,14 +8892,20 @@
     {
      "ghati": 22,
      "vighati": 17,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "03:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 15,
      "vighati": 57,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "12:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -7488,14 +8929,20 @@
     {
      "ghati": 27,
      "vighati": 29,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "05:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 19,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "03:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -7519,14 +8966,20 @@
     {
      "ghati": 32,
      "vighati": 48,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "07:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 28,
      "vighati": 51,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "06:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -7550,14 +9003,20 @@
     {
      "ghati": 37,
      "vighati": 48,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "09:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 5,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "08:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7581,14 +9040,20 @@
     {
      "ghati": 42,
      "vighati": 10,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "11:28",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 40,
      "vighati": 42,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "10:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7613,7 +9078,10 @@
     {
      "ghati": 45,
      "vighati": 22,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "12:45",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7637,14 +9105,20 @@
     {
      "ghati": 47,
      "vighati": 43,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "01:42",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 48,
      "vighati": 54,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "02:11",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7668,14 +9142,20 @@
     {
      "ghati": 48,
      "vighati": 37,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "02:05",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 51,
      "vighati": 12,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "03:07",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7699,14 +9179,20 @@
     {
      "ghati": 48,
      "vighati": 16,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "01:57",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 16,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "03:33",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7730,14 +9216,20 @@
     {
      "ghati": 46,
      "vighati": 40,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "01:20",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 8,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "03:31",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7761,14 +9253,20 @@
     {
      "ghati": 43,
      "vighati": 57,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "12:15",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 50,
      "vighati": 54,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "03:02",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7792,14 +9290,20 @@
     {
      "ghati": 40,
      "vighati": 12,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "10:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 48,
      "vighati": 44,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "02:10",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7823,14 +9327,20 @@
     {
      "ghati": 35,
      "vighati": 42,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "08:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 45,
      "vighati": 47,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "12:59",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7854,14 +9364,20 @@
     {
      "ghati": 30,
      "vighati": 33,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "06:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 42,
      "vighati": 14,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "11:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7885,14 +9401,20 @@
     {
      "ghati": 24,
      "vighati": 55,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "04:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 38,
      "vighati": 16,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "09:59",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7916,14 +9438,20 @@
     {
      "ghati": 19,
      "vighati": 2,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "02:18",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 34,
      "vighati": 6,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "08:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -7947,14 +9475,20 @@
     {
      "ghati": 13,
      "vighati": 6,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "11:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 29,
      "vighati": 54,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "06:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -7978,14 +9512,20 @@
     {
      "ghati": 7,
      "vighati": 20,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "09:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 25,
      "vighati": 58,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "05:04",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -8009,19 +9549,28 @@
     {
      "ghati": 1,
      "vighati": 55,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "07:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 55,
      "vighati": 9,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "05:31",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 27,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "03:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -8045,14 +9594,20 @@
     {
      "ghati": 52,
      "vighati": 55,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "03:52",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 19,
      "vighati": 32,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "02:31",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -8076,14 +9631,20 @@
     {
      "ghati": 49,
      "vighati": 41,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "02:35",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 17,
      "vighati": 25,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "01:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -8107,14 +9668,20 @@
     {
      "ghati": 47,
      "vighati": 32,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "01:44",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 13,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "01:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -8138,14 +9705,20 @@
     {
      "ghati": 46,
      "vighati": 32,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "01:21",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 9,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "01:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -8169,14 +9742,20 @@
     {
      "ghati": 46,
      "vighati": 49,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "01:28",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 17,
      "vighati": 14,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "01:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -8200,14 +9779,20 @@
     {
      "ghati": 48,
      "vighati": 24,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "02:06",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 19,
      "vighati": 37,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "02:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -8231,14 +9816,20 @@
     {
      "ghati": 51,
      "vighati": 12,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "03:14",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 23,
      "vighati": 11,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "04:01",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -8262,14 +9853,20 @@
     {
      "ghati": 55,
      "vighati": 6,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "04:48",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 27,
      "vighati": 54,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "05:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -8293,14 +9890,20 @@
     {
      "ghati": 59,
      "vighati": 54,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "06:45",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 33,
      "vighati": 32,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "08:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8331,7 +9934,10 @@
     {
      "ghati": 39,
      "vighati": 48,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "10:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8355,14 +9961,20 @@
     {
      "ghati": 5,
      "vighati": 12,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "08:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É."
     }
    ],
    "nakshatra": [
     {
      "ghati": 46,
      "vighati": 21,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "01:20",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8386,14 +9998,20 @@
     {
      "ghati": 10,
      "vighati": 34,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "11:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 42,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "03:54",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8417,14 +10035,20 @@
     {
      "ghati": 15,
      "vighati": 38,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "01:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 58,
      "vighati": 29,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "06:14",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -8448,7 +10072,10 @@
     {
      "ghati": 19,
      "vighati": 57,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "02:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
@@ -8479,14 +10106,20 @@
     {
      "ghati": 23,
      "vighati": 18,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "04:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 3,
      "vighati": 24,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "08:14",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -8510,14 +10143,20 @@
     {
      "ghati": 25,
      "vighati": 25,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "05:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 7,
      "vighati": 12,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "09:46",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -8541,14 +10180,20 @@
     {
      "ghati": 26,
      "vighati": 18,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "05:25",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 9,
      "vighati": 48,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "10:49",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -8572,14 +10217,20 @@
     {
      "ghati": 25,
      "vighati": 53,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "05:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 11,
      "vighati": 10,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "11:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -8603,14 +10254,20 @@
     {
      "ghati": 24,
      "vighati": 16,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "04:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 11,
      "vighati": 20,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "11:28",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -8634,14 +10291,20 @@
     {
      "ghati": 21,
      "vighati": 30,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "03:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 21,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "11:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -8665,14 +10328,20 @@
     {
      "ghati": 17,
      "vighati": 45,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "02:04",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 8,
      "vighati": 23,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "10:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -8696,14 +10365,20 @@
     {
      "ghati": 13,
      "vighati": 14,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "12:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 5,
      "vighati": 36,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "09:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -8727,19 +10402,28 @@
     {
      "ghati": 8,
      "vighati": 3,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "10:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 2,
      "vighati": 11,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "07:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 56,
      "vighati": 9,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "06:18",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -8763,19 +10447,28 @@
     {
      "ghati": 2,
      "vighati": 27,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "07:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 54,
      "vighati": 9,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "05:37",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 54,
      "vighati": 10,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "04:38",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -8799,14 +10492,20 @@
     {
      "ghati": 50,
      "vighati": 42,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "03:16",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 49,
      "vighati": 59,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "02:59",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8830,14 +10529,20 @@
     {
      "ghati": 45,
      "vighati": 0,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "12:59",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 45,
      "vighati": 59,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "01:23",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8861,14 +10566,20 @@
     {
      "ghati": 39,
      "vighati": 40,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "10:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 42,
      "vighati": 20,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "11:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8892,14 +10603,20 @@
     {
      "ghati": 34,
      "vighati": 53,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "08:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 39,
      "vighati": 17,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "10:43",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8923,14 +10640,20 @@
     {
      "ghati": 30,
      "vighati": 51,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "07:20",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 36,
      "vighati": 57,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "09:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8954,14 +10677,20 @@
     {
      "ghati": 27,
      "vighati": 45,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "06:06",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 33,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "09:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -8985,14 +10714,20 @@
     {
      "ghati": 25,
      "vighati": 43,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "05:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 14,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "09:06",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -9016,14 +10751,20 @@
     {
      "ghati": 24,
      "vighati": 53,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "04:57",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 36,
      "vighati": 3,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "09:25",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -9047,14 +10788,20 @@
     {
      "ghati": 25,
      "vighati": 19,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "05:08",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 38,
      "vighati": 7,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "10:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -9078,14 +10825,20 @@
     {
      "ghati": 27,
      "vighati": 2,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "05:49",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 25,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "11:34",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -9109,14 +10862,20 @@
     {
      "ghati": 30,
      "vighati": 0,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "07:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 45,
      "vighati": 55,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "01:22",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -9140,14 +10899,20 @@
     {
      "ghati": 34,
      "vighati": 2,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "08:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 51,
      "vighati": 22,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "03:33",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -9171,14 +10936,20 @@
     {
      "ghati": 38,
      "vighati": 52,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "10:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 57,
      "vighati": 32,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "06:01",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -9202,7 +10973,10 @@
     {
      "ghati": 44,
      "vighati": 16,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "12:42",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
@@ -9233,14 +11007,20 @@
     {
      "ghati": 49,
      "vighati": 40,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "02:52",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 4,
      "vighati": 4,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "08:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -9264,14 +11044,20 @@
     {
      "ghati": 54,
      "vighati": 41,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "04:52",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 31,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "11:12",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É."
     }
    ],
    "yoga": {
@@ -9295,14 +11081,20 @@
     {
      "ghati": 59,
      "vighati": 0,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "06:36",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 29,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "01:36",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -9333,7 +11125,10 @@
     {
      "ghati": 21,
      "vighati": 39,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "03:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -9357,14 +11152,20 @@
     {
      "ghati": 2,
      "vighati": 14,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "07:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 25,
      "vighati": 45,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "05:18",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -9388,14 +11189,20 @@
     {
      "ghati": 4,
      "vighati": 18,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "08:43",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 28,
      "vighati": 38,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "06:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -9419,14 +11226,20 @@
     {
      "ghati": 5,
      "vighati": 3,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "09:02",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 30,
      "vighati": 18,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "07:08",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -9450,14 +11263,20 @@
     {
      "ghati": 4,
      "vighati": 34,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "08:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 30,
      "vighati": 44,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "07:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -9481,14 +11300,20 @@
     {
      "ghati": 2,
      "vighati": 48,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "08:08",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 30,
      "vighati": 3,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "07:02",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -9512,19 +11337,28 @@
     {
      "ghati": 0,
      "vighati": 1,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "07:01",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É."
     },
     {
      "ghati": 56,
      "vighati": 11,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "05:29",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 28,
      "vighati": 18,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "06:20",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -9548,14 +11382,20 @@
     {
      "ghati": 51,
      "vighati": 36,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "03:39",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 25,
      "vighati": 44,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "05:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -9579,14 +11419,20 @@
     {
      "ghati": 46,
      "vighati": 22,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "01:34",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 23,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "03:58",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -9610,14 +11456,20 @@
     {
      "ghati": 40,
      "vighati": 46,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "11:19",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 18,
      "vighati": 40,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "02:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -9641,14 +11493,20 @@
     {
      "ghati": 34,
      "vighati": 54,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "08:59",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 14,
      "vighati": 36,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "12:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -9672,14 +11530,20 @@
     {
      "ghati": 29,
      "vighati": 1,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "06:37",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 24,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "11:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -9703,14 +11567,20 @@
     {
      "ghati": 23,
      "vighati": 21,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "04:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 21,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "09:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -9734,19 +11604,28 @@
     {
      "ghati": 18,
      "vighati": 3,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "02:14",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 2,
      "vighati": 37,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "08:04",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 56,
      "vighati": 48,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "06:47",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -9767,14 +11646,20 @@
     {
      "ghati": 13,
      "vighati": 21,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "12:21",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 56,
      "vighati": 54,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "05:47",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -9798,14 +11683,20 @@
     {
      "ghati": 9,
      "vighati": 24,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "10:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 55,
      "vighati": 17,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "05:08",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -9829,14 +11720,20 @@
     {
      "ghati": 6,
      "vighati": 20,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "09:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 54,
      "vighati": 41,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "04:53",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -9860,14 +11757,20 @@
     {
      "ghati": 4,
      "vighati": 24,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "08:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 55,
      "vighati": 15,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "05:07",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -9891,14 +11794,20 @@
     {
      "ghati": 3,
      "vighati": 40,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "08:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 57,
      "vighati": 3,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "05:50",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -9922,7 +11831,10 @@
     {
      "ghati": 4,
      "vighati": 10,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "08:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
@@ -9953,14 +11865,20 @@
     {
      "ghati": 6,
      "vighati": 0,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "09:25",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 0,
      "vighati": 3,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "07:02",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -9984,14 +11902,20 @@
     {
      "ghati": 9,
      "vighati": 4,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "10:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 4,
      "vighati": 19,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "08:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -10014,14 +11938,20 @@
     {
      "ghati": 13,
      "vighati": 9,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "12:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 9,
      "vighati": 35,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "10:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -10045,14 +11975,20 @@
     {
      "ghati": 18,
      "vighati": 4,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "02:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 15,
      "vighati": 36,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "01:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10076,14 +12012,20 @@
     {
      "ghati": 23,
      "vighati": 27,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "04:24",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 7,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "03:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10107,14 +12049,20 @@
     {
      "ghati": 28,
      "vighati": 49,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "06:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 28,
      "vighati": 39,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "06:28",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -10138,14 +12086,20 @@
     {
      "ghati": 33,
      "vighati": 47,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "08:31",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 34,
      "vighati": 45,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "08:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10169,14 +12123,20 @@
     {
      "ghati": 37,
      "vighati": 58,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "10:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 40,
      "vighati": 8,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "11:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10200,14 +12160,20 @@
     {
      "ghati": 41,
      "vighati": 15,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "11:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ."
     }
    ],
    "nakshatra": [
     {
      "ghati": 44,
      "vighati": 32,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "12:49",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10231,14 +12197,20 @@
     {
      "ghati": 43,
      "vighati": 1,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "12:12",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 47,
      "vighati": 43,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "02:05",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10262,14 +12234,20 @@
     {
      "ghati": 43,
      "vighati": 38,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "12:27",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 49,
      "vighati": 40,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "02:52",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10293,14 +12271,20 @@
     {
      "ghati": 43,
      "vighati": 1,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "12:12",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 50,
      "vighati": 24,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "03:10",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10324,14 +12308,20 @@
     {
      "ghati": 41,
      "vighati": 8,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "11:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 49,
      "vighati": 58,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "02:59",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10355,14 +12345,20 @@
     {
      "ghati": 38,
      "vighati": 14,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "10:17",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 48,
      "vighati": 28,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "02:22",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10386,14 +12382,20 @@
     {
      "ghati": 34,
      "vighati": 18,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "08:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 46,
      "vighati": 4,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "01:25",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10417,14 +12419,20 @@
     {
      "ghati": 29,
      "vighati": 36,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "06:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 42,
      "vighati": 58,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "12:09",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10448,14 +12456,20 @@
     {
      "ghati": 24,
      "vighati": 21,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "04:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 39,
      "vighati": 18,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "10:41",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10479,14 +12493,20 @@
     {
      "ghati": 18,
      "vighati": 41,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "02:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 18,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "09:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10510,14 +12530,20 @@
     {
      "ghati": 12,
      "vighati": 46,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "12:03",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 31,
      "vighati": 7,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "07:24",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -10541,14 +12567,20 @@
     {
      "ghati": 6,
      "vighati": 52,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "09:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 27,
      "vighati": 1,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "05:45",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -10572,19 +12604,28 @@
     {
      "ghati": 1,
      "vighati": 11,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "07:25",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 54,
      "vighati": 43,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "05:18",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 23,
      "vighati": 11,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "04:13",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -10608,14 +12649,20 @@
     {
      "ghati": 51,
      "vighati": 13,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "03:25",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 19,
      "vighati": 51,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "02:52",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10639,14 +12686,20 @@
     {
      "ghati": 47,
      "vighati": 16,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "01:50",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 17,
      "vighati": 11,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "01:48",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10671,7 +12724,10 @@
     {
      "ghati": 15,
      "vighati": 22,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "01:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10695,14 +12751,20 @@
     {
      "ghati": 42,
      "vighati": 21,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "11:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 14,
      "vighati": 33,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "12:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10726,14 +12788,20 @@
     {
      "ghati": 41,
      "vighati": 39,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "11:35",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 14,
      "vighati": 49,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "12:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10757,14 +12825,20 @@
     {
      "ghati": 42,
      "vighati": 11,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "11:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 16,
      "vighati": 18,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "01:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10788,14 +12862,20 @@
     {
      "ghati": 44,
      "vighati": 3,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "12:31",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 19,
      "vighati": 5,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "02:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -10819,14 +12899,20 @@
     {
      "ghati": 47,
      "vighati": 7,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "01:45",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 23,
      "vighati": 2,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "04:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -10850,14 +12936,20 @@
     {
      "ghati": 51,
      "vighati": 12,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "03:22",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 28,
      "vighati": 5,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "06:07",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -10881,14 +12973,20 @@
     {
      "ghati": 56,
      "vighati": 5,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "05:18",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 33,
      "vighati": 58,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "08:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10919,7 +13017,10 @@
     {
      "ghati": 40,
      "vighati": 24,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "11:00",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10943,14 +13044,20 @@
     {
      "ghati": 1,
      "vighati": 24,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "07:24",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 46,
      "vighati": 59,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "01:38",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -10974,14 +13081,20 @@
     {
      "ghati": 6,
      "vighati": 42,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "09:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 53,
      "vighati": 13,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "04:06",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -11005,14 +13118,20 @@
     {
      "ghati": 11,
      "vighati": 34,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "11:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 58,
      "vighati": 48,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "06:20",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -11036,7 +13155,10 @@
     {
      "ghati": 15,
      "vighati": 39,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "01:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
@@ -11067,14 +13189,20 @@
     {
      "ghati": 18,
      "vighati": 37,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "02:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 3,
      "vighati": 27,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "08:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11097,14 +13225,20 @@
     {
      "ghati": 20,
      "vighati": 23,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "02:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 56,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "09:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11128,14 +13262,20 @@
     {
      "ghati": 20,
      "vighati": 53,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "03:08",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 9,
      "vighati": 10,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "10:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11159,14 +13299,20 @@
     {
      "ghati": 20,
      "vighati": 7,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "02:49",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 11,
-     "name": "revati"
+     "name": "revati",
+     "end_time": "10:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11190,14 +13336,20 @@
     {
      "ghati": 18,
      "vighati": 9,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "02:02",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 10,
      "vighati": 2,
-     "name": "ashwini"
+     "name": "ashwini",
+     "end_time": "10:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11221,14 +13373,20 @@
     {
      "ghati": 15,
      "vighati": 5,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "12:47",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 8,
      "vighati": 47,
-     "name": "bharani"
+     "name": "bharani",
+     "end_time": "10:16",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11252,14 +13410,20 @@
     {
      "ghati": 11,
      "vighati": 4,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "11:11",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 34,
-     "name": "krittika"
+     "name": "krittika",
+     "end_time": "09:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11283,14 +13447,20 @@
     {
      "ghati": 6,
      "vighati": 18,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "09:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "nakshatra": [
     {
      "ghati": 3,
      "vighati": 36,
-     "name": "rohini"
+     "name": "rohini",
+     "end_time": "08:10",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11314,24 +13484,36 @@
     {
      "ghati": 0,
      "vighati": 56,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "07:05",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 54,
      "vighati": 16,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "04:47",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 0,
      "vighati": 3,
-     "name": "mrigashira"
+     "name": "mrigashira",
+     "end_time": "06:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     },
     {
      "ghati": 56,
      "vighati": 3,
-     "name": "ardra"
+     "name": "ardra",
+     "end_time": "05:10",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -11352,14 +13534,20 @@
     {
      "ghati": 49,
      "vighati": 14,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "02:24",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 51,
      "vighati": 59,
-     "name": "punarvasu"
+     "name": "punarvasu",
+     "end_time": "03:30",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11383,14 +13571,20 @@
     {
      "ghati": 43,
      "vighati": 16,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "11:58",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 47,
      "vighati": 51,
-     "name": "pushya"
+     "name": "pushya",
+     "end_time": "01:48",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11414,14 +13608,20 @@
     {
      "ghati": 37,
      "vighati": 31,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "09:39",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 43,
      "vighati": 57,
-     "name": "ashlesha"
+     "name": "ashlesha",
+     "end_time": "12:14",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11445,14 +13645,20 @@
     {
      "ghati": 32,
      "vighati": 11,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "07:30",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 40,
      "vighati": 30,
-     "name": "magha"
+     "name": "magha",
+     "end_time": "10:50",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11476,14 +13682,20 @@
     {
      "ghati": 27,
      "vighati": 29,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "05:38",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 37,
      "vighati": 41,
-     "name": "purva_phalguni"
+     "name": "purva_phalguni",
+     "end_time": "09:42",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11507,14 +13719,20 @@
     {
      "ghati": 23,
      "vighati": 30,
-     "name": "purnima"
+     "name": "purnima",
+     "end_time": "04:02",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 37,
-     "name": "uttara_phalguni"
+     "name": "uttara_phalguni",
+     "end_time": "08:53",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11538,14 +13756,20 @@
     {
      "ghati": 20,
      "vighati": 30,
-     "name": "pratipada"
+     "name": "pratipada",
+     "end_time": "02:49",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 34,
      "vighati": 33,
-     "name": "hasta"
+     "name": "hasta",
+     "end_time": "08:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11569,14 +13793,20 @@
     {
      "ghati": 18,
      "vighati": 34,
-     "name": "dvitiya"
+     "name": "dvitiya",
+     "end_time": "02:02",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 34,
      "vighati": 35,
-     "name": "chitra"
+     "name": "chitra",
+     "end_time": "08:26",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11600,14 +13830,20 @@
     {
      "ghati": 17,
      "vighati": 49,
-     "name": "tritiya"
+     "name": "tritiya",
+     "end_time": "01:44",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 35,
      "vighati": 50,
-     "name": "swati"
+     "name": "swati",
+     "end_time": "08:56",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11631,14 +13867,20 @@
     {
      "ghati": 18,
      "vighati": 21,
-     "name": "chaturthi"
+     "name": "chaturthi",
+     "end_time": "01:55",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 38,
      "vighati": 18,
-     "name": "vishakha"
+     "name": "vishakha",
+     "end_time": "09:54",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11662,14 +13904,20 @@
     {
      "ghati": 20,
      "vighati": 12,
-     "name": "panchami"
+     "name": "panchami",
+     "end_time": "02:40",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 41,
      "vighati": 59,
-     "name": "anuradha"
+     "name": "anuradha",
+     "end_time": "11:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11693,14 +13941,20 @@
     {
      "ghati": 23,
      "vighati": 12,
-     "name": "shashthi"
+     "name": "shashthi",
+     "end_time": "03:51",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 6,
      "vighati": 51,
-     "name": "jyeshtha"
+     "name": "jyeshtha",
+     "end_time": "01:18",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11724,14 +13978,20 @@
     {
      "ghati": 27,
      "vighati": 16,
-     "name": "saptami"
+     "name": "saptami",
+     "end_time": "05:27",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 52,
      "vighati": 32,
-     "name": "mula"
+     "name": "mula",
+     "end_time": "03:34",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "yoga": {
@@ -11755,14 +14015,20 @@
     {
      "ghati": 32,
      "vighati": 5,
-     "name": "ashtami"
+     "name": "ashtami",
+     "end_time": "07:23",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "nakshatra": [
     {
      "ghati": 58,
      "vighati": 52,
-     "name": "purva_ashadha"
+     "name": "purva_ashadha",
+     "end_time": "06:06",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "yoga": {
@@ -11786,7 +14052,10 @@
     {
      "ghati": 37,
      "vighati": 20,
-     "name": "navami"
+     "name": "navami",
+     "end_time": "09:29",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
@@ -11817,14 +14086,20 @@
     {
      "ghati": 42,
      "vighati": 33,
-     "name": "dashami"
+     "name": "dashami",
+     "end_time": "11:33",
+     "day_offset": 0,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 5,
      "vighati": 27,
-     "name": "uttara_ashadha"
+     "name": "uttara_ashadha",
+     "end_time": "08:43",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11848,14 +14123,20 @@
     {
      "ghati": 47,
      "vighati": 17,
-     "name": "ekadashi"
+     "name": "ekadashi",
+     "end_time": "01:26",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 11,
      "vighati": 49,
-     "name": "shravana"
+     "name": "shravana",
+     "end_time": "11:15",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¨É"
     }
    ],
    "yoga": {
@@ -11879,14 +14160,20 @@
     {
      "ghati": 51,
      "vighati": 13,
-     "name": "dvadashi"
+     "name": "dvadashi",
+     "end_time": "02:59",
+     "day_offset": 1,
+     "clock_prefix_legacy": "gÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 17,
      "vighati": 35,
-     "name": "dhanishtha"
+     "name": "dhanishtha",
+     "end_time": "01:32",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -11910,14 +14197,20 @@
     {
      "ghati": 54,
      "vighati": 8,
-     "name": "trayodashi"
+     "name": "trayodashi",
+     "end_time": "04:08",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 22,
      "vighati": 27,
-     "name": "shatabhisha"
+     "name": "shatabhisha",
+     "end_time": "03:28",
+     "day_offset": 0,
+     "clock_prefix_legacy": "ªÀÄ"
     }
    ],
    "yoga": {
@@ -11941,14 +14234,20 @@
     {
      "ghati": 55,
      "vighati": 48,
-     "name": "chaturdashi"
+     "name": "chaturdashi",
+     "end_time": "04:48",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 26,
      "vighati": 15,
-     "name": "purva_bhadrapada"
+     "name": "purva_bhadrapada",
+     "end_time": "04:59",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
@@ -11972,14 +14271,20 @@
     {
      "ghati": 56,
      "vighati": 9,
-     "name": "amavasya"
+     "name": "amavasya",
+     "end_time": "04:56",
+     "day_offset": 1,
+     "clock_prefix_legacy": "¨É.eÁ"
     }
    ],
    "nakshatra": [
     {
      "ghati": 28,
      "vighati": 46,
-     "name": "uttara_bhadrapada"
+     "name": "uttara_bhadrapada",
+     "end_time": "05:58",
+     "day_offset": 0,
+     "clock_prefix_legacy": "¸Á"
     }
    ],
    "yoga": {
