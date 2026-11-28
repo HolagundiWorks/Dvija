@@ -201,9 +201,9 @@
     <string name="panchanga_review_notice">Calendar data from the Sringeri panchanga, cross-checked against the Peetham\'s digital edition. Review is still in progress. Follow your Guru and tradition.</string>
     <string name="panchanga_load_failed">The panchanga could not be loaded.</string>
     <string name="panchanga_no_data">No panchanga for this date. Available from %1$s to %2$s.</string>
-    <string name="panchanga_previous">Previous day</string>
+    <string name="panchanga_previous">Previous</string>
     <string name="panchanga_today">Today</string>
-    <string name="panchanga_next">Next day</string>
+    <string name="panchanga_next">Next</string>
     <string name="widget_compact_label">Sandhyavandana streak</string>
     <string name="widget_wide_label">Sandhyavandana streak and today</string>
     <string name="widget_compact_description">Consecutive days with all three Sandhya sessions done. Private, not a ranking.</string>
