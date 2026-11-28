@@ -43,3 +43,7 @@ Source: panchangam.sringeri.net, dataset `2026_2027.json` (Unicode Kannada, 384 
 - **Not used:** the digital data's end-time timestamps, which are 24 hours off on some rows.
 - **22 Mar karana:** assigned Vanija by owner decision (printed as ವಜ್ರ; the standard order requires Vanija).
 - **Still open:** 2027-04-07 (not in the digital data), the karana name on 25 Mar, and the meaning of `ವಿಷಂ` in the printed rows.
+
+## Where the data is shown
+
+The Resources tab shows the bundled file one day at a time, in Kannada (the publisher's spelling, `name_kn`, `masa_kn`, `paksha_kn`), with its source and a review notice (owner decision). The year stays marked as not verified until it is checked against the printed panchanga.

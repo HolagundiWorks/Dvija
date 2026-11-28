@@ -178,7 +178,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S8)) {
                 OutlinedButton(
-                    onClick = { exportLauncher.launch("madhva-dvija-backup.json") },
+                    onClick = { exportLauncher.launch("dwija-backup.json") },
                     shape = Radius.Shape,
                     modifier = Modifier.weight(Grid.Equal).height(Size.TouchTarget).testTag("backup_export"),
                 ) { DvijaText(stringResource(R.string.backup_export)) }

@@ -20,6 +20,8 @@ data class PanchangaSpan(
     val vighati: Int,
     val endTime: String? = null,
     val dayOffset: Int? = null,
+    /** The name in Kannada, in the publisher's spelling. */
+    val nameKn: String? = null,
 ) {
     /** True when the end time falls after midnight, on the next civil date. */
     val isNextDay: Boolean get() = dayOffset == 1
@@ -41,6 +43,9 @@ data class PanchangaDay(
     /** Sunrise and sunset ("HH:mm", IST) from the publisher's digital data; null where it has no row. */
     val sunrise: String? = null,
     val sunset: String? = null,
+    /** Masa and paksha in Kannada, in the publisher's spelling. */
+    val masaKn: String? = null,
+    val pakshaKn: String? = null,
 )
 
 data class PanchangaYear(
@@ -49,6 +54,9 @@ data class PanchangaYear(
     val calculationMethod: String,
     val status: String,
     val days: List<PanchangaDay>,
+    /** The panchanga's title and samvatsara in Kannada, from the printed cover. */
+    val publisherKn: String? = null,
+    val samvatsaraKn: String? = null,
 ) {
     val isVerified: Boolean get() = status == STATUS_VERIFIED
 

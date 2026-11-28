@@ -1,4 +1,4 @@
-﻿// Madhva Dvija design system: tokens, theme, type and generic components. The app depends on this module.
+﻿// Dwija design system: tokens, theme, type and generic components. The app depends on this module.
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")

@@ -18,6 +18,8 @@ object PanchangaReader {
             calculationMethod = root.getString("calculation_method"),
             status = root.getString("status"),
             days = (0 until days.length()).map { day(days.getJSONObject(it)) },
+            publisherKn = root.opt("publisher_kn") as? String,
+            samvatsaraKn = root.opt("samvatsara_kn") as? String,
         )
     }
 
@@ -34,6 +36,8 @@ object PanchangaReader {
         reviewRequired = o.getBoolean("review_required"),
         sunrise = o.opt("sunrise") as? String,
         sunset = o.opt("sunset") as? String,
+        masaKn = o.opt("masa_kn") as? String,
+        pakshaKn = o.opt("paksha_kn") as? String,
     )
 
     private fun spans(array: JSONArray): List<PanchangaSpan> =
@@ -48,6 +52,7 @@ object PanchangaReader {
             vighati = o.getInt("vighati"),
             endTime = o.opt("end_time") as? String,
             dayOffset = if (o.has("day_offset")) o.getInt("day_offset") else null,
+            nameKn = o.opt("name_kn") as? String,
         )
     }
 }

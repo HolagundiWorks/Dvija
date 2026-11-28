@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Window chrome only; all screen colours come from the Compose Material 3 theme (ui/theme). -->
-    <style name="Theme.MadhvaDvija" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Dwija" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/brand_ink</item>
         <item name="android:statusBarColor">@color/brand_ink</item>
         <item name="android:navigationBarColor">@color/brand_ink</item>

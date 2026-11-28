@@ -1,34 +1,29 @@
 package com.hcworks.madhvadvija.ui.resources
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.hcworks.madhvadvija.R
-import com.hcworks.madhvadvija.designsystem.Border
+import com.hcworks.madhvadvija.designsystem.DvijaCard
 import com.hcworks.madhvadvija.designsystem.DvijaText
 import com.hcworks.madhvadvija.designsystem.Grid
 import com.hcworks.madhvadvija.designsystem.Lines
 import com.hcworks.madhvadvija.designsystem.Radius
-import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.domain.PanchangaDay
@@ -59,20 +54,14 @@ fun ResourcesScreen(viewModel: ResourcesViewModel) {
 
 @Composable
 private fun PanchangaCard(state: PanchangaUiState, viewModel: ResourcesViewModel) {
-    Card(
-        modifier = Modifier.fillMaxWidth().testTag("panchanga"),
-        shape = Radius.Shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        border = BorderStroke(Border.Hairline, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(Modifier.padding(Space.S16), verticalArrangement = Arrangement.spacedBy(Space.S8)) {
-            SectionTitle(R.drawable.ic_today, R.string.panchanga_title)
+    DvijaCard(R.string.panchanga_kn_title, modifier = Modifier.fillMaxWidth().testTag("panchanga"), icon = R.drawable.ic_today) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.S8)) {
             when {
                 !state.loaded -> Unit
                 state.failed -> DvijaText(stringResource(R.string.panchanga_load_failed), style = MaterialTheme.typography.bodyMedium)
                 else -> {
                     DvijaText(
-                        stringResource(R.string.panchanga_source, state.publisher, state.samvatsara),
+                        stringResource(R.string.panchanga_kn_source, state.publisher, state.samvatsara),
                         style = MaterialTheme.typography.bodySmall,
                     )
                     DvijaText(
@@ -120,39 +109,41 @@ private fun DayButtons(state: PanchangaUiState, viewModel: ResourcesViewModel) {
 @Composable
 private fun DayRows(day: PanchangaDay) {
     Spacer(Modifier.height(Space.S4))
-    Field(
-        R.string.panchanga_masa,
-        stringResource(R.string.panchanga_masa_value, PanchangaDisplay.name(day.masa).orEmpty(), PanchangaDisplay.name(day.paksha).orEmpty()),
-    )
-    Field(R.string.panchanga_tithi, timedSpans(day.tithis))
-    Field(R.string.panchanga_nakshatra, timedSpans(day.nakshatras))
-    Field(R.string.panchanga_yoga, ghatiSpan(day.yoga))
-    Field(R.string.panchanga_karana, ghatiSpan(day.karana))
-    Field(R.string.panchanga_sunrise, day.sunrise ?: stringResource(R.string.panchanga_not_available))
-    Field(R.string.panchanga_sunset, day.sunset ?: stringResource(R.string.panchanga_not_available))
+    val notAvailable = stringResource(R.string.panchanga_kn_not_available)
+    Field(R.string.panchanga_kn_masa, day.masaKn ?: notAvailable)
+    Field(R.string.panchanga_kn_paksha, day.pakshaKn ?: notAvailable)
+    Field(R.string.panchanga_kn_tithi, timedSpans(day.tithis))
+    Field(R.string.panchanga_kn_nakshatra, timedSpans(day.nakshatras))
+    Field(R.string.panchanga_kn_yoga, ghatiSpan(day.yoga))
+    Field(R.string.panchanga_kn_karana, ghatiSpan(day.karana))
+    Field(R.string.panchanga_kn_sunrise, day.sunrise ?: notAvailable)
+    Field(R.string.panchanga_kn_sunset, day.sunset ?: notAvailable)
 }
 
-/** Tithi or nakshatra: each with its clock end time, "next day" after midnight, and the printed ghati. */
+/**
+ * Tithi or nakshatra in Kannada, as the book prints them: the name and its ghati, then the clock end time in brackets,
+ * marked "ಮರುದಿನ" (next day) after midnight.
+ */
 @Composable
 private fun timedSpans(spans: List<PanchangaSpan>): String {
-    if (spans.isEmpty()) return stringResource(R.string.panchanga_not_available)
+    if (spans.isEmpty()) return stringResource(R.string.panchanga_kn_not_available)
     return spans.map { span ->
-        val name = PanchangaDisplay.name(span.name) ?: stringResource(R.string.panchanga_name_unconfirmed)
+        val name = PanchangaDisplay.nameKn(span) ?: stringResource(R.string.panchanga_kn_name_unconfirmed)
         val time = span.endTime
         when {
-            time == null -> stringResource(R.string.panchanga_until_ghati, name, PanchangaDisplay.ghati(span))
-            span.isNextDay -> stringResource(R.string.panchanga_until_clock_next_day, name, time, PanchangaDisplay.ghati(span))
-            else -> stringResource(R.string.panchanga_until_clock, name, time, PanchangaDisplay.ghati(span))
+            time == null -> stringResource(R.string.panchanga_kn_until_ghati, name, PanchangaDisplay.ghati(span))
+            span.isNextDay -> stringResource(R.string.panchanga_kn_until_clock_next_day, name, PanchangaDisplay.ghati(span), time)
+            else -> stringResource(R.string.panchanga_kn_until_clock, name, PanchangaDisplay.ghati(span), time)
         }
     }.joinToString("\n")
 }
 
-/** Yoga or karana: the printed ghati only (the source gives no clock time for these). */
+/** Yoga or karana in Kannada: the name and its printed ghati (the source gives no clock time for these). */
 @Composable
 private fun ghatiSpan(span: PanchangaSpan?): String {
-    if (span == null) return stringResource(R.string.panchanga_not_available)
-    val name = PanchangaDisplay.name(span.name) ?: stringResource(R.string.panchanga_name_unconfirmed)
-    return stringResource(R.string.panchanga_until_ghati, name, PanchangaDisplay.ghati(span))
+    if (span == null) return stringResource(R.string.panchanga_kn_not_available)
+    val name = PanchangaDisplay.nameKn(span) ?: stringResource(R.string.panchanga_kn_name_unconfirmed)
+    return stringResource(R.string.panchanga_kn_until_ghati, name, PanchangaDisplay.ghati(span))
 }
 
 @Composable

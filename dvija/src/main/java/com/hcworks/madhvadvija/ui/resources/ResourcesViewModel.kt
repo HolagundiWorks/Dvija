@@ -32,7 +32,9 @@ data class PanchangaUiState(
     val hasNext: Boolean get() = loaded && !failed && date < lastDate
 }
 
-/** One day of the bundled Sringeri panchanga at a time, starting with today. */
+private val KANNADA: Locale = Locale.forLanguageTag("kn-IN")
+
+/** One day of the bundled Sringeri panchanga at a time, starting with today. Shown in Kannada. */
 class ResourcesViewModel(
     private val container: AppContainer,
     private val today: () -> String = DateKeys::today,
@@ -64,8 +66,8 @@ class ResourcesViewModel(
             date = date,
             dateLabel = label(date),
             day = PanchangaDisplay.dayFor(y, date),
-            publisher = y.publisher,
-            samvatsara = y.samvatsara,
+            publisher = y.publisherKn ?: y.publisher,
+            samvatsara = y.samvatsaraKn ?: y.samvatsara,
             firstDate = y.days.firstOrNull()?.date.orEmpty(),
             lastDate = y.days.lastOrNull()?.date.orEmpty(),
         )
@@ -73,6 +75,7 @@ class ResourcesViewModel(
 
     private fun label(date: String): String {
         val parsed = SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(date) ?: return date
-        return SimpleDateFormat("EEEE, d MMMM yyyy", Locale.getDefault()).format(parsed)
+        // The panchanga is shown in Kannada, so the date uses Kannada weekday and month names.
+        return SimpleDateFormat("EEEE, d MMMM yyyy", KANNADA).format(parsed)
     }
 }

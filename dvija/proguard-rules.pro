@@ -1,5 +1,1 @@
--keep class com.paperdesk.launcher.** { *; }
-
-# security-crypto pulls in Tink, which refers to annotation classes that are not packaged on Android.
--dontwarn javax.annotation.**
--dontwarn com.google.errorprone.annotations.**
+# Madhva-era rules removed. Add keep rules here when a dependency needs them.

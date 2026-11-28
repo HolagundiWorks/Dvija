@@ -1,4 +1,4 @@
-"""Generate Madhva Dvija launcher and notification assets from the brand bundle's SVG sources.
+"""Generate Dwija launcher and notification assets from the brand bundle's SVG sources.
 
 Input:  brand bundle icons (read only).
 Output: Android resources under the given repo path, and PNG renders for legacy launchers and the Play store.
@@ -108,7 +108,7 @@ def path_data(pts):
 def write_foreground(circle, petals):
     cx, cy, r, fill = circle
     out = ['<?xml version="1.0" encoding="utf-8"?>',
-           '<!-- Generated from the Madhva Dvija brand bundle (icons/adaptive_foreground.svg). Do not hand-edit. -->',
+           '<!-- Generated from the Dwija brand bundle (icons/adaptive_foreground.svg). Do not hand-edit. -->',
            '<vector xmlns:android="http://schemas.android.com/apk/res/android"',
            '    android:width="108dp" android:height="108dp"',
            '    android:viewportWidth="1024" android:viewportHeight="1024">',
@@ -127,7 +127,7 @@ def write_notification(src_svg, dst):
         d = el.get("d")
     assert d, "no path in notification svg"
     text = ('<?xml version="1.0" encoding="utf-8"?>\n'
-            '<!-- Generated from the Madhva Dvija brand bundle (icons/notification_monochrome.svg). Do not hand-edit. -->\n'
+            '<!-- Generated from the Dwija brand bundle (icons/notification_monochrome.svg). Do not hand-edit. -->\n'
             '<vector xmlns:android="http://schemas.android.com/apk/res/android"\n'
             '    android:width="24dp" android:height="24dp"\n'
             '    android:viewportWidth="24" android:viewportHeight="24">\n'
@@ -175,7 +175,7 @@ def main():
     with open(os.path.join(drawable, "ic_brand_foreground.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write(write_foreground(circle, petals))
     write_notification(os.path.join(BUNDLE, "icons", "notification_monochrome.svg"),
-                       os.path.join(drawable, "ic_stat_madhva_dvija.xml"))
+                       os.path.join(drawable, "ic_stat_dwija.xml"))
 
     anydpi = os.path.join(REPO, "mipmap-anydpi-v26")
     os.makedirs(anydpi, exist_ok=True)

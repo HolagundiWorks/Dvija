@@ -104,6 +104,4 @@ class PracticeRepository(private val db: PracticeDatabase) {
             )
         }
     }
-
-    suspend fun goalFor(activityId: String): Long? = db.profiles().profileActivity(profileId, activityId)?.goal
 }

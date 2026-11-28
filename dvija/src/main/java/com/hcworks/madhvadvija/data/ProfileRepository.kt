@@ -2,7 +2,6 @@ package com.hcworks.madhvadvija.data
 
 import androidx.room.withTransaction
 import com.hcworks.madhvadvija.domain.ActivityCatalogue
-import com.hcworks.madhvadvija.domain.ActivityCategory
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.OnboardingRules
@@ -167,12 +166,4 @@ class ProfileRepository(private val db: PracticeDatabase) {
     /** The local date of the routine's first revision ("yyyy-MM-dd"), or null before onboarding. */
     suspend fun routineStartDate(zoneDateOf: (Long) -> String): String? =
         db.profiles().firstRevision(PracticeDatabase.PROFILE_ID)?.let { zoneDateOf(it.effectiveFrom) }
-
-    /** Tracked categories for the stored profile, for the Settings and dashboard summaries. */
-    suspend fun trackedCategories(): Set<ActivityCategory> {
-        val rows = db.profiles().profileActivities(PracticeDatabase.PROFILE_ID)
-        return rows.filter { it.enabled }
-            .mapNotNull { row -> ActivityCatalogue.all.firstOrNull { it.id == row.activityDefinitionId }?.category }
-            .toSet()
-    }
 }

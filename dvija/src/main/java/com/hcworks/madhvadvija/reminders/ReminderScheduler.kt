@@ -93,7 +93,7 @@ class ReminderWorker(private val appContext: Context, params: WorkerParameters) 
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val notification = NotificationCompat.Builder(appContext, ReminderChannel.ID)
-            .setSmallIcon(R.drawable.ic_stat_madhva_dvija)
+            .setSmallIcon(R.drawable.ic_stat_dwija)
             .setContentTitle(appContext.getString(R.string.reminder_title))
             .setContentText(appContext.getString(R.string.reminder_body, appContext.getString(periodRes(period))))
             .setContentIntent(open)

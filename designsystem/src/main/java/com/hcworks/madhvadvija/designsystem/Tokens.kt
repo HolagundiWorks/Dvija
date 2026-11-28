@@ -3,7 +3,7 @@
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
-// Design tokens for Madhva Dvija. Every size, space, corner and border in the app comes from these objects.
+// Design tokens for Dwija. Every size, space, corner and border in the app comes from these objects.
 // Do not add a value in app code: add a token here, document it in docs/design-system/DESIGN_SYSTEM.md, then use it.
 
 /** Spacing scale in dp. Named by value. */

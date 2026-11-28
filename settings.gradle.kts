@@ -12,8 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "MadhvaDvija"
+rootProject.name = "Dwija"
 include(":dvija")
-include(":shared:core")
 include(":designsystem")
 
