@@ -21,8 +21,8 @@ class AppContainer(context: Context) {
     val practice: PracticeRepository = PracticeRepository(database)
     val settings: SettingsRepository = SettingsRepository(database, profiles)
     val reminders: ReminderScheduler = ReminderScheduler(context.applicationContext)
-    val panchanga: PanchangaRepository = PanchangaRepository(context.applicationContext)
+    private val panchangaApi: PanchangaApiClient = PanchangaApiClient(BuildConfig.PANCHANGA_API_BASE_URL)
+    val panchanga: PanchangaRepository = PanchangaRepository(context.applicationContext, panchangaApi)
     val panchangaSettings: PanchangaSettingsStore = PanchangaSettingsStore(context.applicationContext)
-    val calculatedPanchanga: CalculatedPanchangaRepository =
-        CalculatedPanchangaRepository(PanchangaApiClient(BuildConfig.PANCHANGA_API_BASE_URL))
+    val calculatedPanchanga: CalculatedPanchangaRepository = CalculatedPanchangaRepository(panchangaApi)
 }

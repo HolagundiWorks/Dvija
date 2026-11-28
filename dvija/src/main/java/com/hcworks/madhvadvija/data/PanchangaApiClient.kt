@@ -33,6 +33,16 @@ class PanchangaApiClient(baseUrl: String) {
         return CalculatedPanchangaParser.parse(day, festival)
     }
 
+    /**
+     * The published panchanga file for [publicationId] (for example "sringeri_2026_27"), in the format of the bundled
+     * asset. Blocking. Throws when the API is unreachable or does not serve that publication (it answers 422 for an
+     * unknown id); the caller then falls back to a saved or bundled copy.
+     */
+    fun publicationSource(publicationId: String): String? {
+        check(isConfigured) { "No Panchanga API address in this build" }
+        return get("/v1/publications/${URLEncoder.encode(publicationId, "UTF-8")}/source")
+    }
+
     /** The response body, or null for 404 (no such record). Other failures throw. */
     private fun get(path: String): String? {
         val connection = URL(base + path).openConnection() as HttpURLConnection
