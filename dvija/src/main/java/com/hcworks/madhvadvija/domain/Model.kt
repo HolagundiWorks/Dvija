@@ -10,14 +10,14 @@ enum class ActivityCategory { SANDHYA, PUJA, JAPA, SVADHYAYA, STOTRA, HOUSEHOLD 
 
 enum class RitualPeriod { PRATAH, MADHYAHNA, SAYAM, RATRI, ANYTIME }
 
-/** EXCUSED is set only by the user, from the Progress screen (not in the spec). It keeps a streak alive but does not add to it. */
+/** EXCUSED is set only by the user, from the Progress screen (spec sections 9 and 12). It keeps a streak alive but does not add to it. */
 enum class ActivityState { NOT_DUE, PENDING, COMPLETED, MISSED, SKIPPED, NOT_APPLICABLE, EXCUSED }
 
 enum class ObligationClass { NITYA_KARMA, NITYA_ACHARA, OPTIONAL_SADHANA, NAIMITTIKA }
 
 /**
  * Opt-in household observances (spec section 7). Only offered to Grihastha; none is on by default.
- * The obligation class is a placeholder until a reviewer confirms it (see docs/spec/GAP_AND_REMOVAL.md).
+ * The obligation class is a placeholder until a reviewer confirms it (see docs/spec/STATUS.md, "Open").
  */
 enum class HouseholdObservance(val obligationClass: ObligationClass) {
     NAIVEDYA(ObligationClass.NITYA_ACHARA),

@@ -1,34 +1,29 @@
 package com.hcworks.madhvadvija.ui.resources
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.hcworks.madhvadvija.R
-import com.hcworks.madhvadvija.designsystem.Border
+import com.hcworks.madhvadvija.designsystem.DvijaCard
 import com.hcworks.madhvadvija.designsystem.DvijaText
 import com.hcworks.madhvadvija.designsystem.Grid
 import com.hcworks.madhvadvija.designsystem.Lines
 import com.hcworks.madhvadvija.designsystem.Radius
-import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.domain.PanchangaDay
@@ -59,14 +54,8 @@ fun ResourcesScreen(viewModel: ResourcesViewModel) {
 
 @Composable
 private fun PanchangaCard(state: PanchangaUiState, viewModel: ResourcesViewModel) {
-    Card(
-        modifier = Modifier.fillMaxWidth().testTag("panchanga"),
-        shape = Radius.Shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        border = BorderStroke(Border.Hairline, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(Modifier.padding(Space.S16), verticalArrangement = Arrangement.spacedBy(Space.S8)) {
-            SectionTitle(R.drawable.ic_today, R.string.panchanga_kn_title)
+    DvijaCard(R.string.panchanga_kn_title, modifier = Modifier.fillMaxWidth().testTag("panchanga"), icon = R.drawable.ic_today) {
+        Column(verticalArrangement = Arrangement.spacedBy(Space.S8)) {
             when {
                 !state.loaded -> Unit
                 state.failed -> DvijaText(stringResource(R.string.panchanga_load_failed), style = MaterialTheme.typography.bodyMedium)

@@ -1,5 +1,5 @@
-Madhva Dvija: third-party notices
-=================================
+Dwija: third-party notices
+========================
 
 Fonts
 -----
@@ -9,7 +9,7 @@ Licence: SIL Open Font License 1.1. Full text: baloo2-OFL.txt in this folder.
 
 Noto Sans Kannada and Noto Sans Devanagari (regular and semibold), used for Kannada and Devanagari text.
 Copyright The Noto Project Authors (https://github.com/notofonts).
-Licence: SIL Open Font License 1.1. The OFL text for these two families is not yet bundled in this folder.
+Licence: SIL Open Font License 1.1. Full text: noto-sans-kannada-OFL.txt and noto-sans-devanagari-OFL.txt in this folder.
 
 Icons
 -----
@@ -19,6 +19,12 @@ Source: https://github.com/google/material-design-icons (symbols/web)
 
 Artwork
 -------
-The Madhva Dvija launcher and notification icons are project artwork (docs/split/brand in the repository).
+The Dwija launcher and notification icons are project artwork (docs/split/brand in the repository).
 
-No personal data, practice content or ritual text is bundled in this application.
+Panchanga
+---------
+Sri Sringeri Sharada Peetham panchanga, Paraabhava samvatsara (2026-27), Surya Siddhanta. Calendar data only,
+cross-checked against the Peetham's digital panchanga (panchangam.sringeri.net). Published by the Sri Sringeri
+Math administration, Sringeri. Used for reference; review and redistribution permission are pending.
+
+No personal data, ritual procedure or mantra text is bundled in this application.

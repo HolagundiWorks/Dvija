@@ -5,9 +5,7 @@ import com.hcworks.madhvadvija.designsystem.Grid
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.designsystem.Size
 import com.hcworks.madhvadvija.designsystem.Radius
-import com.hcworks.madhvadvija.designsystem.Border
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,19 +29,17 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.designsystem.Pictogram
-import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.JapaMilestoneProgress
 import com.hcworks.madhvadvija.ui.components.japaGoalText
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import androidx.compose.foundation.layout.Box
+import com.hcworks.madhvadvija.designsystem.DvijaCard
 import com.hcworks.madhvadvija.designsystem.DvijaText
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -99,10 +95,10 @@ private fun Header(state: DashboardState) {
 
 @Composable
 private fun TodayPeriods(state: DashboardState) {
-    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_today, icon = R.drawable.ic_wb_twilight) {
+    DvijaCard(modifier = Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_today, icon = R.drawable.ic_wb_twilight) {
         if (!state.sandhyaEnabled) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
-            return@DashCard
+            return@DvijaCard
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.S8)) {
             PeriodChip(RitualPeriod.PRATAH, state.sandhyaPeriods[RitualPeriod.PRATAH], Modifier.weight(Grid.Equal))
@@ -114,10 +110,10 @@ private fun TodayPeriods(state: DashboardState) {
 
 @Composable
 private fun Week(state: DashboardState) {
-    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_week, icon = R.drawable.ic_today) {
+    DvijaCard(modifier = Modifier.fillMaxWidth(), title = R.string.dashboard_sandhya_week, icon = R.drawable.ic_today) {
         if (!state.sandhyaEnabled) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
-            return@DashCard
+            return@DvijaCard
         }
         state.week.forEach { day ->
             val spokenState = stringResource(stateRes(day.state))
@@ -138,7 +134,7 @@ private fun Week(state: DashboardState) {
 
 @Composable
 private fun Streak(state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = R.string.dashboard_streak) {
+    DvijaCard(modifier = modifier, title = R.string.dashboard_streak) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.S6)) {
             Pictogram(R.drawable.ic_local_fire_department, size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
             DvijaText(state.streak.toString(), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
@@ -169,7 +165,7 @@ private fun NamaJapaCard(state: DashboardState, modifier: Modifier) {
  */
 @Composable
 private fun JapaCard(title: Int, icon: Int, activityId: String, goal: Long?, total: Long, state: DashboardState, modifier: Modifier) {
-    DashCard(modifier, title = title, icon = icon) {
+    DvijaCard(modifier = modifier, title = title, icon = icon) {
         if (activityId !in state.trackedIds) {
             DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
@@ -186,7 +182,7 @@ private fun JapaCard(title: Int, icon: Int, activityId: String, goal: Long?, tot
 
 @Composable
 private fun TodayCard(state: DashboardState) {
-    DashCard(Modifier.fillMaxWidth(), title = R.string.dashboard_today, icon = R.drawable.ic_schedule) {
+    DvijaCard(modifier = Modifier.fillMaxWidth(), title = R.string.dashboard_today, icon = R.drawable.ic_schedule) {
         val next = state.nextItem
         if (next == null) {
             DvijaText(stringResource(R.string.dashboard_nothing_left), style = MaterialTheme.typography.bodyLarge)
@@ -209,26 +205,6 @@ private fun TodayCard(state: DashboardState) {
                 DvijaText(rowName, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(Grid.Equal))
                 StateGlyph(item.state, MaterialTheme.colorScheme.onSurfaceVariant)
             }
-        }
-    }
-}
-
-@Composable
-private fun DashCard(modifier: Modifier, title: Int, icon: Int? = null, content: @Composable () -> Unit) {
-    Card(
-        modifier = modifier,
-        shape = Radius.Shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        border = BorderStroke(Border.Hairline, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(Modifier.padding(Space.S16)) {
-            if (icon != null) {
-                SectionTitle(icon, title)
-            } else {
-                DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Spacer(Modifier.height(Space.S10))
-            content()
         }
     }
 }

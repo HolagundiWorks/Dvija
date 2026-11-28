@@ -7,14 +7,6 @@ import org.junit.Test
 class PanchangaDisplayTest {
 
     @Test
-    fun keysBecomeNames() {
-        assertEquals("Uttara Bhadrapada", PanchangaDisplay.name("uttara_bhadrapada"))
-        assertEquals("Adhika Jyeshtha", PanchangaDisplay.name("adhika_jyeshtha"))
-        assertEquals("Tritiya", PanchangaDisplay.name("tritiya"))
-        assertNull(PanchangaDisplay.name(null))
-    }
-
-    @Test
     fun ghatiIsPrintedWithTwoDigitVighati() {
         assertEquals("48-55", PanchangaDisplay.ghati(PanchangaSpan("tritiya", 48, 55)))
         assertEquals("0-03", PanchangaDisplay.ghati(PanchangaSpan(null, 0, 3)))

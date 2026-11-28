@@ -50,7 +50,6 @@
     <string name="household_ekadashi">Ekadashi</string>
     <string name="household_dvadashi">Dvadashi</string>
     <string name="household_naimittika_karma">Naimittika Karma</string>
-    <string name="household_brahmachari_hidden">Household observances are only for the Grihastha ashrama.</string>
     <string name="activities_empty_routine">No activities are tracked. Confirm an empty routine to continue.</string>
     <string name="activities_empty_confirm">I want an empty routine for now</string>
     <string name="preferences_title">Practice preferences</string>
@@ -75,7 +74,6 @@
     <string name="finish_title">Ready to start</string>
     <string name="finish_body">Finishing saves your routine on this device and creates today\'s activities. You can change any choice later in Settings.</string>
     <string name="dashboard_title">Dashboard</string>
-    <string name="settings_title">Settings</string>
     <string name="paddhati_guru_family">Guru or family-prescribed (label only)</string>
     <string name="paddhati_guru_family_desc">Records your tradition as a label. No procedure is shown from this choice.</string>
     <string name="dashboard_current_period">Current period (by device clock)</string>
@@ -89,11 +87,6 @@
     <string name="dashboard_today">Today</string>
     <string name="dashboard_nothing_left">Nothing left for today</string>
     <string name="dashboard_next">Next</string>
-    <string name="shortcut_sandhya">Sandhya</string>
-    <string name="shortcut_puja">Deva Puja</string>
-    <string name="shortcut_stotra">Stotra</string>
-    <string name="shortcut_svadhyaya">Svadhyaya</string>
-    <string name="shortcut_resources">Resources</string>
     <string name="period_pratah">Pratah</string>
     <string name="period_madhyahna">Madhyahna</string>
     <string name="period_sayam">Sayam</string>
@@ -143,8 +136,6 @@
     <string name="settings_about_body">Dwija %1$s. Offline. No account, no analytics, no network use.</string>
     <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded.</string>
     <string name="settings_privacy_paddhati">The app tracks what you do. It does not prescribe procedure. Your Guru and tradition decide that.</string>
-    <string name="progress_title">Progress</string>
-    <string name="resources_title">Resources</string>
     <string name="resources_empty_title">No verified references yet</string>
     <string name="resources_empty_body">Resources appear here only once their source is verified. Until then nothing is shown, so no procedure is guessed.</string>
     <string name="progress_help">The last 30 days of Sandhyavandana. Mark a past period done or excused if you missed recording it. Each change is kept in the record.</string>

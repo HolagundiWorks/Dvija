@@ -181,8 +181,11 @@ abstract class PracticeDatabase : RoomDatabase() {
         /** The single local profile id. The app has one profile per device (spec section 8 keeps history by revision). */
         const val PROFILE_ID = 1L
 
+        /** Kept from before the rename to Dwija: renaming the file would leave existing records behind. Do not change. */
+        private const val FILE_NAME = "madhva_dvija.db"
+
         fun open(context: Context): PracticeDatabase =
-            Room.databaseBuilder(context.applicationContext, PracticeDatabase::class.java, "madhva_dvija.db")
+            Room.databaseBuilder(context.applicationContext, PracticeDatabase::class.java, FILE_NAME)
                 .build()
     }
 }

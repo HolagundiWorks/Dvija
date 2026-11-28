@@ -1,12 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- Design tokens for sizes, shared with Kotlin (Tokens.kt). Change a value here and in Tokens.kt together. -->
 <resources>
-    <dimen name="icon_inline">20dp</dimen>
     <dimen name="icon_action">24dp</dimen>
-    <dimen name="touch_target">48dp</dimen>
     <dimen name="radius_corner">8dp</dimen>
-    <dimen name="border_hairline">1dp</dimen>
-    <dimen name="border_emphasis">2dp</dimen>
     <dimen name="brand_mark">108dp</dimen>
 
     <!-- Home-screen streak widgets (XML only; the widgets are RemoteViews, not Compose). -->

@@ -7,10 +7,7 @@ import com.hcworks.madhvadvija.designsystem.Grid
 
 import com.hcworks.madhvadvija.designsystem.Space
 import com.hcworks.madhvadvija.designsystem.Size
-import com.hcworks.madhvadvija.designsystem.Radius
-import com.hcworks.madhvadvija.designsystem.Border
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,29 +17,26 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.hcworks.madhvadvija.R
 import com.hcworks.madhvadvija.domain.ActivityState
 import com.hcworks.madhvadvija.domain.RitualPeriod
 import com.hcworks.madhvadvija.designsystem.FilledItemIcon
 import com.hcworks.madhvadvija.designsystem.OutlinedItemIcon
 import com.hcworks.madhvadvija.designsystem.Pictogram
-import com.hcworks.madhvadvija.designsystem.SectionTitle
 import com.hcworks.madhvadvija.ui.components.JapaMilestoneProgress
 import com.hcworks.madhvadvija.ui.components.StateGlyph
 import com.hcworks.madhvadvija.ui.components.japaGoalText
 import com.hcworks.madhvadvija.ui.components.periodPictogram
 import androidx.compose.foundation.layout.width
+import com.hcworks.madhvadvija.designsystem.DvijaCard
 import com.hcworks.madhvadvija.designsystem.DvijaText
 
 /**
@@ -55,7 +49,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("nityanushthana"), verticalArrangement = Arrangement.spacedBy(Space.S12)) {
         Notice(R.string.practice_notice_nityanushthana)
         val sandhya = state.rows.filter { it.activityId == "sandhya" }
-        DashCard(R.string.activity_sandhya, R.drawable.ic_wb_twilight) {
+        DvijaCard(R.string.activity_sandhya, icon = R.drawable.ic_wb_twilight) {
             if ("sandhya" !in state.tracked) {
                 DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             }
@@ -73,7 +67,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
             }
         }
         val puja = state.rows.filter { it.activityId == "puja" }
-        DashCard(R.string.activity_puja, R.drawable.ic_temple_hindu) {
+        DvijaCard(R.string.activity_puja, icon = R.drawable.ic_temple_hindu) {
             if (puja.isEmpty()) {
                 DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
             }
@@ -83,7 +77,7 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
         }
         val household = state.rows.filter { it.activityId.startsWith("household_") }
         if (household.isNotEmpty()) {
-            DashCard(R.string.household_title, R.drawable.ic_home) {
+            DvijaCard(R.string.household_title, icon = R.drawable.ic_home) {
                 DvijaText(stringResource(R.string.household_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 household.forEach { row ->
                     ToggleRow(stringResource(householdRes(row.activityId)), row.state, { viewModel.toggle(row.activityId, row.period) }, row.activityId)
@@ -101,10 +95,10 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
         Notice(R.string.practice_notice_pathana)
         listOf("japa_gayatri" to R.string.activity_japa_gayatri, "japa_nama" to R.string.activity_japa_nama).forEach { (id, title) ->
             val row = state.rows.firstOrNull { it.activityId == id }
-            DashCard(title, practiceIcon(id)) {
+            DvijaCard(title, icon = practiceIcon(id)) {
                 if (row == null) {
                     DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
-                    return@DashCard
+                    return@DvijaCard
                 }
                 DvijaText(stringResource(R.string.practice_count_today, row.total), style = MaterialTheme.typography.titleMedium)
                 val goalText = japaGoalText(row.goal)
@@ -133,7 +127,7 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
         }
         listOf("svadhyaya" to R.string.activity_svadhyaya, "stotra" to R.string.activity_stotra).forEach { (id, title) ->
             val rows = state.rows.filter { it.activityId == id }
-            DashCard(title, practiceIcon(id)) {
+            DvijaCard(title, icon = practiceIcon(id)) {
                 if (rows.isEmpty()) {
                     DvijaText(stringResource(R.string.dashboard_not_tracked), style = MaterialTheme.typography.bodyMedium)
                 }
@@ -160,26 +154,6 @@ fun PathanaScreen(viewModel: PracticeViewModel) {
 @Composable
 private fun Notice(text: Int) {
     DvijaText(stringResource(text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-}
-
-@Composable
-private fun DashCard(title: Int, icon: Int? = null, content: @Composable () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = Radius.Shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        border = BorderStroke(Border.Hairline, MaterialTheme.colorScheme.outlineVariant),
-    ) {
-        Column(Modifier.padding(Space.S16)) {
-            if (icon != null) {
-                SectionTitle(icon, title)
-            } else {
-                DvijaText(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            Spacer(Modifier.height(Space.S8))
-            content()
-        }
-    }
 }
 
 /** A row that shows the state as text, with a single toggle button. Completion is never shown by colour alone. */

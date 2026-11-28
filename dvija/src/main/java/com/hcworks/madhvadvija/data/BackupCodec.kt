@@ -20,6 +20,7 @@ data class BackupSnapshot(
  * not decide whether the data belongs on this device (SettingsRepository does that).
  */
 object BackupCodec {
+    /** Kept from before the rename to Dwija, so backups made by earlier versions still import. Do not change. */
     const val FORMAT = "madhva-dvija-backup"
     const val VERSION = 1
 
@@ -39,7 +40,7 @@ object BackupCodec {
     /** Throws IllegalArgumentException for a file that is not a backup of this format and version. */
     fun decode(text: String): BackupSnapshot {
         val root = JSONObject(text)
-        require(root.optString("format") == FORMAT) { "not a Madhva Dvija backup" }
+        require(root.optString("format") == FORMAT) { "not a Dwija backup" }
         require(root.optInt("version", -1) == VERSION) { "unsupported backup version" }
         return BackupSnapshot(
             profile = root.getJSONObject("profile").toProfile(),

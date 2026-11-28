@@ -1,6 +1,6 @@
 ﻿import java.util.Properties
 
-// Madhva Dvija: daily Nityanushthana companion (Final Developer Specification v1.0).
+// Dwija: daily Nityanushthana companion (Final Developer Specification v1.1).
 // Jetpack Compose, Material 3, Room and DataStore. Offline only: no internet permission.
 plugins {
     id("com.android.application")
@@ -81,7 +81,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("androidx.core:core-ktx:1.13.1")
-    implementation(project(":shared:core"))
     implementation(project(":designsystem"))
 
     testImplementation("junit:junit:4.13.2")

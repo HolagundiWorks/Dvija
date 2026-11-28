@@ -8,7 +8,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import com.hcworks.madhvadvija.container.AppContainer
 import com.hcworks.madhvadvija.ui.AppRoot
-import com.hcworks.madhvadvija.designsystem.MadhvaDvijaTheme
+import com.hcworks.madhvadvija.designsystem.DwijaTheme
 import com.hcworks.madhvadvija.designsystem.ThemeMode
 
 class MainActivity : ComponentActivity() {
@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
                 "dark" -> ThemeMode.DARK
                 else -> ThemeMode.SYSTEM
             }
-            MadhvaDvijaTheme(mode = mode) {
+            DwijaTheme(mode = mode) {
                 AppRoot(container)
             }
         }
