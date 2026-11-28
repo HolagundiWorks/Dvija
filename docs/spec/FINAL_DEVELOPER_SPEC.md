@@ -1,15 +1,17 @@
-# Madhva Dvija — Final Developer Specification
-Version 1.0 | Android native | Kotlin | Jetpack Compose Material 3 | Offline-first
+# Dwija — Developer Specification
+Version 1.1 | Android native | Kotlin | Jetpack Compose Material 3 | Offline-first
+
+v1.1 records the owner's decisions since v1.0 (see "Changes in v1.1" at the end).
 
 ## 1. Product scope
-Madhva Dvija is a daily Nityanushthana companion for eligible Madhva Sampradaya practitioners. It is a separate app from Madhva Nidhi, but shares a design-system module, typography, components, and navigation conventions. The app provides a configurable daily schedule, tracking, verified ritual references, japa, svadhyaya, stotra, history, and local reminders. No login or cloud dependency.
+Dwija (formerly Madhva Dvija) is a daily Nityanushthana companion for practitioners who follow their own Sampradaya and Guru. Tradition-specific references, such as a Peetham's panchanga, are shown with their source. The app has its own design-system module. The app provides a configurable daily schedule, tracking, verified ritual references, japa, svadhyaya, stotra, history, and local reminders. No login or cloud dependency.
 
 **Important religious-content boundary:** The app does not decide ritual eligibility or prescribe mantra procedures. Ashrama selection changes suggestions, not spiritual authorization. Content requiring initiation or a particular paddhati is restricted to reviewed reference material and shown only after appropriate user selection. Never assume every household follows identical observances.
 
 ## 2. Non-negotiable technology and UX
 - Kotlin, Jetpack Compose, Material 3, Navigation Compose, ViewModel, StateFlow, Coroutines.
 - Room for durable practice records; DataStore for small user settings; WorkManager for suitable deferrable background work and Android notification APIs for reminders.
-- Landscape-first, responsive to compact and large landscape widths; maintain usable accessibility and keyboard navigation. No portrait-first layouts.
+- Portrait main shell with a bottom navigation bar; landscape only for content readers (stotra, mantra and ritual text, once verified). Responsive to compact and large widths; maintain usable accessibility and keyboard navigation.
 - Baloo 2 for Latin and supported Devanagari; use an appropriate Kannada fallback such as Noto Sans Kannada. Preserve correct shaping, script line heights, and font scaling.
 - Standard `RoundedCornerShape(8.dp)` for configurable container shapes. Preserve intrinsic circles (radio, switch, indicators) and component-specific accessibility affordances.
 - 4dp base spacing; 8dp preferred increment. Minimum touch targets 48dp.
@@ -18,20 +20,21 @@ Madhva Dvija is a daily Nityanushthana companion for eligible Madhva Sampradaya 
 - All primary flows work offline, without telemetry or account registration.
 
 ## 3. Brand and semantic tokens
-Brand: burnt orange `#A93408`, light orange `#FF9B17`, ivory `#FFF8E8`, ink `#211713`. Do not use light orange behind small white text.
+App UI: earth palette (moss, terracotta, clay and oat in light; sage, peach and sand in dark). Brand mark (launcher and notification artwork): burnt orange `#8C2F06`, amber `#F59E0B`, ivory `#FFF8E8`, ink `#211713`. Do not use amber behind small white text.
 
 | Semantic role | Light | Dark |
 |---|---|---|
-| background | #FFFCF8 | #171310 |
-| surface | #FFFFFF | #241D19 |
-| surfaceVariant | #FFF1E4 | #332720 |
-| primary | #A93408 | #FFB18C |
-| onPrimary | #FFFFFF | #351000 |
-| onSurface | #211713 | #F5EDE6 |
-| onSurfaceVariant | #685A52 | #C7B9AF |
-| outline | #D9CBC2 | #64554B |
+| background | #FBF7F0 | #1A1714 |
+| surface | #FFFCF7 | #221E1A |
+| surfaceVariant | #EFE6DA | #3A332C |
+| primary | #4E6B3E | #A8C68F |
+| onPrimary | #FFFFFF | #1A2A12 |
+| onSurface | #2B2420 | #F2EBE2 |
+| onSurfaceVariant | #5F5248 | #CDBFB2 |
+| outline | #8A7B6E | #92857A |
 | error | #B3261E | #FFB4AB |
-| success (custom) | #386847 | #A4D6B1 |
+
+The full role set is in `designsystem/.../Color.kt`; text pairs meet WCAG AA (`ColorContractTest`).
 
 Complete the remaining Material 3 ColorScheme roles with tested accessible tones. Do not map the fixed branding palette directly onto every semantic role.
 
@@ -45,7 +48,7 @@ Five primary destinations:
 2. **Nityanushthana**: Pratah, Madhyahna, Sayam, Ratri; Sandhyavandana; Deva Puja; Nitya Achara; profile-appropriate Grihastha observances; reviewed guides.
 3. **Pathana & Japa**: Gayatri tracking, additional Nama Japa, Stotra, Svadhyaya, Parayana, eligible mantra/sukta references. Separate counters by practice.
 4. **Progress**: day/week/month history, completed/missed/pending/not-applicable statuses, streaks, milestones, corrections.
-5. **Resources**: verified paddhati references, glossary, pronunciation/audio, saved resources, source citations, Panchanga reference where implemented.
+5. **Resources**: verified paddhati references, glossary, pronunciation/audio, saved resources, source citations, and the panchanga reference (Sri Sringeri Sharada Peetham, in Kannada, with its source and review status).
 
 Settings from top app bar: Ashrama, paddhati, activities, targets, reminders, language, font size, theme, backup/export/import, about, privacy. Use Material 3 NavigationBar or NavigationRail as layout warrants. Child categories use Material 3 TabRow with seamless indicator, not bordered individual tabs.
 
@@ -71,19 +74,19 @@ Default tracked activities: same five. Provide *opt-in* additional household obs
 ## 8. Profile switching and migration
 Settings > Ashrama > Change: show confirmation explaining changes to future suggestions only. Save a new `ProfileRevision` with effective date/time; preserve prior completion logs and historic schedule snapshots. Generate new future schedule instances; do not rewrite historical records. When switching Grihastha to Brahmachari, hide optional household activities from the current schedule but retain their history. Paddhati changes follow the same revision mechanism. Provide reversible user settings without destructive resets.
 
-## 9. Dashboard layout (five-column landscape)
-- Header: date, selected ashrama, current ritual period, notification/settings.
-- Row 1: Sandhyavandana weekly overview across four columns; one-column streak card. Also prominent three-session status chips (Pratah, Madhyahnika, Sayam) in header/row as space permits.
-- Row 2: Gayatri milestone progress (one column), additional Japa progress (one column), today's remaining Nityanushthana and next activity (three columns). Do not show running counts on progress cards if the UI brief specifies next target/progress only; detailed count appears on Japa screen.
-- Row 3: compact shortcuts to Sandhya, Puja, Stotra, Svadhyaya/Resources.
-- Responsive: avoid horizontal clipping; reflow on smaller landscape widths; allow vertical scrolling if required, without shrinking scripture text.
-- States: NOT_DUE, PENDING, COMPLETED, MISSED, SKIPPED, NOT_APPLICABLE. Only mark MISSED after the relevant period ends, with timezone and day-boundary policy; never mark future activity missed.
-- Streak: complete all enabled, prescribed daily Sandhya sessions; missing/exception policy configurable and transparent. No public leaderboards.
+## 9. Dashboard layout (portrait)
+- Header: date, selected ashrama, current ritual period; Settings in the top app bar.
+- Today's three Sandhya sessions (Pratah, Madhyahnika, Sayam) as status chips.
+- Streak, Gayatri and Nama Japa cards side by side. The japa cards show the user's daily goal (optional) and the next lifetime milestone with progress, not the running count; the detailed count appears on the Japa screen.
+- Sandhyavandana this week as a list, then today's remaining items and the next activity.
+- Responsive: avoid horizontal clipping; allow vertical scrolling, without shrinking scripture text.
+- States: NOT_DUE, PENDING, COMPLETED, MISSED, SKIPPED, NOT_APPLICABLE, EXCUSED. Only mark MISSED after the relevant period ends, with timezone and day-boundary policy; never mark future activity missed. EXCUSED is set only by the user (Progress screen).
+- Streak: consecutive days with all enabled daily Sandhya sessions completed, counted over the full history. An open today does not break it; an excused day keeps it alive without adding to it. No public leaderboards. Home-screen widgets show the same streak.
 
 ## 10. Ritual and practice screens
 Ritual list > detail > reference/steps > optional audio > Mark Complete. A guide must show title, classification, applicable ashrama, paddhati, source citation, reviewer/version, eligibility notice, and whether instructions are general or verified. If paddhati `NOT_SET`, show generic activity tracking and educational overview only; suppress procedural mantras and precise prescriptions. Allow edit/revert completion with audit timestamp. Do not equate a checked box with proof of correct ritual performance.
 
-Japa: separate `GAYATRI_WITHIN_SANDHYA` and `ADDITIONAL_NAMA_JAPA`; no automatic double counting. Targets are optional. Svadhyaya and Stotra log text/resource, session, duration or completion as chosen. Avoid gamifying obligations; streaks are private encouragement.
+Japa: separate `GAYATRI_WITHIN_SANDHYA` and `ADDITIONAL_NAMA_JAPA`; no automatic double counting. Targets are optional: daily presets (10, 28, 32, 54, 108, 216, 324, 540, 1,008, 1,080) or a custom count as prescribed by one's Guru. Lifetime milestones (1,008; 10,000; 25,000; 50,000; 1,00,000; 2,00,000; 5,00,000; 10,00,000; 24,00,000; 1,00,00,000) are private encouragement, counted per practice. Svadhyaya and Stotra log text/resource, session, duration or completion as chosen. Avoid gamifying obligations; streaks are private encouragement.
 
 ## 11. Data model (Room)
 - `UserProfile(id, currentAshrama, paddhatiId?, language, theme, onboardingCompletedAt)`
@@ -104,7 +107,7 @@ enum class Ashrama { BRAHMACHARI, GRIHASTHA }
 enum class PaddhatiStatus { NOT_SET, SELECTED }
 enum class ActivityCategory { SANDHYA, PUJA, JAPA, SVADHYAYA, STOTRA, HOUSEHOLD }
 enum class RitualPeriod { PRATAH, MADHYAHNA, SAYAM, RATRI, ANYTIME }
-enum class ActivityState { NOT_DUE, PENDING, COMPLETED, MISSED, SKIPPED, NOT_APPLICABLE }
+enum class ActivityState { NOT_DUE, PENDING, COMPLETED, MISSED, SKIPPED, NOT_APPLICABLE, EXCUSED }
 enum class ObligationClass { NITYA_KARMA, NITYA_ACHARA, OPTIONAL_SADHANA, NAIMITTIKA }
 
 data class OnboardingState(
@@ -123,24 +126,12 @@ data class OnboardingState(
 
 ## 13. Module structure
 ```text
-app/
-core/designsystem/  (shared with Madhva Nidhi: theme, Baloo2, Material3 components, icons)
-core/model/
-core/database/     (Room entities, DAO, migrations)
-core/datastore/    (settings, onboarding draft)
-core/content/      (verified offline ritual references)
-core/scheduling/   (local periods, reminders, timezone handling)
-feature/onboarding/
-feature/dashboard/
-feature/nityanushthana/
-feature/pathana/
-feature/japa/
-feature/progress/
-feature/resources/
-feature/settings/
+dvija/            (the app: Room and DataStore data, domain rules, Compose screens by feature, reminders, widgets, panchanga asset)
+  data/  domain/  ui/{dashboard,onboarding,practice,progress,resources,settings,components}/  reminders/  widget/
+designsystem/     (tokens, colours, type, theme, generic components; this app only)
 ```
 
-Architecture: UI Compose -> ViewModel StateFlow -> UseCases -> Repositories -> Room/DataStore/content. Navigation receives typed routes and stable IDs, not full entities. Dependency injection via Hilt or existing project convention. Avoid introducing a backend or analytics dependency.
+Architecture: UI Compose -> ViewModel StateFlow -> Repositories -> Room/DataStore/assets, with pure domain rules (unit tested) between them. Navigation receives typed routes and stable IDs, not full entities. Dependency injection through a manual `AppContainer`. A split into `core/` and `feature/` modules can follow when the code base needs it. Avoid introducing a backend or analytics dependency.
 
 ## 14. Material 3 component inventory
 Use Material 3 `Button`, `OutlinedButton`, `TextButton`, `FilledTonalButton`, `IconButton`, `Card`, `OutlinedCard`, `ListItem`, `Checkbox`, `RadioButton`, `Switch`, `Slider`, `OutlinedTextField`, `FilterChip`, `AssistChip`, `SegmentedButton`, `TabRow`, `NavigationBar`/`NavigationRail`, `TopAppBar`, `DropdownMenu`, `AlertDialog`, `DatePicker`, `TimePicker`, `LinearProgressIndicator`, `CircularProgressIndicator`, `Snackbar`, `Badge`, `HorizontalDivider`, `ModalBottomSheet` where appropriate. Preserve native accessibility semantics. Apply 8dp custom shapes only where component supports shape override; do not distort controls intended to be circular.
@@ -180,4 +171,15 @@ App icon: dark-orange outer square, light-orange inner circle, white wordmark in
 **M7 Quality:** accessibility, localization, migration, offline and release testing.
 
 ## 19. Definition of done
-All acceptance tests pass; no cloud requirement; no invented ritual content; user can onboard into either ashrama, skip paddhati, change ashrama without losing history, and use a coherent Material 3 / Baloo 2 / 8dp-radius UI. Keep Madhva Nidhi's content and data independent while reusing shared design-system code.
+All acceptance tests pass; no cloud requirement; no invented ritual content; user can onboard into either ashrama, skip paddhati, change ashrama without losing history, and use a coherent Material 3 / Baloo 2 / 8dp-radius UI. Keep content and data independent of the earlier Madhva Nidhi app.
+
+## Changes in v1.1
+- Name: Dwija (formerly Madhva Dvija); package, application id, database file and backup format unchanged for compatibility.
+- Scope: not limited to one Sampradaya; tradition-specific references are shown with their source.
+- Orientation: portrait main shell; landscape only for content readers (section 2).
+- Palette: earth palette for the app UI; the board colours remain the brand mark (section 3).
+- Dashboard: portrait stack; japa cards show goal and milestone; streak over the full history; home-screen widgets (section 9).
+- States: EXCUSED added, set only by the user (sections 9 and 12).
+- Japa: optional daily presets and lifetime milestones (section 10).
+- Resources: the Sringeri Sharada Peetham panchanga in Kannada (section 4).
+- Modules: `dvija` and `designsystem`; manual dependency injection (section 13).
