@@ -27,8 +27,16 @@ Sri Sringeri Sharada Peetham panchanga, Paraabhava samvatsara (2026-27), Surya S
 cross-checked against the Peetham's digital panchanga (panchangam.sringeri.net). Published by the Sri Sringeri
 Math administration, Sringeri. Used for reference; review and redistribution permission are pending.
 
-The calculated panchanga is fetched at run time from the Panchanga API Engine
-(https://github.com/HolagundiWorks/Panchanga-API-Engine, AGPL-3.0; Swiss Ephemeris via PySwissEph). Only the date and
-the chosen place are sent.
+The calculated panchanga is read at run time from static files in the Panchanga API Engine repository
+(https://github.com/HolagundiWorks/Panchanga-API-Engine, AGPL-3.0; Swiss Ephemeris via PySwissEph). A request names
+only the month and the chosen place.
 
-No personal data, ritual procedure or mantra text is bundled in this application.
+Sandhyavandana guide
+--------------------
+"Yajurveda Kaalai Sandhyaavandanam" (Sanskrit, Tamil and English, with instructions in English), compiled and edited
+by S Sushil Narayanan, MV Subramanian and M Viswanathan, Bangalore, July 2020. Krishna Yajurveda, Apastamba sutra;
+morning sandhya. The mantras are shown in Kannada script (converted from the source's Devanagari, without svara marks)
+and the procedures in English as printed. Shown only when the Krishna Yajurveda (Apastamba) paddhati is chosen.
+Not yet reviewed; redistribution permission from the compilers is pending.
+
+No personal data is bundled in this application.

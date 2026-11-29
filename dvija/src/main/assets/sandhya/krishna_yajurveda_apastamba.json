@@ -1,0 +1,878 @@
+{
+ "id": "krishna_yajurveda_apastamba",
+ "paddhati_id": "krishna_yajurveda_apastamba",
+ "title": "Krishna Yajurveda (Apastamba) Sandhyavandanam",
+ "title_kn": "ಕೃಷ್ಣಯಜುರ್ವೇದ (ಆಪಸ್ತಮ್ಬ) ಸನ್ಧ್ಯಾವನ್ದನಮ್",
+ "source": {
+  "title": "Yajurveda Kaalai Sandhyaavandanam (In Sanskrit, Tamil and English, with instructions in English)",
+  "compilers": "S Sushil Narayanan, MV Subramanian, M Viswanathan (compiled and edited)",
+  "published": "July 2020, Bangalore",
+  "tradition": "Krishna Yajurveda, Taittiriya shakha, Apastamba sutra"
+ },
+ "review_status": "not_reviewed",
+ "script": "kn",
+ "notes": [
+  "Mantras are shown in Kannada script, converted from Devanagari retyped from the source; svara marks are omitted.",
+  "Procedures are in English as printed in the source."
+ ],
+ "periods": {
+  "pratah": {
+   "status": "available",
+   "steps": [
+    {
+     "number": 1,
+     "section": "poorvangam",
+     "title": "Aachamanam (External cleansing)",
+     "title_kn": "ಆಚಮನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "For “Om achyutaaya … govindaaya namah” pour a small amount of water in your right palm and swallow without sipping for every mantram. For “Keshava … daamodara” perform these in order: (keshava) touch right cheek with right thumb, (naaraayana) touch left cheek with right thumb, (maadhava) touch right eye with right ring finger, (govinda) touch left eye with right ring finger, (vishno) touch right side of nose with right index finger, (madhusuudana) touch left side of nose with right index finger, (trivikrama) touch right ear with right little finger, (vaamana) touch left ear with right little finger, (shriidhara) touch right shoulder with right middle finger, (hriishikesha) touch left shoulder with right middle finger, (padmanaabha) touch navel with all right fingers, (daamodara) touch top of the head with all right fingers."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಓಂ ಅಚ್ಯುತಾಯ ನಮಃ। ಓಂ ಅನನ್ತಾಯ ನಮಃ। ಓಂ ಗೋವಿನ್ದಾಯ ನಮಃ।",
+        "ಕೇಶವ, ನಾರಾಯಣ, ಮಾಧವ, ಗೋವಿನ್ದ, ವಿಷ್ಣೋ, ಮಧುಸೂದನ, ತ್ರಿವಿಕ್ರಮ, ವಾಮನ,",
+        "ಶ್ರೀಧರ, ಹೃಷೀಕೇಶ, ಪದ್ಮನಾಭ, ದಾಮೋದರ।"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 2,
+     "section": "poorvangam",
+     "title": "Ganapati Dhyaanam (Prayer to Lord Vinaayaka)",
+     "title_kn": "ಗಣಪತಿಧ್ಯಾನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Tap on both sides of the head with your knuckles five times."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಓಂ ಶುಕ್ಲಾಮ್ಬರಧರಂ ವಿಷ್ಣುಂ ಶಶಿವರ್ಣಂ ಚತುರ್ಭುಜಮ್।",
+        "ಪ್ರಸನ್ನವದನಂ ಧ್ಯಾಯೇತ್ ಸರ್ವವಿಘ್ನೋಪಶಾನ್ತಯೇ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 3,
+     "section": "poorvangam",
+     "title": "Praanaayaamam (Internal cleansing)",
+     "title_kn": "ಪ್ರಾಣಾಯಾಮಃ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Close your right nostril with your thumb and breathe in through your left nostril. Then close your left nostril with your ring finger and breathe out through your right nostril."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಓಂ ಭೂಃ। ಓಂ ಭುವಃ। ಓಗಂ ಸುವಃ।",
+        "ಓಂ ಮಹಃ। ಓಂ ಜನಃ। ಓಂ ತಪಃ। ಓಗಂ ಸತ್ಯಮ್।",
+        "ಓಂ ತತ್ಸವಿತುರ್ವರೇಣ್ಯಂ। ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ। ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್।",
+        "ಓಮಾಪೋ ಜ್ಯೋತೀ ರಸೋಽಮೃತಂ ಬ್ರಹ್ಮ ಭೂರ್ಭುವಸ್ಸುವರೋಮ್॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 4,
+     "section": "poorvangam",
+     "title": "Sankalpam (Statement of purpose)",
+     "title_kn": "ಸಙ್ಕಲ್ಪಃ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Close your right palm on your left palm and place it on your right thigh while reciting. Then write on the water “Om Kesavaaya Namah” with ring finger and put tilakam on your forehead with the water."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಮಮೋಪಾತ್ತ ಸಮಸ್ತ ದುರಿತ ಕ್ಷಯದ್ವಾರಾ ಶ್ರೀ ಪರಮೇಶ್ವರ ಪ್ರೀತ್ಯರ್ಥಂ।",
+        "ಪ್ರಾತಃ ಸನ್ಧ್ಯಾಮ್ ಉಪಾಸಿಷ್ಯೇ।"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 5,
+     "section": "poorvangam",
+     "title": "Prokshanam (External purification)",
+     "title_kn": "ಪ್ರೋಕ್ಷಣಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "For “Om sri keshavaaya … arangamaama vah” sprinkle water on your head with your ring finger. For “Yasya kshayaaya jinvatha” sprinkle on both the feet by reciting. For “Aapo janayathaa chanah” sprinkle water on your head with your ring finger. For “Om bhuurbhuvassuvah” sprinkle some water around your head after reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಓಂ ಶ್ರೀ ಕೇಶವಾಯ ನಮಃ।",
+        "ಆಪೋ ಹಿ ಷ್ಠಾ ಮಯೋಭುವಃ। ತಾ ನ ಊರ್ಜೇ ದಧಾತನ।",
+        "ಮಹೇರಣಾಯ ಚಕ್ಷಸೇ। ಯೋ ವಃ ಶಿವತಮೋ ರಸಃ।",
+        "ತಸ್ಯ ಭಾಜಯತೇಹ ನಃ। ಉಶತೀರಿವ ಮಾತರಃ।",
+        "ತಸ್ಮಾ ಅರಙ್ಗಮಾಮ ವಃ। ಯಸ್ಯ ಕ್ಷಯಾಯ ಜಿನ್ವಥ।",
+        "ಆಪೋ ಜನಯಥಾ ಚ ನಃ। ಓಂ ಭೂರ್ಭುವಸ್ಸುವಃ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 6,
+     "section": "poorvangam",
+     "title": "Praashanam (Internal purification)",
+     "title_kn": "ಪ್ರಾಶನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Pour a small amount of water in your right palm and swallow without sipping after chanting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಸೂರ್ಯಶ್ಚ ಮಾ ಮನ್ಯುಶ್ಚ ಮನ್ಯುಪತಯಶ್ಚ ಮನ್ಯುಕೃತೇಭ್ಯಃ।",
+        "ಪಾಪೇಭ್ಯೋ ರಕ್ಷನ್ತಾಮ್। ಯದ್ರಾತ್ರಿಯಾ ಪಾಪಮಕಾರ್ಷಮ್।",
+        "ಮನಸಾ ವಾಚಾ ಹಸ್ತಾಭ್ಯಾಮ್। ಪದ್ಭ್ಯಾಮುದರೇಣ ಶಿಶ್ನಾ।",
+        "ರಾತ್ರಿಸ್ತದವಲುಮ್ಪತು। ಯತ್ಕಿಞ್ಚ ದುರಿತಂ ಮಯಿ।",
+        "ಇದಮಹಂ ಮಾಮಮೃತಯೋನೌ। ಸೂರ್ಯೇ ಜ್ಯೋತಿಷಿ ಜುಹೋಮಿ ಸ್ವಾಹಾ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 7,
+     "section": "poorvangam",
+     "title": "Punarmaarjanam (External purification again)",
+     "title_kn": "ಪುನರ್ಮಾರ್ಜನಮ್",
+     "blocks": [
+      {
+       "type": "repeat",
+       "step": 1
+      },
+      {
+       "type": "procedure",
+       "text": "Sprinkle water on your head with your ring finger."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ದಧಿಕ್ರಾವ್ಣೋ ಅಕಾರಿಷಮ್। ಜಿಷ್ಣೋರಶ್ವಸ್ಯ ವಾಜಿನಃ।",
+        "ಸುರಭಿ ನೋ ಮುಖಾ ಕರತ್। ಪ್ರ ಣ ಆಯೂಗಂಷಿ ತಾರಿಷತ್॥"
+       ]
+      },
+      {
+       "type": "repeat",
+       "step": 5
+      }
+     ]
+    },
+    {
+     "number": 8,
+     "section": "poorvangam",
+     "title": "Arghyapradhaanam (Offering of water to Sun)",
+     "title_kn": "ಅರ್ಘ್ಯಪ್ರದಾನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Let water in offering to the sun."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಓಂ ಭೂರ್ಭುವಸ್ಸುವಃ॥ ತತ್ಸವಿತುರ್ವರೇಣ್ಯಂ। ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ।",
+        "ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್॥"
+       ]
+      },
+      {
+       "type": "note",
+       "text": "Perform three times."
+      }
+     ]
+    },
+    {
+     "number": 9,
+     "section": "poorvangam",
+     "title": "Sandhyopaasanam (Prayer to Sun)",
+     "title_kn": "ಸನ್ಧ್ಯೋಪಾಸನಮ್",
+     "blocks": [
+      {
+       "type": "repeat",
+       "step": 3
+      },
+      {
+       "type": "procedure",
+       "text": "Meditate while reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಅಸಾವಾದಿತ್ಯೋ ಬ್ರಹ್ಮ। ಬ್ರಹ್ಮೈವಾಹಮಸ್ಮಿ।"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 10,
+     "section": "poorvangam",
+     "title": "Keshavaadi Tarpanam (Offering to Gods)",
+     "title_kn": "ಕೇಶವಾದಿತರ್ಪಣಮ್",
+     "blocks": [
+      {
+       "type": "repeat",
+       "step": 1
+      },
+      {
+       "type": "procedure",
+       "text": "For every “tarpayaami” and for “Om tatsat brahmaarpanamastu” let water from your hand onto the plate."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಆದಿತ್ಯಂ ತರ್ಪಯಾಮಿ, ಸೋಮಂ ತರ್ಪಯಾಮಿ, ಅಙ್ಗಾರಕಂ ತರ್ಪಯಾಮಿ,",
+        "ಬುಧಂ ತರ್ಪಯಾಮಿ, ಬೃಹಸ್ಪತಿಂ ತರ್ಪಯಾಮಿ, ಶುಕ್ರಂ ತರ್ಪಯಾಮಿ,",
+        "ಶನೈಶ್ಚರಂ ತರ್ಪಯಾಮಿ, ರಾಹುಂ ತರ್ಪಯಾಮಿ, ಕೇತುಂ ತರ್ಪಯಾಮಿ,",
+        "ಕೇಶವಂ ತರ್ಪಯಾಮಿ, ನಾರಾಯಣಂ ತರ್ಪಯಾಮಿ, ಮಾಧವಂ ತರ್ಪಯಾಮಿ, ಗೋವಿನ್ದಂ ತರ್ಪಯಾಮಿ,",
+        "ವಿಷ್ಣುಂ ತರ್ಪಯಾಮಿ, ಮಧುಸೂದನಂ ತರ್ಪಯಾಮಿ, ತ್ರಿವಿಕ್ರಮಂ ತರ್ಪಯಾಮಿ, ವಾಮನಂ ತರ್ಪಯಾಮಿ,",
+        "ಶ್ರೀಧರಂ ತರ್ಪಯಾಮಿ, ಹೃಷೀಕೇಶಂ ತರ್ಪಯಾಮಿ, ಪದ್ಮನಾಭಂ ತರ್ಪಯಾಮಿ, ದಾಮೋದರಂ ತರ್ಪಯಾಮಿ।"
+       ]
+      },
+      {
+       "type": "repeat",
+       "step": 1
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಓಂ ತತ್ ಸತ್ ಬ್ರಹ್ಮಾರ್ಪಣಮಸ್ತು।"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 11,
+     "section": "uttarangam",
+     "title": "Praarthanai (Prayer)",
+     "title_kn": "ಪ್ರಾರ್ಥನಾ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Meditate while reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ನಮೋ ಬ್ರಹ್ಮಣ್ಯದೇವಾಯ ಗೋಬ್ರಾಹ್ಮಣಹಿತಾಯ ಚ।",
+        "ಜಗದ್ಧಿತಾಯ ಕೃಷ್ಣಾಯ ಗೋವಿನ್ದಾಯ ನಮೋ ನಮಃ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 12,
+     "section": "uttarangam",
+     "title": "Bhumi Praarthanai (Prayer to Earth)",
+     "title_kn": "ಭೂಮಿಪ್ರಾರ್ಥನಾ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Meditate while reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಅಪಸರ್ಪನ್ತು ತೇ ಭೂತಾ ಯೇ ಭೂತಾ ಭೂಮಿಸಂಸ್ಥಿತಾಃ।",
+        "ಯೇ ಭೂತಾ ವಿಘ್ನಕರ್ತಾರಸ್ತೇ ಗಚ್ಛನ್ತು ಶಿವಾಜ್ಞಯಾ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 13,
+     "section": "uttarangam",
+     "title": "Aasana Mahaamantram (Meditation prayer)",
+     "title_kn": "ಆಸನಮಹಾಮನ್ತ್ರಃ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "(Nyaasam) Perform by touching head-nose-chest in that order. (Mantram) Meditate while reciting."
+      },
+      {
+       "type": "nyasa",
+       "lines": [
+        "ಆಸನ ಮಹಾಮನ್ತ್ರಸ್ಯ ಪೃಥಿವ್ಯಾ ಮೇರುಪೃಷ್ಠ ಋಷಿಃ। ಸುತಲಂ ಛನ್ದಃ।",
+        "ಕೂರ್ಮೋ ದೇವತಾ। ಆಸನೇ ವಿನಿಯೋಗಃ॥"
+       ]
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಪೃಥ್ವಿ ತ್ವಯಾ ಧೃತಾ ಲೋಕಾ ದೇವಿ ತ್ವಂ ವಿಷ್ಣುನಾ ಧೃತಾ।",
+        "ತ್ವಂ ಚ ಧಾರಯ ಮಾಂ ದೇವಿ ಪವಿತ್ರಂ ಕುರು ಚಾಸನಮ್॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 14,
+     "section": "uttarangam",
+     "title": "Aachamanam (External cleansing)",
+     "title_kn": "ಆಚಮನಮ್",
+     "blocks": [
+      {
+       "type": "repeat",
+       "step": 1
+      }
+     ]
+    },
+    {
+     "number": 15,
+     "section": "uttarangam",
+     "title": "Ganapati Dhyaanam (Prayer to Lord Vinaayaka)",
+     "title_kn": "ಗಣಪತಿಧ್ಯಾನಮ್",
+     "blocks": [
+      {
+       "type": "repeat",
+       "step": 2
+      }
+     ]
+    },
+    {
+     "number": 16,
+     "section": "uttarangam",
+     "title": "Praanaayaamam (Internal cleansing)",
+     "title_kn": "ಪ್ರಾಣಾಯಾಮಃ",
+     "blocks": [
+      {
+       "type": "repeat",
+       "step": 3
+      }
+     ]
+    },
+    {
+     "number": 17,
+     "section": "uttarangam",
+     "title": "Gaayatri Japa Sankalpam (Statement of purpose)",
+     "title_kn": "ಗಾಯತ್ರೀಜಪಸಙ್ಕಲ್ಪಃ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Close your right palm on your left palm and place it on your right thigh while reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಮಮೋಪಾತ್ತ ಸಮಸ್ತ ದುರಿತ ಕ್ಷಯದ್ವಾರಾ ಶ್ರೀ ಪರಮೇಶ್ವರ ಪ್ರೀತ್ಯರ್ಥಂ।",
+        "ಪ್ರಾತಃ ಸನ್ಧ್ಯಾಮ್ ಗಾಯತ್ರೀ ಮಹಾಮನ್ತ್ರ ಜಪಂ ಕರಿಷ್ಯೇ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 18,
+     "section": "uttarangam",
+     "title": "Praanaayaamam Japa Nyaasam (Cleansing preparation)",
+     "title_kn": "ಪ್ರಾಣಾಯಾಮಜಪನ್ಯಾಸಃ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "(Nyaasam) Perform by touching head-nose-chest in that order."
+      },
+      {
+       "type": "nyasa",
+       "lines": [
+        "ಪ್ರಣವಸ್ಯ ಋಷಿರ್ಬ್ರಹ್ಮಾ। ದೇವೀ ಗಾಯತ್ರೀ ಛನ್ದಃ। ಪರಮಾತ್ಮಾ ದೇವತಾ।"
+       ]
+      },
+      {
+       "type": "nyasa",
+       "lines": [
+        "ಭೂರಾದಿ ಸಪ್ತ ವ್ಯಾಹೃತೀನಾಂ ಅತ್ರಿ, ಭೃಗು, ಕುತ್ಸ, ವಸಿಷ್ಠ, ಗೌತಮ,",
+        "ಕಾಶ್ಯಪ, ಆಙ್ಗಿರಸ ಋಷಯಃ। ಗಾಯತ್ರೀ, ಉಷ್ಣಿಕ್, ಅನುಷ್ಟುಪ್, ಬೃಹತೀ, ಪಙ್ಕ್ತಿ,",
+        "ತ್ರಿಷ್ಟುಪ್, ಜಗತ್ಯಃ ಛನ್ದಾಂಸಿ। ಅಗ್ನಿ, ವಾಯು, ಅರ್ಕ, ವಾಗೀಶ, ವರುಣ, ಇನ್ದ್ರ, ವಿಶ್ವೇ",
+        "ದೇವಾ ದೇವತಾಃ।"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 19,
+     "section": "uttarangam",
+     "title": "Praanaayaamam (Internal cleansing)",
+     "title_kn": "ಪ್ರಾಣಾಯಾಮಃ",
+     "blocks": [
+      {
+       "type": "repeat",
+       "step": 3,
+       "times": 10
+      }
+     ]
+    },
+    {
+     "number": 20,
+     "section": "uttarangam",
+     "title": "Gaayatri Aavaahanam (Invoking Gaayatri)",
+     "title_kn": "ಗಾಯತ್ರ್ಯಾವಾಹನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "(Nyaasam) Perform by touching head-nose-chest in that order. (Mantram) Meditate while reciting with hands in namaskaaram. For every “aavaahayaami” rotate the palms inwards and return to the namaskaaram."
+      },
+      {
+       "type": "nyasa",
+       "lines": [
+        "ಆಯಾತ್ವಿತಿ ಅನುವಾಕಸ್ಯ ವಾಮದೇವ ಋಷಿಃ।",
+        "ಅನುಷ್ಟುಪ್ ಛನ್ದಃ। ಗಾಯತ್ರೀ ದೇವತಾ।"
+       ]
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಆಯಾತು ವರದಾ ದೇವೀ ಅಕ್ಷರಂ ಬ್ರಹ್ಮಸಮ್ಮಿತಮ್।",
+        "ಗಾಯತ್ರೀಂ ಛನ್ದಸಾಂ ಮಾತೇದಂ ಬ್ರಹ್ಮ ಜುಷಸ್ವ ನಃ।",
+        "ಓಜೋಽಸಿ ಸಹೋಽಸಿ ಬಲಮಸಿ ಭ್ರಾಜೋಽಸಿ ದೇವಾನಾಂ ಧಾಮನಾಮಾಸಿ",
+        "ವಿಶ್ವಮಸಿ ವಿಶ್ವಾಯುಃ ಸರ್ವಮಸಿ ಸರ್ವಾಯುಃ ಅಭಿಭೂರೋಮ್।",
+        "ಗಾಯತ್ರೀಂ ಆವಾಹಯಾಮಿ। ಸಾವಿತ್ರೀಂ ಆವಾಹಯಾಮಿ। ಸರಸ್ವತೀಂ ಆವಾಹಯಾಮಿ।"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 21,
+     "section": "uttarangam",
+     "title": "Gaayatri Japa Nyaasam (Gaayatri preparation)",
+     "title_kn": "ಗಾಯತ್ರೀಜಪನ್ಯಾಸಃ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "(Nyaasam) Perform by touching head-nose-chest in that order."
+      },
+      {
+       "type": "nyasa",
+       "lines": [
+        "ಸಾವಿತ್ರ್ಯಾ ಋಷಿಃ ವಿಶ್ವಾಮಿತ್ರಃ। ನಿಚೃದ್ಗಾಯತ್ರೀ ಛನ್ದಃ। ಸವಿತಾ ದೇವತಾ।"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 22,
+     "section": "uttarangam",
+     "title": "Gaayatri Dhyaanam (Gaayatri meditation prayer)",
+     "title_kn": "ಗಾಯತ್ರೀಧ್ಯಾನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Meditate while reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಮುಕ್ತಾ ವಿದ್ರುಮ ಹೇಮನೀಲ ಧವಲಚ್ಛಾಯೈರ್ಮುಖೈಸ್ತ್ರೀಕ್ಷಣೈಃ।",
+        "ಯುಕ್ತಾಮಿನ್ದು ಕಲಾ ನಿಬದ್ಧ ಮುಕುಟಾಂ ತತ್ತ್ವಾರ್ಥ ವರ್ಣಾತ್ಮಿಕಾಮ್॥",
+        "ಗಾಯತ್ರೀಂ ವರದಾಭಯಾಙ್ಕುಶಕಶಾಂ ಶುಭ್ರಂ ಕಪಾಲಂ ಗುಣಮ್।",
+        "ಶಙ್ಖಂ ಚಕ್ರಮಥಾರವಿನ್ದಯುಗಲಂ ಹಸ್ತೈರ್ವಹನ್ತೀಂ ಭಜೇ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 23,
+     "section": "uttarangam",
+     "title": "Gaayatri Mantram (Gaayatri hymn)",
+     "title_kn": "ಗಾಯತ್ರೀಮನ್ತ್ರಃ",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Hold the poonal knot between the thumb and the palm, and cover hands with cloth while reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಓಂ ಭೂರ್ಭುವಸ್ಸುವಃ॥ ತತ್ಸವಿತುರ್ವರೇಣ್ಯಂ। ಭರ್ಗೋ ದೇವಸ್ಯ ಧೀಮಹಿ।",
+        "ಧಿಯೋ ಯೋ ನಃ ಪ್ರಚೋದಯಾತ್॥"
+       ]
+      },
+      {
+       "type": "note",
+       "text": "Perform one hundred and eight times."
+      }
+     ]
+    },
+    {
+     "number": 24,
+     "section": "uttarangam",
+     "title": "Gaayatri Upastaanam (Gaayatri realization prayer)",
+     "title_kn": "ಗಾಯತ್ರ್ಯುಪಸ್ಥಾನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "After “Praatah … karishhye” stand up and touch the ground with the ring finger while reciting the rest of the upastaanam."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಪ್ರಾತಃ ಸನ್ಧ್ಯಾ ಗಾಯತ್ರೀ ಉಪಸ್ಥಾನಂ ಕರಿಷ್ಯೇ।",
+        "ಉತ್ತಮೇ ಶಿಖರೇ ದೇವೀ ಭೂಮ್ಯಾಂ ಪರ್ವತಮೂರ್ಧನಿ।",
+        "ಬ್ರಾಹ್ಮಣೇಭ್ಯೋ ಹ್ಯನುಜ್ಞಾನಂ ಗಚ್ಛ ದೇವಿ ಯಥಾಸುಖಮ್॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 25,
+     "section": "uttarangam",
+     "title": "Surya Upastaanam (Sun realization prayer)",
+     "title_kn": "ಸೂರ್ಯೋಪಸ್ಥಾನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Meditate while reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಮಿತ್ರಸ್ಯ ಚರ್ಷಣೀಧೃತಃ ಶ್ರವೋ ದೇವಸ್ಯ ಸಾನಸಿಮ್।",
+        "ಸತ್ಯಂ ಚಿತ್ರಶ್ರವಸ್ತಮಮ್॥",
+        "ಮಿತ್ರೋ ಜನಾನ್ ಯಾತಯತಿ ಪ್ರಜಾನನ್ ಮಿತ್ರೋ ದಾಧಾರ ಪೃಥಿವೀಮುತ ದ್ಯಾಮ್।",
+        "ಮಿತ್ರಃ ಕೃಷ್ಟೀರನಿಮಿಷಾಭಿಚಷ್ಟೇ ಸತ್ಯಾಯ ಹವ್ಯಂ ಘೃತವದ್ವಿಧೇಮ॥",
+        "ಪ್ರ ಸ ಮಿತ್ರ ಮರ್ತೋ ಅಸ್ತು ಪ್ರಯಸ್ವಾನ್ ಯಸ್ತ ಆದಿತ್ಯ ಶಿಕ್ಷತಿ ವ್ರತೇನ।",
+        "ನ ಹನ್ಯತೇ ನ ಜೀಯತೇ ತ್ವೋತೋ ನೈನಮಂಹೋ ಅಶ್ನೋತ್ಯನ್ತಿತೋ ನ ದೂರಾತ್॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 26,
+     "section": "uttarangam",
+     "title": "Sandhyaadevataa Vandanam (Salutations to Sandhyaa Gods)",
+     "title_kn": "ಸನ್ಧ್ಯಾದೇವತಾವನ್ದನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Face the respective directions and recite."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "(ಪೂರ್ವ) ಸನ್ಧ್ಯಾಯೈ ನಮಃ। (ದಕ್ಷಿಣ) ಸಾವಿತ್ರ್ಯೈ ನಮಃ।",
+        "(ಪಶ್ಚಿಮ) ಗಾಯತ್ರ್ಯೈ ನಮಃ। (ಉತ್ತರ) ಸರಸ್ವತ್ಯೈ ನಮಃ।",
+        "(ಪೂರ್ವ) ಸರ್ವಾಭ್ಯೋ ದೇವತಾಭ್ಯೋ ನಮಃ। ಕಾಮೋಕಾರ್ಷೀನ್ಮನ್ಯುರಕಾರ್ಷೀನ್ ನಮೋ ನಮಃ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 27,
+     "section": "uttarangam",
+     "title": "Abhivaadanam (Expression of lineage)",
+     "title_kn": "ಅಭಿವಾದನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Cover ears with hands, bow down and recite. Follow up by a full namaskaaram on the ground."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಅಭಿವಾದಯೇ {ಪ್ರವರ ಋಷಯಃ} ತ್ರಯಾರ್ಷೇಯ ಪ್ರವರಾನ್ವಿತ",
+        "{ಗೋತ್ರ} ಗೋತ್ರಃ {ಸೂತ್ರ} ಸೂತ್ರಃ ಯಜುಶ್ಶಾಖಾಧ್ಯಾಯೀ",
+        "ಶ್ರೀ {ನಾಮ} ಶರ್ಮಾ ನಾಮಾಹಮ್ ಅಸ್ಮಿ ಭೋಃ॥"
+       ]
+      },
+      {
+       "type": "note",
+       "text": "Fill the parts in braces with your own pravara rishis, gotra, sutra and name (see the gotra and pravara table). The printed template is for a pravara of three rishis."
+      }
+     ]
+    },
+    {
+     "number": 28,
+     "section": "uttarangam",
+     "title": "Dikdevataa Vandanam (Salutations to the Directional Gods)",
+     "title_kn": "ದಿಗ್ದೇವತಾವನ್ದನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Face the respective directions and recite. For up and down, face the hands in namaskaaram in the respective direction."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "(ಪೂರ್ವ) ಪ್ರಾಚ್ಯೈ ದಿಶೇ ನಮಃ। (ದಕ್ಷಿಣ) ದಕ್ಷಿಣಾಯೈ ದಿಶೇ ನಮಃ।",
+        "(ಪಶ್ಚಿಮ) ಪ್ರತೀಚ್ಯೈ ದಿಶೇ ನಮಃ। (ಉತ್ತರ) ಉದೀಚ್ಯೈ ದಿಶೇ ನಮಃ।",
+        "(ಉಪರಿ) ಊರ್ಧ್ವಾಯ ನಮಃ। (ನೀಚೈಃ) ಅಧರಾಯ ನಮಃ।",
+        "(ಉಪರಿ) ಅನ್ತರಿಕ್ಷಾಯ ನಮಃ। (ನೀಚೈಃ) ಭೂಮ್ಯೈ ನಮಃ।",
+        "(ಉಪರಿ) ಬ್ರಹ್ಮಣೇ ನಮಃ। (ನೀಚೈಃ) ವಿಷ್ಣವೇ ನಮಃ।",
+        "(ಉಪರಿ) ರುದ್ರಾಯ ನಮಃ। (ನೀಚೈಃ) ಯಮಾಯ ನಮಃ।"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 29,
+     "section": "uttarangam",
+     "title": "Yama Vandanam (Salutation to Lord Yamaa)",
+     "title_kn": "ಯಮವನ್ದನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Face South and recite."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಯಮಾಯ ಧರ್ಮರಾಜಾಯ ಮೃತ್ಯವೇ ಚಾನ್ತಕಾಯ ಚ।",
+        "ವೈವಸ್ವತಾಯ ಕಾಲಾಯ ಸರ್ವಭೂತಕ್ಷಯಾಯ ಚ॥",
+        "ಔದುಮ್ಬರಾಯ ದಧ್ನಾಯ ನೀಲಾಯ ಪರಮೇಷ್ಠಿನೇ।",
+        "ವೃಕೋದರಾಯ ಚಿತ್ರಾಯ ಚಿತ್ರಗುಪ್ತಾಯ ವೈ ನಮಃ॥",
+        "ಚಿತ್ರಗುಪ್ತಾಯ ವೈ ನಮ ಓಂ ನಮ ಇತಿ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 30,
+     "section": "uttarangam",
+     "title": "Harihara Vandanam (Salutation to Lord Harihara)",
+     "title_kn": "ಹರಿಹರವನ್ದನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Face North and recite."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಋತಗಂ ಸತ್ಯಂ ಪರಂ ಬ್ರಹ್ಮ ಪುರುಷಂ ಕೃಷ್ಣಪಿಙ್ಗಲಮ್।",
+        "ಊರ್ಧ್ವರೇತಂ ವಿರೂಪಾಕ್ಷಂ ವಿಶ್ವರೂಪಾಯ ವೈ ನಮೋ ನಮಃ॥",
+        "ವಿಶ್ವರೂಪಾಯ ವೈ ನಮ ಓಂ ನಮ ಇತಿ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 31,
+     "section": "uttarangam",
+     "title": "Narmadaa Sarpa Vandanam (Salutation to Narmadaa and the Snake)",
+     "title_kn": "ನರ್ಮದಾಸರ್ಪವನ್ದನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Face East and recite."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ನರ್ಮದಾಯೈ ನಮಃ ಪ್ರಾತಃ ನರ್ಮದಾಯೈ ನಮೋ ನಿಶಿ।",
+        "ನಮೋಽಸ್ತು ನರ್ಮದೇ ತುಭ್ಯಂ ತ್ರಾಹಿ ಮಾಂ ವಿಷಸರ್ಪತಃ॥",
+        "ಅಪಸರ್ಪ ಸರ್ಪ ಭದ್ರಂ ತೇ ದೂರಂ ಗಚ್ಛ ಮಹಾಯಶಾಃ।",
+        "ಜನಮೇಜಯಸ್ಯ ಯಜ್ಞಾನ್ತೇ ಆಸ್ತೀಕ ವಚನಂ ಸ್ಮರನ್॥",
+        "ಜರತ್ಕಾರೋರ್ಜರತ್ಕಾರ್ವಾಂ ಸಮುತ್ಪನ್ನೋ ಮಹಾಯಶಾಃ।",
+        "ಆಸ್ತೀಕಃ ಸತ್ಯಸನ್ಧೋ ಮಾಂ ಪನ್ನಗೇಭ್ಯೋ ಅಭಿರಕ್ಷತು॥",
+        "ಪನ್ನಗೇಭ್ಯೋ ಅಭಿರಕ್ಷತು ಓಂ ನಮ ಇತಿ॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 32,
+     "section": "uttarangam",
+     "title": "Sooryanaaraayana Vandanam (Salutation to Lord Surya)",
+     "title_kn": "ಸೂರ್ಯನಾರಾಯಣವನ್ದನಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Face East and meditate while reciting."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ನಮಃ ಸವಿತ್ರೇ ಜಗದೇಕ ಚಕ್ಷುಷೇ ಜಗತ್ ಪ್ರಸೂತಿ ಸ್ಥಿತಿ ನಾಶಹೇತವೇ।",
+        "ತ್ರಯೀಮಯಾಯ ತ್ರಿಗುಣಾತ್ಮಧಾರಿಣೇ ವಿರಿಞ್ಚಿ ನಾರಾಯಣ ಶಙ್ಕರಾತ್ಮನೇ॥",
+        "ಧ್ಯೇಯಃ ಸದಾ ಸವಿತೃಮಣ್ಡಲ ಮಧ್ಯವರ್ತೀ ನಾರಾಯಣಃ ಸರಸಿಜಾಸನ ಸನ್ನಿವಿಷ್ಟಃ।",
+        "ಕೇಯೂರವಾನ್ ಮಕರಕುಣ್ಡಲವಾನ್ ಕಿರೀಟೀ ಹಾರೀ ಹಿರಣ್ಮಯವಪುಃ ಧೃತಶಙ್ಖಚಕ್ರಃ॥",
+        "ಶಙ್ಖ ಚಕ್ರ ಗದಾ ಪಾಣೇ ದ್ವಾರಕಾ ನಿಲಯಾಚ್ಯುತ।",
+        "ಗೋವಿನ್ದ ಪುಣ್ಡರೀಕಾಕ್ಷ ರಕ್ಷ ಮಾಂ ಶರಣಾಗತಮ್॥",
+        "ಆಕಾಶಾತ್ ಪತಿತಂ ತೋಯಂ ಯಥಾ ಗಚ್ಛತಿ ಸಾಗರಮ್।",
+        "ಸರ್ವದೇವ ನಮಸ್ಕಾರಃ ಕೇಶವಂ ಪ್ರತಿಗಚ್ಛತಿ॥",
+        "ಕೇಶವಂ ಪ್ರತಿಗಚ್ಛತಿ ಓಂ ನಮ ಇತಿ॥"
+       ]
+      },
+      {
+       "type": "repeat",
+       "step": 27
+      }
+     ]
+    },
+    {
+     "number": 33,
+     "section": "uttarangam",
+     "title": "Samarpanam (Dedication)",
+     "title_kn": "ಸಮರ್ಪಣಮ್",
+     "blocks": [
+      {
+       "type": "repeat",
+       "step": 1
+      },
+      {
+       "type": "procedure",
+       "text": "While seated, perform and let water on the ground."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಕಾಯೇನ ವಾಚಾ ಮನಸೇನ್ದ್ರಿಯೈರ್ವಾ ಬುದ್ಧ್ಯಾಽಽತ್ಮನಾ ವಾ ಪ್ರಕೃತೇಃ ಸ್ವಭಾವಾತ್।",
+        "ಕರೋಮಿ ಯದ್ಯತ್ ಸಕಲಂ ಪರಸ್ಮೈ ನಾರಾಯಣಾಯೇತಿ ಸಮರ್ಪಯಾಮಿ॥",
+        "ಓಂ ತತ್ ಸತ್ ಬ್ರಹ್ಮಾರ್ಪಣಮಸ್ತು॥"
+       ]
+      }
+     ]
+    },
+    {
+     "number": 34,
+     "section": "uttarangam",
+     "title": "Japasthaana Prokshanam (Purification of place of meditation)",
+     "title_kn": "ಜಪಸ್ಥಾನಪ್ರೋಕ್ಷಣಮ್",
+     "blocks": [
+      {
+       "type": "procedure",
+       "text": "Sprinkle water on the place of sandhyaavandanam and put tilakam on forehead from the sprinkled water."
+      },
+      {
+       "type": "mantra",
+       "lines": [
+        "ಅದ್ಯಾ ನೋ ದೇವ ಸವಿತಃ ಪ್ರಜಾವತ್ ಸಾವೀಃ ಸೌಭಗಮ್।",
+        "ಪರಾ ದುಃಷ್ವಪ್ನಿಯಂ ಸುವ ವಿಶ್ವಾನಿ ದೇವ ಸವಿತರ್ದುರಿತಾನಿ ಪರಾ ಸುವ।",
+        "ಯದ್ಭದ್ರಂ ತನ್ಮ ಆಸುವ॥"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "madhyahna": {
+   "status": "source_needed"
+  },
+  "sayam": {
+   "status": "source_needed"
+  }
+ },
+ "gotra_pravara": {
+  "sutras": [
+   {
+    "kn": "ಆಪಸ್ತಮ್ಬ",
+    "en": "Aapasthamba"
+   },
+   {
+    "kn": "ಬೋಧಾಯನ",
+    "en": "Baudhaayana"
+   }
+  ],
+  "rows": [
+   {
+    "gotra_kn": "ಭಾರದ್ವಾಜ",
+    "gotra_en": "Bhaaradvaaja",
+    "pravara_kn": "ಆಙ್ಗಿರಸ, ಬಾರ್ಹಸ್ಪತ್ಯ, ಭಾರದ್ವಾಜ"
+   },
+   {
+    "gotra_kn": "ಆತ್ರೇಯ",
+    "gotra_en": "Aatreya",
+    "pravara_kn": "ಆತ್ರೇಯ, ಆರ್ಚನಾನಸ, ಶ್ಯಾವಾಶ್ವ"
+   },
+   {
+    "gotra_kn": "ವಾಧುಲ",
+    "gotra_en": "Vaadhula",
+    "pravara_kn": "ಭಾರ್ಗವ, ವೀತಹವ್ಯ, ಸಾವೇತಸ"
+   },
+   {
+    "gotra_kn": "ಶ್ರೀವತ್ಸ",
+    "gotra_en": "Shrivatsa",
+    "pravara_kn": "ಭಾರ್ಗವ, ಚ್ಯಾವನ, ಆಪ್ನವಾನ, ಔರ್ವ, ಜಾಮದಗ್ನ್ಯ"
+   },
+   {
+    "gotra_kn": "ಕೌಶಿಕ",
+    "gotra_en": "Kaushika",
+    "pravara_kn": "ವೈಶ್ವಾಮಿತ್ರ, ಆಘಮರ್ಷಣ, ಕೌಶಿಕ"
+   },
+   {
+    "gotra_kn": "ವಿಶ್ವಾಮಿತ್ರ",
+    "gotra_en": "Vishvaamitra",
+    "pravara_kn": "ವೈಶ್ವಾಮಿತ್ರ, ದೇವರಾತ, ಔದಲ"
+   },
+   {
+    "gotra_kn": "ಕೌಣ್ಡಿನ್ಯ",
+    "gotra_en": "Kaudinya",
+    "pravara_kn": "ವಾಸಿಷ್ಠ, ಮೈತ್ರಾವರುಣ, ಕೌಣ್ಡಿನ್ಯ"
+   },
+   {
+    "gotra_kn": "ಹರಿತ",
+    "gotra_en": "Harita",
+    "pravara_kn": "ಆಙ್ಗಿರಸ, ಅಮ್ಬರೀಷ, ಯೌವನಾಶ್ವ"
+   },
+   {
+    "gotra_kn": "ಕಣ್ವ",
+    "gotra_en": "Kanva",
+    "pravara_kn": "ಆಙ್ಗಿರಸ, ಆಜಮೀಢ/ಕೌರ, ಕಾಣ್ವ"
+   },
+   {
+    "gotra_kn": "ಪರಾಶರ",
+    "gotra_en": "Paraashara",
+    "pravara_kn": "ವಾಸಿಷ್ಠ, ಶಾಕ್ತ್ಯ, ಪಾರಾಶರ್ಯ"
+   },
+   {
+    "gotra_kn": "ಶಾಣ್ಡಿಲ್ಯ",
+    "gotra_en": "Shaandilya",
+    "pravara_kn": "ಕಾಶ್ಯಪ, ಆವತ್ಸಾರ, ಶಾಣ್ಡಿಲ್ಯ/ದೈವಲ"
+   },
+   {
+    "gotra_kn": "ಕಾಶ್ಯಪ",
+    "gotra_en": "Kaashyapa",
+    "pravara_kn": "ಕಾಶ್ಯಪ, ಆವತ್ಸಾರ, ದೈವಲ"
+   },
+   {
+    "gotra_kn": "ಮೌದ್ಗಲ್ಯ",
+    "gotra_en": "Maudgalya",
+    "pravara_kn": "ಆಙ್ಗಿರಸ/ತಾರ್ಕ್ಷ್ಯ, ಪಾರಮ್ಯಶ್ವ/ಧಾವ್ಯ, ಮೌದ್ಗಲ್ಯ"
+   },
+   {
+    "gotra_kn": "ನೈಧ್ರುವ ಕಾಶ್ಯಪ",
+    "gotra_en": "Naidruva Kaashyapa",
+    "pravara_kn": "ಕಾಶ್ಯಪ, ಆವತ್ಸಾರ, ನೈಧ್ರುವ"
+   },
+   {
+    "gotra_kn": "ಸಙ್ಕೃತಿ",
+    "gotra_en": "Sankruti",
+    "pravara_kn": "ಆಙ್ಗಿರಸ/ಶಾದ್ಯ, ಸಾಙ್ಕೃತ್ಯ, ಕೌರವೀತ"
+   },
+   {
+    "gotra_kn": "ಕುತ್ಸ",
+    "gotra_en": "Kutsa",
+    "pravara_kn": "ಆಙ್ಗಿರಸ, ಮಾನ್ಧಾತ್ರ, ಕೌತ್ಸ"
+   },
+   {
+    "gotra_kn": "ಶಠಮರ್ಷಣ",
+    "gotra_en": "Shattamarshana",
+    "pravara_kn": "ಆಙ್ಗಿರಸ, ಪೌರುಕುತ್ಸ, ತ್ರಾಸತಸ್ಯ"
+   },
+   {
+    "gotra_kn": "ಆಗಸ್ತ್ಯ",
+    "gotra_en": "Aagastya",
+    "pravara_kn": "ಆಗಸ್ತ್ಯ, ತಾರ್ಢ್ಯಚ್ಯುತ, ಸೌಮವಾಹ"
+   },
+   {
+    "gotra_kn": "ಬಾದರಾಯಣ",
+    "gotra_en": "Baadharaayana",
+    "pravara_kn": "ಆಙ್ಗಿರಸ, ಪಾರ್ಷದಶ್ವ, ರಾಥೀತರ"
+   },
+   {
+    "gotra_kn": "ಗಾರ್ಗ್ಯ",
+    "gotra_en": "Gaargya",
+    "pravara_kn": "ಆಙ್ಗಿರಸ, (ಬಾರ್ಹಸ್ಪತ್ಯ), (ಭಾರದ್ವಾಜ), ಶೈನ್ಯ, ಗಾರ್ಗ್ಯ"
+   }
+  ]
+ }
+}

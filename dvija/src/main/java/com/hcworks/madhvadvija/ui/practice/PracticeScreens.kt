@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import com.hcworks.madhvadvija.designsystem.Radius
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
@@ -41,10 +43,11 @@ import com.hcworks.madhvadvija.designsystem.DvijaText
 
 /**
  * Nityanushthana (spec section 4): the daily Sandhya periods, Deva Puja and any household observances the user
- * turned on. Shows completion records only. No ritual steps appear here; they need verified references (M6).
+ * turned on. Shows completion records only. Ritual steps are in the Sandhyavandana guide ([onOpenGuide]), which
+ * shows them only for a paddhati with an installed guide.
  */
 @Composable
-fun NityanushthanaScreen(viewModel: PracticeViewModel) {
+fun NityanushthanaScreen(viewModel: PracticeViewModel, onOpenGuide: () -> Unit = {}) {
     val state by viewModel.state.collectAsState()
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("nityanushthana"), verticalArrangement = Arrangement.spacedBy(Space.S12)) {
         Notice(R.string.practice_notice_nityanushthana)
@@ -64,6 +67,16 @@ fun NityanushthanaScreen(viewModel: PracticeViewModel) {
                         icon = periodPictogram(period),
                     )
                 }
+            }
+            Spacer(Modifier.height(Space.S8))
+            OutlinedButton(
+                onClick = onOpenGuide,
+                shape = Radius.Shape,
+                modifier = Modifier.fillMaxWidth().height(Size.TouchTarget).testTag("open_sandhya_guide"),
+            ) {
+                Pictogram(R.drawable.ic_menu_book, size = Size.IconInline, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(Space.S8))
+                DvijaText(stringResource(R.string.guide_open))
             }
         }
         val puja = state.rows.filter { it.activityId == "puja" }

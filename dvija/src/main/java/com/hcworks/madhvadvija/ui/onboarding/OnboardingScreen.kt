@@ -54,6 +54,7 @@ import com.hcworks.madhvadvija.domain.OnboardingRules
 import com.hcworks.madhvadvija.domain.OnboardingState
 import com.hcworks.madhvadvija.domain.OnboardingStep
 import com.hcworks.madhvadvija.domain.PaddhatiStatus
+import com.hcworks.madhvadvija.domain.Paddhatis
 import com.hcworks.madhvadvija.onboarding.OnboardingViewModel
 import com.hcworks.madhvadvija.designsystem.Pictogram
 import com.hcworks.madhvadvija.designsystem.DvijaText
@@ -190,8 +191,14 @@ private fun PaddhatiStep(state: OnboardingState, vm: OnboardingViewModel) {
     OptionRow(
         label = R.string.paddhati_guru_family,
         description = R.string.paddhati_guru_family_desc,
-        isSelected = state.paddhatiStatus == PaddhatiStatus.SELECTED,
-        onSelect = { vm.choosePaddhati(PaddhatiStatus.SELECTED, GURU_FAMILY_REFERENCE) },
+        isSelected = state.paddhatiStatus == PaddhatiStatus.SELECTED && state.paddhatiId == Paddhatis.GURU_FAMILY,
+        onSelect = { vm.choosePaddhati(PaddhatiStatus.SELECTED, Paddhatis.GURU_FAMILY) },
+    )
+    OptionRow(
+        label = R.string.paddhati_yajurveda_apastamba,
+        description = R.string.paddhati_yajurveda_apastamba_desc,
+        isSelected = state.paddhatiStatus == PaddhatiStatus.SELECTED && state.paddhatiId == Paddhatis.YAJURVEDA_APASTAMBA,
+        onSelect = { vm.choosePaddhati(PaddhatiStatus.SELECTED, Paddhatis.YAJURVEDA_APASTAMBA) },
     )
     Spacer(Modifier.height(Space.S12))
     DvijaText(stringResource(R.string.paddhati_none_available), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -326,7 +333,6 @@ private fun StepActions(state: OnboardingState, vm: OnboardingViewModel, onFinis
 
 // Helpers
 
-private const val GURU_FAMILY_REFERENCE = "guru_family"
 
 private fun Modifier.heightMin(): Modifier = this.heightIn(min = Size.TouchTarget)
 

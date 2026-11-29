@@ -48,7 +48,7 @@ class OnboardingViewModel(
         current.copy(ashrama = ashrama, householdObservances = household)
     }
 
-    /** Only the NOT_SET default and a skip are offered until a verified paddhati pack exists (spec section 5). */
+    /** NOT_SET (the default), a label-only Guru or family choice, or a paddhati with an installed guide (spec section 5). */
     fun choosePaddhati(status: PaddhatiStatus, id: String? = null) = update {
         it.copy(paddhatiStatus = status, paddhatiId = if (status == PaddhatiStatus.SELECTED) id else null)
     }

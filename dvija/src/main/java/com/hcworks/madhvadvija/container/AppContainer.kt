@@ -5,6 +5,7 @@ import com.hcworks.madhvadvija.BuildConfig
 import com.hcworks.madhvadvija.data.CalculatedPanchangaRepository
 import com.hcworks.madhvadvija.data.OnboardingDraftStore
 import com.hcworks.madhvadvija.data.PanchangaApiClient
+import com.hcworks.madhvadvija.data.SandhyaGuideRepository
 import com.hcworks.madhvadvija.data.PanchangaRepository
 import com.hcworks.madhvadvija.data.PanchangaSettingsStore
 import com.hcworks.madhvadvija.data.PracticeRepository
@@ -25,4 +26,5 @@ class AppContainer(context: Context) {
     val panchanga: PanchangaRepository = PanchangaRepository(context.applicationContext, panchangaApi)
     val panchangaSettings: PanchangaSettingsStore = PanchangaSettingsStore(context.applicationContext)
     val calculatedPanchanga: CalculatedPanchangaRepository = CalculatedPanchangaRepository(panchangaApi)
+    val sandhyaGuides: SandhyaGuideRepository = SandhyaGuideRepository(context.applicationContext)
 }
