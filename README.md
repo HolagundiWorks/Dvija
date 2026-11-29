@@ -27,7 +27,7 @@ From a PowerShell prompt at the repository root:
 
 On macOS or Linux, use an installed Gradle 8.11 or later (`gradle :dvija:assembleDebug`); the repository carries only the Windows wrapper script. A JDK 17 or later and the Android SDK (compile SDK 36) are required.
 
-The Panchanga API address is set at build time: `-PpanchangaApiBaseUrl=https://your-api-host` (or the environment variable `PANCHANGA_API_BASE_URL`). Without it, the calculated panchanga shows "not set up" and the app makes no network calls. Debug builds may use plain HTTP to a local API (`http://10.0.2.2:8000` from the emulator); release builds use HTTPS only.
+Builds call the deployed Panchanga API at `https://panchanga-api.onrender.com` by default. Override the address at build time with `-PpanchangaApiBaseUrl=https://your-api-host` (or the environment variable `PANCHANGA_API_BASE_URL`), or pass an empty value (`-PpanchangaApiBaseUrl=`) to build without it: the calculated panchanga then shows "not set up", the Sringeri year comes from the bundled copy, and the app makes no network calls. Debug builds may use plain HTTP to a local API (`http://10.0.2.2:8000` from the emulator); release builds use HTTPS only.
 
 Release signing is optional: place `keystore.properties` at the root (see `dvija/build.gradle.kts`). It is not committed.
 
