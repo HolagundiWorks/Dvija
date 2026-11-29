@@ -3,13 +3,15 @@ package com.hcworks.madhvadvija.data
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
 
 /**
  * Reads the static Panchanga API published in the Panchanga API Engine repository
- * (github.com/HolagundiWorks/Panchanga-API-Engine, folder `data`): monthly files of calculated days per place, and the
- * festival labels. No server is involved; the files are read directly from the repository. The base URL comes from the
- * build (`BuildConfig.PANCHANGA_API_BASE_URL`); an empty one turns online calculation off. Only the month and the
- * chosen place are visible in the request; nothing about the user or their records.
+ * (github.com/HolagundiWorks/Panchanga-API-Engine, folder `data`): monthly files of calculated days per place, the
+ * festival labels, and the institution publications (the Sringeri year). No server is involved; the files are read
+ * directly from the repository. The base URL comes from the build (`BuildConfig.PANCHANGA_API_BASE_URL`); an empty one
+ * turns online data off. Only the month and the chosen place are visible in a request; nothing about the user or
+ * their records.
  */
 class PanchangaApiClient(baseUrl: String) {
 
@@ -22,6 +24,14 @@ class PanchangaApiClient(baseUrl: String) {
 
     /** The festival labels (`v1/festivals.json`), or null when the repository has none. Blocking. */
     fun festivals(): String? = get("/v1/festivals.json")
+
+    /**
+     * The published panchanga file for [publicationId] (for example "sringeri_2026_27"), in the format of the bundled
+     * asset (`v1/publications/{id}.json`), or null when the repository has none. Blocking. Throws when unreachable; the
+     * caller then falls back to a saved or bundled copy.
+     */
+    fun publicationSource(publicationId: String): String? =
+        get("/v1/publications/${URLEncoder.encode(publicationId, "UTF-8")}.json")
 
     /** The response body, or null for 404 (no such file). Other failures throw. */
     private fun get(path: String): String? {
