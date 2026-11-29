@@ -1,5 +1,6 @@
 package com.hcworks.madhvadvija.data
 
+import com.hcworks.madhvadvija.domain.Action
 import com.hcworks.madhvadvija.domain.GotraPravara
 import com.hcworks.madhvadvija.domain.GuideBlock
 import com.hcworks.madhvadvija.domain.GuideSource
@@ -61,7 +62,9 @@ object SandhyaGuideReader {
         "procedure" -> GuideBlock.Procedure(o.getString("text"))
         "note" -> GuideBlock.Note(o.getString("text"))
         "repeat" -> GuideBlock.Repeat(o.getInt("step"), if (o.has("times")) o.getInt("times") else null)
-        "mantra" -> GuideBlock.Mantra(strings(o.getJSONArray("lines")))
+        "mantra" -> GuideBlock.Mantra(strings(o.getJSONArray("lines")), o.optString("label").takeIf { it.isNotBlank() })
+        "viniyoga" -> GuideBlock.Viniyoga(strings(o.getJSONArray("lines")))
+        "actions" -> GuideBlock.Actions(objects(o.getJSONArray("items")).map { Action(it.getString("mantra"), it.getString("action")) })
         "nyasa" -> GuideBlock.Nyasa(strings(o.getJSONArray("lines")))
         else -> throw IllegalArgumentException("Unknown guide block type: $type")
     }

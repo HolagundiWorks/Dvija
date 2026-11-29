@@ -228,11 +228,13 @@
 
     <!-- Ritual paddhati and the Sandhyavandana guide -->
     <string name="settings_section_paddhati">Ritual paddhati</string>
+    <string name="paddhati_rigveda_ashvalayana">Rigveda (Ashvalayana, Madhva)</string>
+    <string name="paddhati_rigveda_ashvalayana_desc">Shows the trikala Sandhyavandana guide: pratah, madhyahnika and sayam, in Kannada. Not yet reviewed.</string>
     <string name="paddhati_yajurveda_apastamba">Krishna Yajurveda (Apastamba)</string>
     <string name="paddhati_yajurveda_apastamba_desc">Taittiriya shakha, Apastamba sutra. Shows the Sandhyavandana guide (morning; mantras in Kannada). Not yet reviewed.</string>
     <string name="guide_title">Sandhyavandana guide</string>
     <string name="guide_open">Sandhyavandana guide</string>
-    <string name="guide_choose_paddhati">No guide is shown until you choose a paddhati that has one. In Settings, under Ritual paddhati, choose Krishna Yajurveda (Apastamba) if it is your tradition. Follow your Guru and family practice.</string>
+    <string name="guide_choose_paddhati">No guide is shown until you choose a paddhati that has one. In Settings, under Ritual paddhati, choose Rigveda (Ashvalayana, Madhva) or Krishna Yajurveda (Apastamba) if one is your tradition. Follow your Guru and family practice.</string>
     <string name="guide_failed">The guide could not be opened. Reinstalling the app may fix this.</string>
     <string name="guide_notice">For those who have had upanayana. One tradition\'s sequence, from the source below; follow your Guru and family practice where they differ. Not yet reviewed.</string>
     <string name="guide_source_needed_title">Source needed</string>
@@ -244,6 +246,7 @@
     <string name="guide_repeat">Perform step %1$d (%2$s).</string>
     <string name="guide_repeat_times">Perform step %1$d (%2$s) %3$d times.</string>
     <string name="guide_nyasa">Nyasa</string>
+    <string name="guide_viniyoga">Viniyoga (rishi, devata, chandas)</string>
     <string name="guide_gotra_title">Gotra and pravara</string>
     <string name="guide_sutras">Sutras under this Yajurveda are typically %1$s.</string>
     <string name="guide_gotra_row">%1$s · %2$s</string>

@@ -10,7 +10,8 @@ the PDF disagree on an obvious slip, the reading of the English line is used; ea
 The app shows the mantras in Kannada script, converted from this Devanagari by a fixed character mapping (to_kannada).
 
 Run from the repository root:  python docs/data/sandhya/build_guide.py
-Writes dvija/src/main/assets/sandhya/krishna_yajurveda_apastamba.json.
+Writes dvija/src/main/assets/sandhya/krishna_yajurveda_apastamba.json, and the Rigveda (Ashvalayana) guide from
+rigveda_ashvalayana.py to dvija/src/main/assets/sandhya/rigveda_ashvalayana.json.
 """
 
 import json
@@ -376,11 +377,42 @@ def build():
                      for gotra, en, pravara in GOTRAS],
         },
     }
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(guide, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write(OUTPUT, guide)
     return guide
 
 
+# Left-overs of OCR that must not reach the app: wrong letters for ಋ and ಸ್ವಾ, digits or Latin letters used as
+# dandas, and the replacement character.
+OCR_ARTIFACTS = ("ಯಷಿ", "ಖುಷಿ", "ಸಾಹಾ", " 1 ", " I ", "\ufffd")
+
+
+def check_text(guide):
+    for key, period in guide["periods"].items():
+        for step in period.get("steps", []):
+            for block in step["blocks"]:
+                texts = list(block.get("lines", [])) + [block.get("text", "")]
+                texts += [part for item in block.get("items", []) for part in (item["mantra"], item["action"])]
+                for text in texts:
+                    for bad in OCR_ARTIFACTS:
+                        assert bad not in text, f"{guide['id']} {key} step {step['number']}: {bad!r} in {text!r}"
+                    if block["type"] in ("mantra", "viniyoga", "nyasa"):
+                        assert not any("a" <= c.lower() <= "z" or c.isdigit() and c < "\u0100" for c in text), \
+                            f"{guide['id']} {key} step {step['number']}: Latin letter or digit in {text!r}"
+
+
+def write(path, guide):
+    check_text(guide)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(guide, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
+    import rigveda_ashvalayana
+
     built = build()
     print(f"Wrote {OUTPUT}: {len(built['periods']['pratah']['steps'])} steps")
+    rigveda = rigveda_ashvalayana.guide()
+    rigveda_path = OUTPUT.with_name("rigveda_ashvalayana.json")
+    write(rigveda_path, rigveda)
+    counts = {key: len(period["steps"]) for key, period in rigveda["periods"].items()}
+    print(f"Wrote {rigveda_path}: {counts}")

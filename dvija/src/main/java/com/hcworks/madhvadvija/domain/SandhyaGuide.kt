@@ -5,11 +5,16 @@ object Paddhatis {
     /** Records the user's tradition as a label; no procedure is shown. */
     const val GURU_FAMILY = "guru_family"
 
-    /** Krishna Yajurveda, Taittiriya shakha, Apastamba sutra: has the Sandhyavandana guide. */
+    /** Krishna Yajurveda, Taittiriya shakha, Apastamba sutra: has the morning Sandhyavandana guide. */
     const val YAJURVEDA_APASTAMBA = "krishna_yajurveda_apastamba"
 
-    /** Whether [paddhatiId] has the Sandhyavandana guide installed. */
-    fun hasSandhyaGuide(paddhatiId: String?): Boolean = paddhatiId == YAJURVEDA_APASTAMBA
+    /** Rigveda, Ashvalayana sutra, Madhva: has the trikala Sandhyavandana guide. */
+    const val RIGVEDA_ASHVALAYANA = "rigveda_ashvalayana"
+
+    private val WITH_GUIDE = setOf(YAJURVEDA_APASTAMBA, RIGVEDA_ASHVALAYANA)
+
+    /** Whether [paddhatiId] has a Sandhyavandana guide installed. Its asset is assets/sandhya/{paddhatiId}.json. */
+    fun hasSandhyaGuide(paddhatiId: String?): Boolean = paddhatiId in WITH_GUIDE
 }
 
 /** A Sandhyavandana guide for one paddhati, from a cited source, with its steps per Sandhya period. */
@@ -54,12 +59,20 @@ sealed interface GuideBlock {
     /** Perform an earlier step here, [times] times when given. */
     data class Repeat(val step: Int, val times: Int?) : GuideBlock
 
-    /** Mantra lines to recite (Kannada script). */
-    data class Mantra(val lines: List<String>) : GuideBlock
+    /** Mantra lines to recite (Kannada script), with an optional heading such as the paksha it is for. */
+    data class Mantra(val lines: List<String>, val label: String? = null) : GuideBlock
+
+    /** Viniyoga lines: the rishi, devata and chandas of the mantra that follows, and its use. */
+    data class Viniyoga(val lines: List<String>) : GuideBlock
+
+    /** Mantra and action pairs, such as a name in achamana and the place it is touched. */
+    data class Actions(val items: List<Action>) : GuideBlock
 
     /** Nyasa lines (rishi, chandas, devata), recited while touching head, nose and chest. */
     data class Nyasa(val lines: List<String>) : GuideBlock
 }
+
+data class Action(val mantra: String, val action: String)
 
 data class NamePair(val kn: String, val en: String)
 

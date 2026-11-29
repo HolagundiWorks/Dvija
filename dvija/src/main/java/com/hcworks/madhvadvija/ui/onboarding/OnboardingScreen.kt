@@ -195,6 +195,12 @@ private fun PaddhatiStep(state: OnboardingState, vm: OnboardingViewModel) {
         onSelect = { vm.choosePaddhati(PaddhatiStatus.SELECTED, Paddhatis.GURU_FAMILY) },
     )
     OptionRow(
+        label = R.string.paddhati_rigveda_ashvalayana,
+        description = R.string.paddhati_rigveda_ashvalayana_desc,
+        isSelected = state.paddhatiStatus == PaddhatiStatus.SELECTED && state.paddhatiId == Paddhatis.RIGVEDA_ASHVALAYANA,
+        onSelect = { vm.choosePaddhati(PaddhatiStatus.SELECTED, Paddhatis.RIGVEDA_ASHVALAYANA) },
+    )
+    OptionRow(
         label = R.string.paddhati_yajurveda_apastamba,
         description = R.string.paddhati_yajurveda_apastamba_desc,
         isSelected = state.paddhatiStatus == PaddhatiStatus.SELECTED && state.paddhatiId == Paddhatis.YAJURVEDA_APASTAMBA,

@@ -128,6 +128,7 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
             listOf(
                 Triple(null, R.string.paddhati_not_set, R.string.paddhati_not_set_desc),
                 Triple(Paddhatis.GURU_FAMILY, R.string.paddhati_guru_family, R.string.paddhati_guru_family_desc),
+                Triple(Paddhatis.RIGVEDA_ASHVALAYANA, R.string.paddhati_rigveda_ashvalayana, R.string.paddhati_rigveda_ashvalayana_desc),
                 Triple(Paddhatis.YAJURVEDA_APASTAMBA, R.string.paddhati_yajurveda_apastamba, R.string.paddhati_yajurveda_apastamba_desc),
             ).forEach { (id, label, description) ->
                 Row(

@@ -142,7 +142,22 @@ private fun Block(guide: SandhyaGuide, period: RitualPeriod, block: GuideBlock) 
             }
             DvijaText(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
-        is GuideBlock.Mantra -> MantraLines(block.lines)
+        is GuideBlock.Mantra -> Column {
+            block.label?.let { DvijaText(it, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) }
+            MantraLines(block.lines)
+        }
+        is GuideBlock.Viniyoga -> Column {
+            DvijaText(stringResource(R.string.guide_viniyoga), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            block.lines.forEach { DvijaText(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+        is GuideBlock.Actions -> Column(verticalArrangement = Arrangement.spacedBy(Space.S8)) {
+            block.items.forEach { item ->
+                Column {
+                    DvijaText(item.mantra, style = MaterialTheme.typography.bodyLarge)
+                    DvijaText(item.action, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
         is GuideBlock.Nyasa -> Column {
             DvijaText(stringResource(R.string.guide_nyasa), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             MantraLines(block.lines)
