@@ -134,7 +134,7 @@
     <string name="theme_dark">Dark</string>
     <string name="settings_section_about">About and privacy</string>
     <string name="settings_about_body">Dwija %1$s. Your records stay on this device. No account, no analytics.</string>
-    <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded. The calculated panchanga is downloaded a month at a time from the Panchanga API Engine repository on GitHub; the request names only the month and the chosen place.</string>
+    <string name="settings_privacy_body">Your records stay on this device. Nothing is uploaded. The calculated panchanga sends only the date and the chosen place to the Panchanga API.</string>
     <string name="settings_privacy_paddhati">The app tracks what you do. It does not prescribe procedure. Your Guru and tradition decide that.</string>
     <string name="resources_empty_title">No verified references yet</string>
     <string name="resources_empty_body">Resources appear here only once their source is verified. Until then nothing is shown, so no procedure is guessed.</string>
@@ -204,11 +204,11 @@
     <string name="panchanga_calc_source">Calculated by the Panchanga API for %1$s (Drigganita, Lahiri ayanamsha). Not reviewed; follow your Guru and tradition.</string>
     <string name="panchanga_calc_off">The online calculated panchanga is not set up in this build.</string>
     <string name="panchanga_calc_loading">Loading the calculated panchanga…</string>
-    <string name="panchanga_calc_failed">Could not load the calculated panchanga. Check the connection; months outside 2026 and 2027 are not published yet.</string>
+    <string name="panchanga_calc_failed">Could not reach the Panchanga API. Check the connection.</string>
     <string name="panchanga_calc_retry">Try again</string>
     <string name="panchanga_calc_festival_note">Festival from the Panchanga API list (imported from Madhva Nidhi; not reviewed).</string>
     <string name="settings_section_panchanga">Panchanga place</string>
-    <string name="settings_panchanga_help">The calculated panchanga is worked out for this place. Only the month and the place appear in the request to GitHub; your records are never sent.</string>
+    <string name="settings_panchanga_help">The calculated panchanga is worked out for this place. Only the date and the place are sent to the Panchanga API; your records are not.</string>
     <string name="panchanga_review_notice">Calendar data from the Sringeri panchanga, cross-checked against the Peetham\'s digital edition. Review is still in progress. Follow your Guru and tradition.</string>
     <string name="panchanga_load_failed">The panchanga could not be loaded.</string>
     <string name="panchanga_no_data">No panchanga for this date. Available from %1$s to %2$s.</string>

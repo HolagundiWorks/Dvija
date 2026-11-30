@@ -27,9 +27,9 @@ Sri Sringeri Sharada Peetham panchanga, Paraabhava samvatsara (2026-27), Surya S
 cross-checked against the Peetham's digital panchanga (panchangam.sringeri.net). Published by the Sri Sringeri
 Math administration, Sringeri. Used for reference; review and redistribution permission are pending.
 
-The calculated panchanga is read at run time from static files in the Panchanga API Engine repository
-(https://github.com/HolagundiWorks/Panchanga-API-Engine, AGPL-3.0; Swiss Ephemeris via PySwissEph). A request names
-only the month and the chosen place.
+The calculated panchanga is fetched at run time from the Panchanga API Engine
+(https://github.com/HolagundiWorks/Panchanga-API-Engine, AGPL-3.0; Swiss Ephemeris via PySwissEph). Only the date and
+the chosen place are sent.
 
 Sandhyavandana guide
 --------------------

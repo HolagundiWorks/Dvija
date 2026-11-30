@@ -8,38 +8,13 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Reads daily records of the Panchanga API Engine (daily schema 1.0.0): a monthly file of the static API
- * (`v1/panchanga/{place}/{month}.json`, an array of records) or a single record, with the festival labels of
- * `v1/festivals.json`.
+ * Reads a daily record from the Panchanga API (`GET /v1/panchanga`, schema 1.0.0) and, when there is one, the festival
+ * entry for the same date (`GET /v1/resources/festivals/{day}`).
  */
 object CalculatedPanchangaParser {
 
-    /** A festival label for one date, as published in `v1/festivals.json`. */
-    data class Festival(val kn: String?, val status: String?)
-
-    /** Every record of a monthly file, by date. */
-    fun parseMonth(monthJson: String, festivals: Map<String, Festival> = emptyMap()): Map<String, CalculatedPanchangaDay> {
-        val array = JSONArray(monthJson)
-        return (0 until array.length()).associate { index ->
-            val record = array.getJSONObject(index)
-            val date = record.getString("date")
-            date to parse(record, festivals[date])
-        }
-    }
-
-    /** `v1/festivals.json`: labels by date, each with the dataset's review status. */
-    fun parseFestivals(json: String): Map<String, Festival> {
-        val root = JSONObject(json)
-        val status = root.optString("verification_status").takeIf { it.isNotBlank() }
-        val days = root.getJSONObject("days")
-        return days.keys().asSequence().associateWith { date ->
-            Festival(days.getJSONObject(date).optString("kn").takeIf { it.isNotBlank() }, status)
-        }
-    }
-
-    fun parse(dayJson: String, festival: Festival? = null): CalculatedPanchangaDay = parse(JSONObject(dayJson), festival)
-
-    fun parse(root: JSONObject, festival: Festival? = null): CalculatedPanchangaDay {
+    fun parse(dayJson: String, festivalJson: String? = null): CalculatedPanchangaDay {
+        val root = JSONObject(dayJson)
         val date = root.getString("date")
         val profile = root.getJSONObject("calculation_profile")
         val calculated = root.getJSONObject("calculated")
@@ -61,6 +36,7 @@ object CalculatedPanchangaParser {
             PanchangaNames::karanaKn,
         )
 
+        val festival = festivalJson?.let { JSONObject(it) }
         return CalculatedPanchangaDay(
             date = date,
             sunrise = PanchangaCalculation.clock(sunrise),
@@ -74,8 +50,8 @@ object CalculatedPanchangaParser {
             method = profile.optString("method"),
             ayanamsha = profile.optString("ayanamsha"),
             verificationStatus = root.optJSONObject("verification")?.optString("status").orEmpty(),
-            festivalKn = festival?.kn,
-            festivalStatus = festival?.kn?.let { festival.status },
+            festivalKn = festival?.optJSONObject("labels")?.optString("kn")?.takeIf { it.isNotBlank() },
+            festivalStatus = festival?.optString("verification_status")?.takeIf { it.isNotBlank() },
         )
     }
 

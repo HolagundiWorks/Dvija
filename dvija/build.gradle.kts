@@ -26,13 +26,12 @@ android {
         versionName = "2.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Base URL of the static Panchanga API: the `data` folder of the Panchanga API Engine repository
-        // (github.com/HolagundiWorks/Panchanga-API-Engine), read directly from GitHub with no server. Override with the
-        // Gradle property panchangaApiBaseUrl or the environment variable PANCHANGA_API_BASE_URL (for example a local
-        // copy of `data` served at http://10.0.2.2:8000 for the emulator). Set it to "" to turn online calculation off.
+        // Base URL of the Panchanga API Engine (github.com/HolagundiWorks/Panchanga-API-Engine). Defaults to the
+        // deployed service; override with the Gradle property panchangaApiBaseUrl or the environment variable
+        // PANCHANGA_API_BASE_URL. Set it to an empty value to build without the API (no network calls).
         val panchangaApiBaseUrl = (findProperty("panchangaApiBaseUrl") as String?)
             ?: System.getenv("PANCHANGA_API_BASE_URL")
-            ?: "https://raw.githubusercontent.com/HolagundiWorks/Panchanga-API-Engine/main/data"
+            ?: "https://panchanga-api.onrender.com"
         buildConfigField("String", "PANCHANGA_API_BASE_URL", "\"$panchangaApiBaseUrl\"")
     }
 
