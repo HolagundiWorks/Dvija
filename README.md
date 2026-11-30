@@ -8,7 +8,9 @@ Android app for a daily practice routine: Nityanushthana (Sandhyavandana, Deva P
 - Home-screen widgets for the Sandhyavandana streak (compact and wide).
 - Japa: optional daily presets (10 to 1,080, or a custom count) and lifetime milestones (1,008 to 1,00,00,000), counted separately for Gayatri and Nama Japa.
 - Panchanga (Resources tab, in Kannada): the Sri Sringeri Sharada Peetham panchanga for Paraabhava samvatsara (2026-27), bundled; and, online, a calculated Drigganita panchanga from the [Panchanga API Engine](https://github.com/HolagundiWorks/Panchanga-API-Engine) for a place chosen in Settings, labelled separately. Only the date and the place are sent to the API.
-- Ritual procedures are not shown until a verified source is available (see `docs/spec`).
+- Sandhyavandana guide (Nityanushthana, Sandhya card), per paddhati, from cited sources (`docs/data/SANDHYA_GUIDE_SOURCE.md`), shown only after the paddhati is chosen in Settings or onboarding, not yet reviewed:
+  - Rigveda (Ashvalayana, Madhva): trikala (pratah, madhyahnika, sayam), all in Kannada.
+  - Krishna Yajurveda (Apastamba): morning only, procedures in English and mantras in Kannada; midday and evening wait for a source.
 
 Formerly "Madhva Dvija". The display name, theme and project are Dwija. The package (`com.hcworks.madhvadvija`), application id (`in.hcworks.madhvadvija`), database file and backup format tag keep the earlier name, so installed copies and backups keep working.
 

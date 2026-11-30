@@ -28,6 +28,8 @@ data class SettingsState(
     val theme: String = "system",
     /** The place the calculated panchanga is worked out for. */
     val panchangaPlaceId: String = PanchangaPlaces.DEFAULT.id,
+    /** The ritual paddhati; null when not selected. */
+    val paddhatiId: String? = null,
 )
 
 /** Settings (spec section 4). Each change goes through SettingsRepository, so history is kept. */
@@ -61,6 +63,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
                     reminders = byId["sandhya"]?.reminderConfig != null,
                     theme = profile?.theme ?: "system",
                     panchangaPlaceId = place.id,
+                    paddhatiId = profile?.paddhatiId,
                 )
             }.collect { _state.value = it }
         }
@@ -70,6 +73,10 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun changeAshrama(to: Ashrama) {
         viewModelScope.launch { container.settings.changeAshrama(to, System.currentTimeMillis(), today) }
+    }
+
+    fun setPaddhati(paddhatiId: String?) {
+        viewModelScope.launch { container.settings.changePaddhati(paddhatiId, System.currentTimeMillis()) }
     }
 
     fun setCategory(category: ActivityCategory, on: Boolean) {

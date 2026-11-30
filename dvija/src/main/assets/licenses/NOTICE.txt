@@ -31,4 +31,16 @@ The calculated panchanga is fetched at run time from the Panchanga API Engine
 (https://github.com/HolagundiWorks/Panchanga-API-Engine, AGPL-3.0; Swiss Ephemeris via PySwissEph). Only the date and
 the chosen place are sent.
 
-No personal data, ritual procedure or mantra text is bundled in this application.
+Sandhyavandana guide
+--------------------
+"Yajurveda Kaalai Sandhyaavandanam" (Sanskrit, Tamil and English, with instructions in English), compiled and edited
+by S Sushil Narayanan, MV Subramanian and M Viswanathan, Bangalore, July 2020. Krishna Yajurveda, Apastamba sutra;
+morning sandhya. The mantras are shown in Kannada script (converted from the source's Devanagari, without svara marks)
+and the procedures in English as printed. Shown only when the Krishna Yajurveda (Apastamba) paddhati is chosen.
+Not yet reviewed; redistribution permission from the compilers is pending.
+
+"ಋಗ್ವೇದೀಯಂ ಸಂಧ್ಯಾವಂದನಮ್" (pratah, madhyahnika and sayam), a Kannada booklet; editor and publisher to be confirmed.
+Rigveda, Ashvalayana sutra, Madhva. Shown in Kannada, corrected from OCR text, only when the Rigveda (Ashvalayana)
+paddhati is chosen. Not yet reviewed; redistribution permission is pending.
+
+No personal data is bundled in this application.

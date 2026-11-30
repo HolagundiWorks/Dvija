@@ -27,7 +27,7 @@
     <string name="paddhati_help">No paddhati is assumed. Procedural instructions are shown only for a paddhati that has a verified reference. Choosing later will not change your past records.</string>
     <string name="paddhati_not_set">Not selected yet</string>
     <string name="paddhati_not_set_desc">Tracking and general reading only. No step-by-step procedure is shown.</string>
-    <string name="paddhati_none_available">More paddhatis appear here when their verified references are installed.</string>
+    <string name="paddhati_none_available">More paddhatis appear here when their references are installed. You can change this later in Settings.</string>
     <string name="activities_title">Daily activities</string>
     <string name="activities_help">All five start on. Turning an activity on means you track it. It does not mean the activity is prescribed for you. Sandhyavandana is tracked as three sessions: Pratah, Madhyahna and Sayam.</string>
     <string name="activity_sandhya">Sandhyavandana</string>
@@ -226,4 +226,31 @@
     <string name="widget_unavailable">Could not read the streak. Open the app.</string>
     <string name="widget_period_status">%1$s: %2$s</string>
 
+    <!-- Ritual paddhati and the Sandhyavandana guide -->
+    <string name="settings_section_paddhati">Ritual paddhati</string>
+    <string name="paddhati_rigveda_ashvalayana">Rigveda (Ashvalayana, Madhva)</string>
+    <string name="paddhati_rigveda_ashvalayana_desc">Shows the trikala Sandhyavandana guide: pratah, madhyahnika and sayam, in Kannada. Not yet reviewed.</string>
+    <string name="paddhati_yajurveda_apastamba">Krishna Yajurveda (Apastamba)</string>
+    <string name="paddhati_yajurveda_apastamba_desc">Taittiriya shakha, Apastamba sutra. Shows the Sandhyavandana guide (morning; mantras in Kannada). Not yet reviewed.</string>
+    <string name="guide_title">Sandhyavandana guide</string>
+    <string name="guide_open">Sandhyavandana guide</string>
+    <string name="guide_choose_paddhati">No guide is shown until you choose a paddhati that has one. In Settings, under Ritual paddhati, choose Rigveda (Ashvalayana, Madhva) or Krishna Yajurveda (Apastamba) if one is your tradition. Follow your Guru and family practice.</string>
+    <string name="guide_failed">The guide could not be opened. Reinstalling the app may fix this.</string>
+    <string name="guide_notice">For those who have had upanayana. One tradition\'s sequence, from the source below; follow your Guru and family practice where they differ. Not yet reviewed.</string>
+    <string name="guide_source_needed_title">Source needed</string>
+    <string name="guide_source_needed">This Sandhya is not in the guide yet. Its sankalpa, prashana and upasthana mantras differ from the morning ones, so they are added only from a cited source, not written from memory.</string>
+    <string name="guide_section_poorvangam">Poorvangam (Sandhyavandanam)</string>
+    <string name="guide_section_uttarangam">Uttarangam (Gayatri japa)</string>
+    <string name="guide_step_title">%1$d. %2$s</string>
+    <string name="guide_procedure">Procedure: %1$s</string>
+    <string name="guide_repeat">Perform step %1$d (%2$s).</string>
+    <string name="guide_repeat_times">Perform step %1$d (%2$s) %3$d times.</string>
+    <string name="guide_nyasa">Nyasa</string>
+    <string name="guide_viniyoga">Viniyoga (rishi, devata, chandas)</string>
+    <string name="guide_gotra_title">Gotra and pravara</string>
+    <string name="guide_sutras">Sutras under this Yajurveda are typically %1$s.</string>
+    <string name="guide_gotra_row">%1$s · %2$s</string>
+    <string name="guide_source_title">Source</string>
+    <string name="guide_not_reviewed">Review status: not yet reviewed.</string>
+    <string name="guide_reviewed">Review status: reviewed.</string>
 </resources>

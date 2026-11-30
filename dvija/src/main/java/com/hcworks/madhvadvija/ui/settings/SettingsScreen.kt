@@ -55,6 +55,7 @@ import com.hcworks.madhvadvija.domain.Ashrama
 import com.hcworks.madhvadvija.domain.HouseholdObservance
 import com.hcworks.madhvadvija.domain.JapaPreset
 import com.hcworks.madhvadvija.domain.PanchangaPlaces
+import com.hcworks.madhvadvija.domain.Paddhatis
 import com.hcworks.madhvadvija.domain.JapaTargets
 import com.hcworks.madhvadvija.ui.components.presetNameRes
 import com.hcworks.madhvadvija.designsystem.SectionTitle
@@ -118,6 +119,28 @@ fun SettingsScreen(viewModel: SettingsViewModel) {
                         shape = Radius.Shape,
                         modifier = Modifier.weight(Grid.Equal).height(Size.TouchTarget),
                     ) { DvijaText(stringResource(ashramaRes(option))) }
+                }
+            }
+        }
+
+        Section(R.string.settings_section_paddhati) {
+            DvijaText(stringResource(R.string.paddhati_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            listOf(
+                Triple(null, R.string.paddhati_not_set, R.string.paddhati_not_set_desc),
+                Triple(Paddhatis.GURU_FAMILY, R.string.paddhati_guru_family, R.string.paddhati_guru_family_desc),
+                Triple(Paddhatis.RIGVEDA_ASHVALAYANA, R.string.paddhati_rigveda_ashvalayana, R.string.paddhati_rigveda_ashvalayana_desc),
+                Triple(Paddhatis.YAJURVEDA_APASTAMBA, R.string.paddhati_yajurveda_apastamba, R.string.paddhati_yajurveda_apastamba_desc),
+            ).forEach { (id, label, description) ->
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = Space.S4).testTag("paddhati_${id ?: "not_set"}")
+                        .selectable(selected = state.paddhatiId == id, role = Role.RadioButton, onClick = { viewModel.setPaddhati(id) }),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = state.paddhatiId == id, onClick = null)
+                    Column(Modifier.padding(start = Space.S8)) {
+                        DvijaText(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+                        DvijaText(stringResource(description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
         }
@@ -269,6 +292,7 @@ private fun Section(title: Int, content: @Composable () -> Unit) {
 
 private fun sectionIcon(title: Int): Int = when (title) {
     R.string.settings_section_ashrama -> R.drawable.ic_person
+    R.string.settings_section_paddhati -> R.drawable.ic_menu_book
     R.string.settings_section_activities -> R.drawable.ic_today
     R.string.household_title -> R.drawable.ic_home
     R.string.settings_section_goals -> R.drawable.ic_self_improvement

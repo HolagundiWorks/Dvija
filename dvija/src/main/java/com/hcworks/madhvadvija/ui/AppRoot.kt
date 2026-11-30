@@ -38,6 +38,8 @@ import com.hcworks.madhvadvija.onboarding.OnboardingViewModel
 import com.hcworks.madhvadvija.ui.onboarding.OnboardingScreen
 import com.hcworks.madhvadvija.ui.dashboard.DashboardScreen
 import com.hcworks.madhvadvija.ui.dashboard.DashboardViewModel
+import com.hcworks.madhvadvija.ui.guide.SandhyaGuideScreen
+import com.hcworks.madhvadvija.ui.guide.SandhyaGuideViewModel
 import com.hcworks.madhvadvija.ui.practice.NityanushthanaScreen
 import com.hcworks.madhvadvija.ui.practice.PathanaScreen
 import com.hcworks.madhvadvija.ui.practice.PracticeViewModel
@@ -57,6 +59,8 @@ enum class Destination(val route: String, val label: Int, val icon: Int) {
     PROGRESS("progress", R.string.nav_progress, R.drawable.ic_nav_calendar),
     RESOURCES("resources", R.string.nav_resources, R.drawable.ic_nav_library),
     SETTINGS("settings", R.string.nav_settings, R.drawable.ic_nav_settings),
+    /** Opened from the Sandhya card on Nityanushthana; not in the bottom bar. */
+    SANDHYA_GUIDE("sandhya_guide", R.string.guide_title, R.drawable.ic_menu_book),
 }
 
 private val BarDestinations = listOf(
@@ -119,11 +123,15 @@ private fun MainShell(container: AppContainer) {
             }
             composable(Destination.NITYANUSHTHANA.route) {
                 val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
-                NityanushthanaScreen(practice)
+                NityanushthanaScreen(practice, onOpenGuide = { navController.navigate(Destination.SANDHYA_GUIDE.route) })
             }
             composable(Destination.PATHANA.route) {
                 val practice: PracticeViewModel = viewModel { PracticeViewModel(container) }
                 PathanaScreen(practice)
+            }
+            composable(Destination.SANDHYA_GUIDE.route) {
+                val guide: SandhyaGuideViewModel = viewModel { SandhyaGuideViewModel(container) }
+                SandhyaGuideScreen(guide)
             }
             composable(Destination.SETTINGS.route) {
                 val settings: SettingsViewModel = viewModel { SettingsViewModel(container) }

@@ -43,6 +43,26 @@ class SettingsRepository(private val db: PracticeDatabase, private val profiles:
         profiles.refreshDay(today)
     }
 
+    /**
+     * Changes the ritual paddhati (null: not selected). Like an ashrama change, it writes a ProfileRevision; past
+     * records are not touched. Only a paddhati with an installed guide unlocks procedural content.
+     */
+    suspend fun changePaddhati(paddhatiId: String?, now: Long) = db.withTransaction {
+        val dao = db.profiles()
+        val current = dao.profile(profileId) ?: return@withTransaction
+        if (current.paddhatiId == paddhatiId) return@withTransaction
+        dao.setPaddhati(profileId, paddhatiId)
+        dao.insertRevision(
+            ProfileRevisionEntity(
+                profileId = profileId,
+                ashrama = current.currentAshrama,
+                paddhatiId = paddhatiId,
+                effectiveFrom = now,
+                reason = "paddhati changed to ${paddhatiId ?: "not set"}",
+            ),
+        )
+    }
+
     /** Switches an activity on or off. Switching off removes its pending rows for today only. */
     suspend fun setActivityEnabled(activityId: String, enabled: Boolean, today: String) = db.withTransaction {
         db.profiles().setActivityEnabled(profileId, activityId, enabled)

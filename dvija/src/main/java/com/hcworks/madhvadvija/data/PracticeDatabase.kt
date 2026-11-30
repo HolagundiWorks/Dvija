@@ -50,6 +50,9 @@ interface ProfileDao {
     @Query("UPDATE user_profile SET currentAshrama = :ashrama WHERE id = :id")
     suspend fun setAshrama(id: Long, ashrama: String)
 
+    @Query("UPDATE user_profile SET paddhatiId = :paddhatiId WHERE id = :id")
+    suspend fun setPaddhati(id: Long, paddhatiId: String?)
+
     @Query("UPDATE user_profile SET theme = :theme WHERE id = :id")
     suspend fun setTheme(id: Long, theme: String)
 

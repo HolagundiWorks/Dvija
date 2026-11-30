@@ -41,3 +41,31 @@ fun DvijaCard(
         }
     }
 }
+
+/**
+ * [DvijaCard] with a text title (for content whose titles come from data, such as guide steps), an optional
+ * [subtitle] under it, and no pictogram.
+ */
+@Composable
+fun DvijaTextCard(
+    title: String,
+    modifier: Modifier = Modifier.fillMaxWidth(),
+    subtitle: String? = null,
+    content: @Composable () -> Unit,
+) {
+    Card(
+        modifier = modifier,
+        shape = Radius.Shape,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        border = BorderStroke(Border.Hairline, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(Space.S16)) {
+            DvijaText(title, style = MaterialTheme.typography.titleMedium)
+            if (subtitle != null) {
+                DvijaText(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Spacer(Modifier.height(Space.S10))
+            content()
+        }
+    }
+}
